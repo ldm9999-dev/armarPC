@@ -2,10 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Juego educativo para aprender a armar y arreglar una PC: modo básico y avanzado, elegí tu PC, Reparar PC con 10 niveles, historia de la PC con fotos reales, juegos y evaluaciones.">
-<style>[hidden]{display:none!important} body{margin:0} img{max-width:100%}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Armá tu PC: juegos y actividades para aprender a armar, elegir y reparar una computadora, organizados por curso.">
+<style>[hidden]{display:none!important}</style>
 <title>Armá tu PC</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -964,6 +965,8 @@ button.btn.primary:hover { filter: brightness(1.05); }
 .ci-d { font: 12px var(--font-mono); color: var(--muted); text-align: right; }
 @media (max-width: 560px) { .ci-row { grid-template-columns: 44px minmax(0, 1fr); } .ci-d { grid-column: 2; text-align: left; } }
 .ci-lat td { white-space: normal; } .ci-lbar { width: 120px; max-width: 30vw; height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; display: inline-block; margin-right: 8px; vertical-align: middle; } .ci-lbar i { display: block; height: 100%; background: var(--accent); }
+.w-svg .t-tag.t-dark { fill: #2b3036; }
+.case.w-case:not(.land) { aspect-ratio: 600 / 712; }
 .howto { padding: 0; overflow: hidden; border: 2px solid var(--accent); }
 .howto.ack { border-width: 1px; border-color: var(--line); }
 .howto summary { display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; list-style: none; }
@@ -1075,7 +1078,7 @@ body.lb-on { overflow: hidden; }
 /* niveles de reparación */
 .rep-lv-head { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: start; }
 .rep-lv-head h3 { margin: 2px 0 4px; font: 700 19px var(--font-display); } .rep-lv-head p { margin: 0; color: var(--muted); }
-.rep-lv-grid { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.rep-lv-grid { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 10px; }
 .rep-lv { display: grid; gap: 5px; align-content: start; padding: 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); }
 .rep-lv.done { border-color: var(--ok); } .rep-lv.locked { opacity: .55; }
 .rl-top { display: flex; align-items: center; gap: 10px; }
@@ -1152,11 +1155,115 @@ body.lb-on { overflow: hidden; }
 @keyframes part-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
 .app .tray .part, .app .wire-card, .app .chip { animation: part-in .2s ease-out; }
 @media (prefers-reduced-motion: reduce) { .app .tray .part, .app .wire-card, .app .chip { animation: none; } }
+
+/* ---- Mi curso ---- */
+.cu-switch { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.cu-switch button { font: 600 14.5px var(--font-display); padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.cu-switch button.on { background: var(--cc); border-color: var(--cc); color: #fff; }
+.cu-head { display: block; border-left: 6px solid var(--cc); margin-bottom: 14px; padding: 14px 18px; }
+.cu-head h2 { margin: 2px 0 4px; font: 700 clamp(20px, 3vw, 28px) var(--font-display); }
+.cu-head p { margin: 4px 0; max-width: 75ch; }
+.cu-sub { color: var(--muted); font-size: 14px; margin: 2px 0 8px; }
+.cu-prog { display: block; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 8px; max-width: 420px; }
+.cu-prog i { display: block; height: 100%; background: var(--cc, var(--accent)); border-radius: 99px; }
+.cu-eje { margin: 0 0 20px; }
+.cu-ejeh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; border-bottom: 2px solid var(--cc); padding-bottom: 4px; }
+.cu-ejeh h3 { margin: 0; font: 700 19px var(--font-display); }
+.cu-ejeh span { font: 600 12px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.cu-temas { margin: 6px 0 10px; color: var(--muted); font-size: 14px; }
+.cu-tile em, .cu-wcard em { font: 600 11px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-style: normal; }
+.cu-tile.k-read { border-left: 4px solid var(--cc, var(--accent)); }
+.cu-tile.k-link { border-left: 4px solid var(--muted); }
+.cu-tile.k-link em { color: var(--accent); }
+.cu-tile.done b { color: var(--ok); }
+.cu-wcard { border-top: 6px solid var(--cc); }
+.cu-wcard strong { font-size: 24px; }
+.cu-wsub { color: var(--ink); font: 600 13.5px var(--font-body); }
+.cu-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.cu-crumb { font: 600 12px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.cu-act h2 { margin: 0 0 2px; font: 700 clamp(20px, 3vw, 26px) var(--font-display); }
+.cu-read { max-width: 85ch; line-height: 1.55; overflow-wrap: anywhere; }
+.cu-read h3 { font: 700 18px var(--font-display); margin: 18px 0 6px; }
+.cu-read ul { padding-left: 20px; } .cu-read li { margin: 3px 0; }
+.cu-read .res-table, .cu-tool .res-table { margin: 6px 0 10px; display: block; overflow-x: auto; }
+.cu-read .res-table td, .cu-tool .res-table td { white-space: normal; min-width: 90px; }
+.cu-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; }
+.cu-flow span { padding: 6px 10px; border-radius: 8px; background: var(--accent-soft); border: 1px solid var(--accent); font: 600 13.5px var(--font-body); }
+.cu-flow i { font-style: normal; color: var(--muted); font-weight: 700; }
+.cu-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px; margin: 8px 0; }
+.cu-two > div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.cu-two p { margin: 4px 0 0; }
+.cu-time { border-left: 3px solid var(--accent); margin: 10px 0; padding-left: 14px; display: grid; gap: 8px; }
+.cu-time div { display: grid; gap: 2px; } .cu-time b { font: 700 15px var(--font-display); color: var(--accent); }
+.cu-formula { font: 600 15px var(--font-mono); background: var(--accent-soft); border-radius: 8px; padding: 8px 12px; }
+.cu-end { margin-top: 16px; }
+.cu-game { margin-top: 6px; }
+.cu-count { font: 600 12.5px var(--font-mono); color: var(--muted); margin: 0 0 6px; }
+.cu-q { font: 700 18px var(--font-display); margin: 4px 0 10px; }
+.cu-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 8px; }
+.cu-opt, .cu-step { text-align: left; font: 500 15px var(--font-body); padding: 11px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.cu-opt:hover:not(:disabled), .cu-step:hover:not(:disabled) { border-color: var(--accent); }
+.cu-opt.ok { border-color: var(--ok); background: var(--ok-soft); }
+.cu-opt.bad { border-color: var(--err); }
+.cu-opt:disabled { cursor: default; }
+.cu-fb { margin-top: 12px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); }
+.cu-fb.ok { border-color: var(--ok); background: var(--ok-soft); } .cu-fb.bad { border-color: var(--err); }
+.cu-fb .btns { margin-top: 8px; }
+.cu-card { font: 700 clamp(18px, 2.6vw, 24px) var(--font-display); padding: 18px; border-radius: 12px; border: 2px dashed var(--accent); background: var(--accent-soft); text-align: center; margin-bottom: 8px; transition: border-color .2s; }
+.cu-card.bad { border-color: var(--err); }
+.cu-hint { margin: 6px 0; color: var(--muted); font-size: 14px; }
+.cu-buckets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 8px; }
+.cu-bucket { display: grid; align-content: start; gap: 6px; min-height: 90px; text-align: left; padding: 10px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; }
+.cu-bucket:hover { border-color: var(--accent); }
+.cu-bucket strong { font: 700 15.5px var(--font-display); }
+.cu-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cu-chips i { font-style: normal; font-size: 12px; padding: 2px 7px; border-radius: 99px; background: var(--ok-soft); border: 1px solid var(--ok); }
+@keyframes cu-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.shake { animation: cu-shake .25s 2; border-color: var(--err) !important; }
+.cu-ord { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 6px; }
+.cu-ord li { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--ok); background: var(--ok-soft); }
+.cu-ord li.empty { border: 1.5px dashed var(--line); background: none; color: var(--muted); }
+.cu-ord li b { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); font: 700 13px var(--font-mono); }
+.cu-pool, .cu-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 8px; }
+.cu-step:disabled { opacity: .35; cursor: default; }
+.cu-lab { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.cu-names { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.cu-names .cu-step { padding: 8px 10px; font-size: 14px; }
+.cu-win { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+.cu-mk circle { fill: #1b2430; stroke: #fff; stroke-width: 2; }
+.cu-mk text { fill: #fff; font: 700 12px var(--font-mono, monospace); }
+.cu-mk.cur circle { fill: var(--accent); animation: cu-pulse 1s infinite; }
+.cu-mk.ok circle { fill: var(--ok); }
+@keyframes cu-pulse { 50% { stroke-width: 6; } }
+.cu-legend { columns: 2; font-size: 13px; margin: 10px 0 0; padding-left: 22px; color: var(--muted); }
+.cu-legend b { color: var(--ink); }
+.cu-result { text-align: center; padding: 10px 0; }
+.cu-score { display: inline-flex; align-items: baseline; gap: 4px; } .cu-score b { font: 800 56px var(--font-display); color: var(--accent); } .cu-score span { font: 600 18px var(--font-display); color: var(--muted); }
+.cu-stars { font-size: 30px; letter-spacing: 4px; color: #e7a91d; margin: 0; }
+.cu-result .btns { justify-content: center; }
+.cu-tool, .cu-chal { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 14px; }
+.cu-tool h3, .cu-chal h3 { margin: 0 0 8px; font: 700 18px var(--font-display); }
+.cu-numrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cu-num, .cu-numrow select, .cu-eqf input { font: 600 16px var(--font-body); padding: 8px 10px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); width: 150px; max-width: 100%; }
+.cu-numrow select { width: auto; }
+.cu-bits { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; max-width: 560px; margin: 6px 0; }
+.cu-bit { display: grid; gap: 2px; justify-items: center; padding: 10px 0; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.cu-bit b { font: 800 22px var(--font-mono); } .cu-bit small { font: 600 11px var(--font-mono); color: var(--muted); }
+.cu-bit.on { background: var(--accent); border-color: var(--accent); color: #fff; } .cu-bit.on small { color: #fff; }
+.cu-binout { font: 600 18px var(--font-mono); margin: 6px 0; }
+.cu-eqf { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.cu-eqf label { display: grid; gap: 4px; font-size: 14px; } .cu-eqf input { width: 100%; }
+.cu-big { font: 600 19px var(--font-display); }
+#cu-root, .cu-act, .cu-body, .cu-tool, .cu-chal { min-width: 0; max-width: 100%; }
+.cu-eqout { overflow-x: auto; }
+.cu-backfab { position: fixed; left: 16px; bottom: 16px; z-index: 60; border-radius: 999px; padding: 10px 16px; box-shadow: 0 4px 14px rgba(0,0,0,.2); background: var(--surface); }
+.cu-backfab[hidden] { display: none !important; }
+@media (max-width: 760px) { .cu-lab { grid-template-columns: 1fr; } .cu-bit b { font-size: 17px; } .cu-legend { columns: 1; } }
 </style>
+
+
 </head>
 <body>
-
-
 <div class="welcome" id="welcome" lang="es" hidden></div>
 <button type="button" class="to-top" id="to-top" aria-label="Ir arriba" title="Ir arriba" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg><span>Arriba</span></button>
 
@@ -1172,6 +1279,7 @@ body.lb-on { overflow: hidden; }
   </header>
 
   <nav class="nav-main" aria-label="Secciones">
+    <button type="button" data-group="curso">Mi curso</button>
     <button type="button" data-group="juego">Juego</button>
     <button type="button" data-group="practica">Práctica libre</button>
     <button type="button" data-group="eval">Evaluaciones</button>
@@ -1180,6 +1288,7 @@ body.lb-on { overflow: hidden; }
     <button type="button" data-group="electronica">Electrónica</button>
   </nav>
   <nav class="tabs" role="tablist" aria-label="Apartados de la sección">
+    <button class="tab" role="tab" type="button" id="tab-curso" data-tab="curso" data-group="curso" aria-controls="panel-curso">Mi curso<small>según el programa</small></button>
     <button class="tab" role="tab" type="button" id="tab-niveles" data-tab="niveles" data-group="juego" aria-controls="panel-niveles">Niveles<small>7 básico · 10 avanzado</small></button>
     <button class="tab" role="tab" type="button" id="tab-muy-basica" data-tab="muy-basica" data-group="practica" aria-controls="panel-muy-basica">PC muy básica<small>a medida</small></button>
     <button class="tab" role="tab" type="button" id="tab-basica" data-tab="basica" data-group="practica" aria-controls="panel-basica">PC básica<small>12 piezas</small></button>
@@ -1197,6 +1306,10 @@ body.lb-on { overflow: hidden; }
     <button class="tab" role="tab" type="button" id="tab-resistencias" data-tab="resistencias" data-group="electronica" aria-controls="panel-resistencias">Resistencias<small>colores, calculadora y juegos</small></button>
   </nav>
   <p class="lock-note" id="lock-note" hidden>Mientras jugás una fase o una evaluación, las otras secciones quedan bloqueadas. Tocá “Volver a los niveles” para usarlas.</p>
+
+  <section class="tabpanel" role="tabpanel" id="panel-curso" aria-labelledby="tab-curso" hidden>
+    <div id="cu-root"></div>
+  </section>
 
   <section class="tabpanel" role="tabpanel" id="panel-niveles" aria-labelledby="tab-niveles">
     <div class="lv-map" id="lv-map"></div>
@@ -1873,6 +1986,13 @@ body.lb-on { overflow: hidden; }
         'Calculá el rango permitido: valor − tolerancia hasta valor + tolerancia.',
         'Si la medición está adentro del rango, tocá <b>Sí, está bien</b>; si no, <b>No, está fuera de tolerancia</b>.'],
       tip: 'Ejemplo: 1 kΩ ±5 % → de 950 Ω a 1050 Ω. Una medición de 1030 Ω está bien; 1100 Ω no.' };
+    if (key === 'mini-mc') return { t: 'Preguntas', s: ['Leé la pregunta y tocá la respuesta que te parezca correcta.', 'Enseguida ves si está bien y una explicación: <b>leela</b>, te sirve para las siguientes.', 'Tocá <b>Siguiente pregunta</b>. Al final ves tu nota sobre 100.'], tip: 'Si no sabés, volvé a la lectura del eje antes de jugar.' };
+    if (key === 'mini-sort') return { t: 'Clasificá', s: ['Arriba aparece una <b>tarjeta</b> con una palabra o una frase.', 'Tocá el <b>grupo</b> donde va. Si es correcto, la tarjeta queda guardada en ese grupo y aparece la siguiente.', 'Si te equivocás, suma un <b>error</b> y tenés que volver a intentar.', 'Al terminar todas las tarjetas ves tu nota: cada error descuenta puntos.'] };
+    if (key === 'mini-order') return { t: 'Ordená los pasos', s: ['Abajo están los pasos <b>mezclados</b>.', 'Tocalos en el <b>orden correcto</b>: primero el 1, después el 2 y así.', 'Si tocás uno que no sigue, suma un <b>error</b>.', 'Algunos juegos tienen más de una parte.'] };
+    if (key === 'mini-label') return { t: 'Nombrá las partes', s: ['En el dibujo hay una parte marcada con un <b>número que titila</b>.', 'Tocá el <b>nombre</b> que le corresponde en la lista.', 'Si es correcto, el número se pone verde y pasa a la siguiente parte. Si no, suma un <b>error</b>.'] };
+    if (key === 'mini-uni') return { t: 'Desafío de unidades', s: ['Usá la calculadora de arriba si la necesitás.', 'Escribí el resultado y tocá <b>Comprobar</b> (o elegí la opción correcta).', 'Recordá: 1 byte = 8 bits y cada unidad es 1024 veces la anterior.'] };
+    if (key === 'mini-bin') return { t: 'Desafío binario', s: ['Tocá cada bit para prenderlo (1) o apagarlo (0).', 'Abajo de cada bit está lo que vale: 128, 64, 32, 16, 8, 4, 2 y 1.', 'Formá el número pedido sumando los bits prendidos y tocá <b>Comprobar</b>. En otros desafíos tenés que escribir el número decimal.'] };
+    if (key === 'mini-eq') return { t: 'Desafío del punto de equilibrio', s: ['Leé los datos del taller: costos fijos, precio y costo variable.', 'Calculá: costos fijos ÷ (precio − costo variable).', 'Escribí la cantidad de trabajos y tocá <b>Comprobar</b>.'] };
     if (key === 'placa-nombres') return { t: 'Nombrá las partes de la placa', s: [
         'La placa madre ya está armada.',
         'Elegí un <b>nombre</b> de la lista, tocándolo o arrastrándolo.',
@@ -3117,17 +3237,36 @@ body.lb-on { overflow: hidden; }
       '<path class="f-chip" d="M500 630 L466 584 L472 580 L506 626 Z"/>' +
       '<text class="t-label" x="400" y="634" font-size="12">HDD 1 TB</text>';
     var DRAW = { mb: MB, psu: PSU, hdd: HDD };
+    /* vista apaisada: fuente parada a la derecha y disco parado a la izquierda de la placa madre */
+    var PSU_V = '<rect class="f-metal-dark" x="0" y="0" width="170" height="440" rx="8"/><rect class="f-chip" x="8" y="8" width="56" height="424" rx="5" opacity=".6"/>' +
+      fan(116, 150, 44) + fan(116, 300, 44) + '<text class="t-psu" x="116" y="420" text-anchor="middle">' + (opts.watts ? opts.watts + ' W' : ADV ? '1000 W' : '650 W') + '</text>';
+    var HDD_V = '<rect class="f-metal" x="0" y="0" width="130" height="210" rx="7"/>' +
+      '<circle class="f-metal-dark" cx="62" cy="118" r="46" opacity=".5"/><circle class="f-metal" cx="62" cy="118" r="8"/>' +
+      '<path class="f-chip" d="M30 190 L58 128 L64 131 L36 193 Z"/>' +
+      '<text class="t-label" x="12" y="24" font-size="12">HDD 1 TB</text>';
+    var DRAW_L = { psu: PSU_V, hdd: HDD_V };
+    var PL = {
+      'psu-24': { x: 16, y: 16, w: 26, h: 112, cols: 2, rows: 12, dir: [-1, 0] },
+      'psu-eps': { x: 16, y: 140, w: 22, h: 42, cols: 2, rows: 4, dir: [-1, 0] },
+      'psu-eps2': { x: 16, y: 192, w: 22, h: 42, cols: 2, rows: 4, dir: [-1, 0] },
+      'psu-pcie': { x: 16, y: 244, w: 22, h: 42, cols: 2, rows: 4, dir: [-1, 0] },
+      'psu-pcie2': { x: 16, y: 296, w: 22, h: 42, cols: 2, rows: 4, dir: [-1, 0] },
+      'psu-sata': { x: 18, y: 352, w: 16, h: 64, cols: 1, rows: 5, dir: [-1, 0] },
+      'hdd-data': { x: 110, y: 44, w: 14, h: 26, cols: 1, rows: 1, dir: [1, 0] },
+      'hdd-power': { x: 110, y: 82, w: 14, h: 56, cols: 1, rows: 1, dir: [1, 0] }
+    };
+    function PG(id) { var p = PORTS[id], o = cur === 'L' && PL[id]; if (!o) return p; var r = {}, k; for (k in p) r[k] = p[k]; for (k in o) r[k] = o[k]; return r; }
 
     /* dos distribuciones: vertical (celular) y apaisada (computadora) */
     var LAY = {
-      P: { vb: [600, 750], g: { mb: [0, 0, 1], psu: [0, 0, 1], hdd: [0, 0, 1] },
-        deco: '<line x1="10" y1="470" x2="560" y2="470" stroke="var(--case-edge)" stroke-width="2"/><rect x="12" y="90" width="22" height="140" fill="none" stroke="var(--case-edge)" stroke-dasharray="4 3"/>' },
-      L: { vb: [960, 600], g: { mb: [236, -30, 0.95], psu: [16, -117, 1], hdd: [400, -70, 1] },
-        deco: '<rect x="8" y="446" width="944" height="146" rx="6" fill="rgba(255,255,255,.035)" stroke="var(--case-edge)" stroke-width="2"/><text x="20" y="588" class="t-tag" text-anchor="start" opacity=".7">Compartimento de la fuente y los discos</text><rect x="8" y="40" width="18" height="200" fill="none" stroke="var(--case-edge)" stroke-dasharray="4 3"/>' }
+      P: { vb: [600, 712], g: { mb: [0, -12, 1], psu: [0, -46, 1], hdd: [0, -46, 1] },
+        deco: '<line x1="10" y1="448" x2="560" y2="448" stroke="var(--case-edge)" stroke-width="2"/><rect x="12" y="90" width="22" height="140" fill="none" stroke="var(--case-edge)" stroke-dasharray="4 3"/>' },
+      L: { vb: [960, 600], g: { mb: [51.8, -12, 1.3], psu: [742, 96, 0.9], hdd: [16, 290, 1.1] },
+        deco: '<text x="88" y="278" class="t-tag" text-anchor="middle" opacity=".7">Bahía del disco</text><text x="818" y="86" class="t-tag" text-anchor="middle" opacity=".7">Fuente</text>' }
     };
     var cur = 'P';
     function T(g) { return LAY[cur].g[g]; }
-    function absR(id) { var p = PORTS[id], t = T(p.g); return { x: t[0] + t[2] * p.x, y: t[1] + t[2] * p.y, w: p.w * t[2], h: p.h * t[2] }; }
+    function absR(id) { var p = PG(id), t = T(p.g); return { x: t[0] + t[2] * p.x, y: t[1] + t[2] * p.y, w: p.w * t[2], h: p.h * t[2] }; }
     function center(id) { var r = absR(id); return [r.x + r.w / 2, r.y + r.h / 2]; }
     function sc() { return T('mb')[2]; }
 
@@ -3136,15 +3275,15 @@ body.lb-on { overflow: hidden; }
       ['mb', 'psu', 'hdd'].forEach(function (g) {
         var t = L.g[g], ports = '', tags = '';
         Object.keys(PORTS).forEach(function (id) {
-          var p = PORTS[id]; if (p.g !== g) return;
+          var p = PG(id); if (p.g !== g) return;
           ports += '<g class="port" data-port="' + id + '" tabindex="0" role="button" aria-label="Conector ' + p.tag + ' de ' + DEV[dev(id)] + '">' +
             '<rect class="port-hit" x="' + (p.x - 8) + '" y="' + (p.y - 8) + '" width="' + (p.w + 16) + '" height="' + (p.h + 16) + '"/>' +
             '<rect class="port-body" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="2"/>' +
             pins(p.x, p.y, p.w, p.h, p.cols, p.rows) + '</g>';
-          var right = p.dir[0] < 0 || g === 'psu';
-          tags += '<text class="t-tag" x="' + (right ? p.x - 4 : p.x + p.w + 4) + '" y="' + (p.y + p.h / 2 + 4) + '" text-anchor="' + (right ? 'end' : 'start') + '">' + p.tag + '</text>';
+          var right = cur === 'L' && g !== 'mb' ? g === 'hdd' : (p.dir[0] < 0 || g === 'psu');
+          tags += '<text class="t-tag' + (cur === 'L' && g === 'hdd' ? ' t-dark' : '') + '" x="' + (right ? p.x - 4 : p.x + p.w + 4) + '" y="' + (p.y + p.h / 2 + 4) + '" text-anchor="' + (right ? 'end' : 'start') + '">' + p.tag + '</text>';
         });
-        out += '<g transform="translate(' + t[0] + ' ' + t[1] + ') scale(' + t[2] + ')">' + DRAW[g] + ports + tags + '</g>';
+        out += '<g transform="translate(' + t[0] + ' ' + t[1] + ') scale(' + t[2] + ')">' + ((cur === 'L' && DRAW_L[g]) || DRAW[g]) + ports + tags + '</g>';
       });
       return out + '<g class="w-cables"></g><path class="tempwire w-temp" d="" />';
     }
@@ -3167,7 +3306,6 @@ body.lb-on { overflow: hidden; }
     };
 
     /* en la vista apaisada los cables van ordenados por canales, como en un armado prolijo */
-    var LANE = { 'mb-24': 0, 'mb-eps': 1, 'mb-eps2': 2, 'gpu-pcie': 3, 'gpu-pcie2': 4, 'hdd-power': 5 };
     function rounded(pts) {
       var d = 'M' + pts[0][0] + ' ' + pts[0][1];
       for (var i = 1; i < pts.length - 1; i++) {
@@ -3178,28 +3316,52 @@ body.lb-on { overflow: hidden; }
       }
       var z = pts[pts.length - 1]; return d + ' L' + z[0] + ' ' + z[1];
     }
+    var LANE = { 'mb-sata': 0, 'gpu-pcie2': 1, 'gpu-pcie': 2, 'mb-eps2': 3, 'mb-eps': 4, 'mb-24': 5, 'hdd-power': 6 };
     function routeL(a, b) {
-      var src = /^psu-/.test(a) ? a : /^psu-/.test(b) ? b : null, dst = src === a ? b : a;
+      var mbR = 51.8 + 480 * 1.3, chan = function (ln) { return mbR + 6 + ln * 8; };
       if (a === 'hdd-data' || b === 'hdd-data') {
-        var m = absR(a === 'hdd-data' ? b : a), h = absR('hdd-data');
         if ((a === 'hdd-data' ? b : a) !== 'mb-sata') return null;
-        var y1 = m.y + m.h / 2, y2 = h.y + h.h / 2;
-        return rounded([[m.x + m.w, y1], [697, y1], [697, y2], [h.x, y2]]);
+        var m = absR('mb-sata'), h = absR('hdd-data'), y1 = m.y + m.h / 2, y2 = h.y + h.h / 2, xb = h.x + h.w + 26;
+        return rounded([[m.x + m.w, y1], [chan(0), y1], [chan(0), 590], [xb, 590], [xb, y2], [h.x + h.w, y2]]);
       }
+      var src = /^psu-/.test(a) ? a : /^psu-/.test(b) ? b : null, dst = src === a ? b : a;
       if (!src || LANE[dst] == null) return null;
-      var S0 = absR(src), D = absR(dst), ln = LANE[dst], px = S0.x + S0.w / 2, start = [px, S0.y], yb = 438 - ln * 9, ri = { 0: 0, 3: 1, 4: 2, 5: 3 }[ln], xr = 708 + (ri || 0) * 12, xl = 334 - (ln - 1) * 12;
+      var S0 = absR(src), D = absR(dst), ln = LANE[dst], sy = S0.y + S0.h / 2, start = [S0.x, sy], xr = chan(ln);
       var cx = D.x + D.w / 2, cy = D.y + D.h / 2, pts;
-      if (dst === 'mb-24') pts = [start, [px, yb], [xr, yb], [xr, cy], [D.x + D.w, cy]];
-      else if (/^mb-eps/.test(dst)) { var yt = 5 + (ln - 1) * 6; pts = [start, [px, yb], [xl, yb], [xl, yt], [cx, yt], [cx, D.y]]; }
-      else if (/^gpu-pcie/.test(dst)) { var yg = D.y - 10 - (ln - 3) * 9; pts = [start, [px, yb], [xr, yb], [xr, yg], [cx, yg], [cx, D.y]]; }
-      else if (dst === 'hdd-power') pts = [start, [px, yb], [xr, yb], [xr, cy], [D.x, cy]];
+      if (dst === 'mb-24') pts = [start, [xr, sy], [xr, cy], [D.x + D.w, cy]];
+      else if (/^mb-eps/.test(dst)) { var yt = dst === 'mb-eps' ? 10 : 20; pts = [start, [xr, sy], [xr, yt], [cx, yt], [cx, D.y]]; }
+      else if (/^gpu-pcie/.test(dst)) { var yg = D.y - 12 - (dst === 'gpu-pcie2' ? 8 : 0); pts = [start, [xr, sy], [xr, yg], [cx, yg], [cx, D.y]]; }
+      else if (dst === 'hdd-power') { var xh = D.x + D.w + 14; pts = [start, [xr, sy], [xr, 580], [xh, 580], [xh, cy], [D.x + D.w, cy]]; }
       else return null;
+      if (src !== a) pts.reverse();
+      return rounded(pts);
+    }
+    function routeP(a, b) {
+      if (a === 'hdd-data' || b === 'hdd-data') {
+        if ((a === 'hdd-data' ? b : a) !== 'mb-sata') return null;
+        var m = absR('mb-sata'), h = absR('hdd-data'), y1 = m.y + m.h / 2, y2 = h.y + h.h / 2;
+        return rounded([[m.x + m.w, y1], [512, y1], [512, 468], [356, 468], [356, y2], [h.x, y2]]);
+      }
+      var src = /^psu-/.test(a) ? a : /^psu-/.test(b) ? b : null, dst = src === a ? b : a;
+      if (!src) return null;
+      var S0 = absR(src), D = absR(dst), sy = S0.y + S0.h / 2, ex = S0.x + S0.w, cx = D.x + D.w / 2, cy = D.y + D.h / 2, pts;
+      var I = { 'mb-24': 0, 'mb-eps': 1, 'mb-eps2': 2, 'gpu-pcie': 3, 'gpu-pcie2': 4 }[dst];
+      if (dst === 'hdd-power') pts = [[ex, sy], [350, sy], [350, cy], [D.x, cy]];
+      else if (I == null) return null;
+      else {
+        var vx = 318 + I * 6, yb = 434 + I * 6, xr = 490 + ({ 0: 0, 3: 1, 4: 2 }[I] || 0) * 7;
+        var head = [[ex, sy], [vx, sy], [vx, yb]];
+        if (I === 0) pts = head.concat([[xr, yb], [xr, cy], [D.x + D.w, cy]]);
+        else if (I <= 2) { var xl = 100 - (I - 1) * 8, yt = I === 1 ? 8 : 16; pts = head.concat([[xl, yb], [xl, yt], [cx, yt], [cx, D.y]]); }
+        else { var yg = D.y - 10 - (I - 3) * 7; pts = head.concat([[xr, yb], [xr, yg], [cx, yg], [cx, D.y]]); }
+      }
       if (src !== a) pts.reverse();
       return rounded(pts);
     }
     function pathFor(a, b) {
       if (cur === 'L') { var rt = routeL(a, b); if (rt) return rt; }
-      var A = center(a), B = center(b), da = PORTS[a].dir, db = PORTS[b].dir;
+      if (cur === 'P') { var rp = routeP(a, b); if (rp) return rp; }
+      var A = center(a), B = center(b), da = PG(a).dir, db = PG(b).dir;
       var dist = Math.hypot(B[0] - A[0], B[1] - A[1]), k = Math.max(40, Math.min(230, dist * 0.45));
       var VB = LAY[cur].vb;
       function cl(v, max) { return Math.max(10, Math.min(max - 10, v)); }
@@ -4225,10 +4387,11 @@ body.lb-on { overflow: hidden; }
           return '<button type="button" class="w-tile" data-go="' + t.dataset.tab + '"><strong>' + name + '</strong><span>' + (TDESC[t.dataset.tab] || (sm ? sm.textContent : '')) + '</span><b>Abrir →</b></button>';
         }).join('') + '</div>';
       }
-      var wt = welcomeEl._wt || 'jugar';
-      var TABS = [['jugar', 'Jugar'], ['practica', 'Práctica libre'], ['eval', 'Evaluaciones'], ['reparar', 'Reparar PC'], ['historia', 'Historia'], ['electronica', 'Electrónica']];
+      var wt = welcomeEl._wt || 'curso';
+      var TABS = [['curso', 'Mi curso'], ['jugar', 'Jugar'], ['practica', 'Práctica libre'], ['eval', 'Evaluaciones'], ['reparar', 'Reparar PC'], ['historia', 'Historia'], ['electronica', 'Electrónica']];
       var panel;
-      if (wt === 'jugar') panel =
+      if (wt === 'curso') panel = '<p class="w-sub">Elegí tu curso: los temas del programa, con lecturas, juegos nuevos y los juegos de la app ubicados en cada eje.</p>' + (window.cursoCards ? window.cursoCards() : '');
+      else if (wt === 'jugar') panel =
         '<p class="w-sub">Elegí un modo. Las fases se desbloquean de a una; después de cada fase hay una evaluación de ' + NEV + ' preguntas y al final, la integradora.</p>' +
         '<div class="mode-cards">' +
           card('b', 'Básico', '7 fases con ayuda para ver dónde va cada pieza.', '<li>Cableado, panel frontal, PCs y placa base</li><li>Al final: elegí tu PC paso a paso</li><li>Botón “Mostrar nombres”</li><li>Integradora de 15 preguntas</li>') +
@@ -4267,10 +4430,19 @@ body.lb-on { overflow: hidden; }
         show('niveles'); try { history.replaceState(null, '', '#niveles'); } catch (_) {}
         backToMap();
       } else if (g) {
+        if (window.cuClearFrom) window.cuClearFrom();
         closeWelcome(); show(g.dataset.go); try { history.replaceState(null, '', '#' + g.dataset.go); } catch (_) {}
-        if (g.dataset.hcat) { histCat = g.dataset.hcat; histRender(); } else if (g.dataset.evo) evoPlay(g.dataset.evo); else if (g.dataset.replv) repLvRun(+g.dataset.replv); else if (g.dataset.res && window.resGo) window.resGo(g.dataset.res);
+        if (g.dataset.hcat) { histCat = g.dataset.hcat; histRender(); } else if (g.dataset.evo) evoPlay(g.dataset.evo); else if (g.dataset.replv) repLvRun(+g.dataset.replv); else if (g.dataset.res && window.resGo) window.resGo(g.dataset.res); else if (g.dataset.curso && window.cursoOpen) window.cursoOpen(g.dataset.curso);
       }
     });
+    window.goContent = function (d) {
+      if (d.mode) { store.mode = d.mode; LEVELS = levelsFor(store.mode); save(); show('niveles'); try { history.replaceState(null, '', '#niveles'); } catch (_) {} backToMap(); }
+      else {
+        show(d.go); try { history.replaceState(null, '', '#' + d.go); } catch (_) {}
+        if (d.hcat) { histCat = d.hcat; histRender(); } else if (d.evo) evoPlay(d.evo); else if (d.replv) repLvRun(+d.replv); else if (d.res && window.resGo) window.resGo(d.res);
+      }
+      try { window.scrollTo(0, 0); } catch (_) {}
+    };
     function updateChip() {
       chip.hidden = !M();
       if (M()) { chip.textContent = 'Modo ' + DIFF[M()]; chip.className = 'mode-chip ' + M(); chip.title = 'Cambiar de modo'; }
@@ -7289,13 +7461,690 @@ body.lb-on { overflow: hidden; }
     go('res-intro');
   })();
 
+  /* ---------- Cursos: actividades nuevas (lectura, preguntas, clasificar, ordenar, nombrar) ---------- */
+  var ACT = {
+    /* ===== 1° año · Informática ===== */
+    'c1-intro': { k: 'read', t: '¿Qué es la informática?', d: 'Computadora, sistema informático, ciclo de datos, hardware y software.', html:
+      '<h3>Informática y computadora</h3><p>La <b>informática</b> es la ciencia que estudia cómo guardar, procesar y transmitir la información de forma automática, usando computadoras. La palabra viene de <b>infor</b>mación + auto<b>mática</b>.</p>' +
+      '<p>Una <b>computadora</b> es una máquina electrónica que recibe datos, los procesa siguiendo instrucciones (programas) y entrega resultados. Es una herramienta que facilita el trabajo: escribir, calcular, comunicarse, diseñar, jugar.</p>' +
+      '<p>Un <b>sistema informático</b> está formado por tres partes que trabajan juntas: el <b>hardware</b> (la parte física), el <b>software</b> (los programas) y el <b>usuario</b> (la persona que lo usa).</p>' +
+      '<h3>Ciclo de procesamiento de datos</h3><div class="cu-flow"><span>1 · Entrada</span><i>→</i><span>2 · Proceso</span><i>→</i><span>3 · Salida</span><i>+</i><span>4 · Almacenamiento</span></div>' +
+      '<ul><li><b>Entrada:</b> los datos entran por el teclado, el mouse, el micrófono…</li><li><b>Proceso:</b> el procesador (CPU) los transforma siguiendo un programa.</li><li><b>Salida:</b> el resultado se ve en el monitor, se escucha por los parlantes o se imprime.</li><li><b>Almacenamiento:</b> se guarda en el disco o el pendrive para usarlo después.</li></ul>' +
+      '<h3>Hardware y software</h3><div class="cu-two"><div><b>Hardware</b><p>Todo lo que se puede tocar: gabinete, placa madre, procesador, memoria, disco, teclado, monitor.</p></div><div><b>Software</b><p>Los programas, que no se pueden tocar. Hay software <b>de base</b> (el sistema operativo, como Windows o Linux), <b>de aplicación</b> (Word, PowerPoint, Paint, juegos, navegadores) y <b>de programación</b> (para crear programas).</p></div></div>' +
+      '<h3>Periféricos</h3><table class="res-table"><tr><th>Tipo</th><th>Para qué sirve</th><th>Ejemplos</th></tr><tr><td>Entrada</td><td>Mandan datos a la PC</td><td>Teclado, mouse, micrófono, escáner, cámara web</td></tr><tr><td>Salida</td><td>Muestran el resultado</td><td>Monitor, impresora, parlantes, auriculares, proyector</td></tr><tr><td>Entrada y salida</td><td>Hacen las dos cosas</td><td>Pantalla táctil, impresora multifunción, auriculares con micrófono</td></tr><tr><td>Almacenamiento</td><td>Guardan información</td><td>Disco rígido, SSD, pendrive, tarjeta de memoria</td></tr></table>' },
+    'hw-sw': { k: 'sort', t: 'Juego: ¿hardware o software?', d: 'Clasificá cada cosa: ¿se puede tocar o es un programa?', b: ['Hardware', 'Software'],
+      items: [['Teclado', 0], ['Windows', 1], ['Memoria RAM', 0], ['Word', 1], ['Monitor', 0], ['Paint', 1], ['Placa madre', 0], ['Antivirus', 1], ['Procesador', 0], ['Navegador Chrome', 1], ['Disco rígido', 0], ['PowerPoint', 1], ['Mouse', 0], ['Linux', 1], ['Pendrive', 0], ['Un juego de la PC', 1]] },
+    'perif': { k: 'sort', t: 'Juego: clasificá los periféricos', d: 'Entrada, salida, entrada y salida o almacenamiento.', b: ['Entrada', 'Salida', 'Entrada y salida', 'Almacenamiento'],
+      items: [['Teclado', 0], ['Mouse', 0], ['Micrófono', 0], ['Escáner', 0], ['Cámara web', 0], ['Lector de huellas', 0], ['Monitor', 1], ['Impresora', 1], ['Parlantes', 1], ['Proyector', 1], ['Auriculares', 1], ['Pantalla táctil', 2], ['Impresora multifunción', 2], ['Auriculares con micrófono', 2], ['Pendrive', 3], ['Disco externo', 3], ['Tarjeta SD', 3]] },
+    'ciclo': { k: 'order', t: 'Juego: el ciclo de los datos', d: 'Ordená los pasos: entrada, proceso, salida y almacenamiento.', rounds: [
+      { t: 'Escribir un trabajo en Word y guardarlo', s: ['Escribís el texto con el teclado (entrada)', 'El procesador acomoda las letras en el documento (proceso)', 'El texto aparece en el monitor (salida)', 'Lo guardás en el pendrive (almacenamiento)'] },
+      { t: 'Sacar una foto con la cámara web y verla', s: ['La cámara web toma la imagen (entrada)', 'El procesador la convierte en un archivo de imagen (proceso)', 'La foto se muestra en la pantalla (salida)', 'Se guarda en la carpeta Imágenes del disco (almacenamiento)'] },
+      { t: 'Hacer una cuenta en la calculadora', s: ['Tocás 25 + 17 con el mouse o el teclado (entrada)', 'El procesador hace la suma (proceso)', 'Aparece 42 en la pantalla (salida)', 'El resultado queda en el historial (almacenamiento)'] }] },
+    'capacidad': { k: 'widget', w: 'unidades', t: 'Capacidad de almacenamiento', d: 'Bits, bytes, KB, MB, GB y TB: calculadora y desafíos.' },
+    'cap-quiz': { k: 'mc', t: 'Preguntas: capacidad de almacenamiento', d: '8 preguntas sobre unidades y dispositivos.', q: [
+      ['¿Cuántos bits tiene 1 byte?', ['8', '10', '16', '1024'], 'Un byte son 8 bits: alcanza para guardar una letra.'],
+      ['¿Cuál es la unidad más chica de información?', ['El bit', 'El byte', 'El kilobyte', 'El píxel'], 'El bit vale 0 o 1. Es la unidad mínima.'],
+      ['1 GB son…', ['1024 MB', '1000 KB', '100 MB', '1024 TB'], 'Cada unidad es 1024 veces la anterior: 1 GB = 1024 MB.'],
+      ['¿Qué es más grande?', ['1 TB', '1 GB', '1 MB', '1 KB'], 'El orden es KB < MB < GB < TB.'],
+      ['Una canción en MP3 pesa más o menos…', ['4 MB', '4 TB', '4 bytes', '4 GB'], 'Una canción comprimida pesa unos pocos megabytes.'],
+      ['¿Qué dispositivo guarda más información?', ['Un disco rígido de 2 TB', 'Un pendrive de 64 GB', 'Un CD de 700 MB', 'Un disquete de 1,44 MB'], '2 TB son más de 2000 GB.'],
+      ['¿Por qué un pendrive de 32 GB muestra unos 29 GB en Windows?', ['Porque el fabricante cuenta 1 GB = 1000 MB y Windows 1 GB = 1024 MB', 'Porque está roto', 'Porque tiene virus', 'Porque es falso siempre'], 'Los fabricantes usan múltiplos de 1000 y Windows de 1024: por eso “falta” un poco.'],
+      ['¿Cuánto es la mitad de 1 KB?', ['512 bytes', '500 bits', '50 bytes', '1024 bits'], '1 KB = 1024 bytes, la mitad son 512 bytes.']] },
+    'c1-win': { k: 'read', t: 'Windows: ventanas, archivos y carpetas', d: 'Escritorio, partes de una ventana, explorador, papelera, Paint y atajos.', html:
+      '<p>El <b>sistema operativo</b> es el programa principal: arranca la computadora, maneja el hardware y permite usar los demás programas. Windows es el más usado en las PC; también existen Linux y macOS.</p>' +
+      '<h3>El escritorio</h3><ul><li><b>Íconos:</b> dibujitos que abren programas, archivos o carpetas.</li><li><b>Barra de tareas:</b> abajo; muestra los programas abiertos, la hora y el botón <b>Inicio</b>.</li><li><b>Papelera de reciclaje:</b> guarda lo que borrás, por si te arrepentís. Se vacía para borrarlo de verdad.</li></ul>' +
+      '<h3>Partes de una ventana</h3><ul><li><b>Barra de título</b> con el nombre del programa o carpeta.</li><li>Botones <b>Minimizar</b> (—), <b>Maximizar</b> (□) y <b>Cerrar</b> (✕).</li><li><b>Cinta de opciones</b> o barra de menú, con las herramientas.</li><li><b>Barra de desplazamiento</b> para ver lo que no entra.</li><li><b>Barra de estado</b> abajo, con información.</li></ul>' +
+      '<h3>Archivos, carpetas y unidades</h3><p>Un <b>archivo</b> es información guardada con un nombre y una <b>extensión</b> que dice su tipo: <code>.docx</code> (Word), <code>.pptx</code> (PowerPoint), <code>.jpg</code> o <code>.png</code> (imagen), <code>.mp3</code> (música), <code>.mp4</code> (video), <code>.pdf</code>, <code>.zip</code> (comprimido), <code>.exe</code> (programa). Una <b>carpeta</b> agrupa archivos. Las <b>unidades</b> son los discos: <b>C:</b> es el disco principal y el pendrive aparece como otra letra (D:, E:…).</p>' +
+      '<p>Con el <b>Explorador de archivos</b> (Windows + E) se crean, copian, mueven, renombran y borran archivos y carpetas. El <b>Panel de control</b> o <b>Configuración</b> sirve para ajustar la PC: pantalla, sonido, usuarios, programas. <b>Paint</b> es el programa de dibujo de Windows.</p>' +
+      '<h3>Atajos de teclado</h3><table class="res-table"><tr><th>Atajo</th><th>Qué hace</th></tr><tr><td>Ctrl + C</td><td>Copiar</td></tr><tr><td>Ctrl + X</td><td>Cortar</td></tr><tr><td>Ctrl + V</td><td>Pegar</td></tr><tr><td>Ctrl + Z</td><td>Deshacer</td></tr><tr><td>F2</td><td>Cambiar el nombre</td></tr><tr><td>Supr</td><td>Mandar a la papelera</td></tr><tr><td>Alt + Tab</td><td>Cambiar de ventana</td></tr><tr><td>Windows + E</td><td>Abrir el Explorador</td></tr><tr><td>Windows + D</td><td>Mostrar el escritorio</td></tr><tr><td>Alt + F4</td><td>Cerrar la ventana</td></tr></table>' },
+    'win-ventana': { k: 'label', t: 'Juego: las partes de Windows', d: 'Poné el nombre a cada parte de la ventana y del escritorio.', svg: 'win' },
+    'win-ext': { k: 'sort', t: 'Juego: ¿qué tipo de archivo es?', d: 'Clasificá cada archivo por su extensión.', b: ['Documento', 'Imagen', 'Música o video', 'Programa', 'Comprimido'],
+      items: [['tarea.docx', 0], ['informe.pdf', 0], ['notas.txt', 0], ['exposicion.pptx', 0], ['foto.jpg', 1], ['dibujo.png', 1], ['paint.bmp', 1], ['cancion.mp3', 2], ['video.mp4', 2], ['audio.wav', 2], ['instalador.exe', 3], ['juego.exe', 3], ['trabajos.zip', 4], ['fotos.rar', 4]] },
+    'win-quiz': { k: 'mc', t: 'Preguntas: Windows', d: '10 preguntas sobre el sistema operativo.', q: [
+      ['¿Qué es Windows?', ['Un sistema operativo', 'Un procesador de texto', 'Un navegador', 'Un antivirus'], 'Windows es el sistema operativo: el programa principal de la PC.'],
+      ['¿Qué botón achica la ventana a la barra de tareas sin cerrarla?', ['Minimizar', 'Maximizar', 'Cerrar', 'Restaurar'], 'Minimizar (—) la esconde en la barra de tareas.'],
+      ['¿Dónde van los archivos que borrás con Supr?', ['A la papelera de reciclaje', 'Se borran para siempre', 'Al escritorio', 'Al pendrive'], 'Quedan en la papelera hasta que la vacíes.'],
+      ['¿Qué atajo copia lo seleccionado?', ['Ctrl + C', 'Ctrl + V', 'Ctrl + X', 'Ctrl + Z'], 'Ctrl + C copia; Ctrl + V pega.'],
+      ['¿Qué atajo deshace lo último que hiciste?', ['Ctrl + Z', 'Ctrl + C', 'Alt + F4', 'F2'], 'Ctrl + Z deshace.'],
+      ['¿Para qué sirve una carpeta?', ['Para agrupar y ordenar archivos', 'Para acelerar la PC', 'Para imprimir', 'Para borrar virus'], 'Las carpetas ordenan los archivos.'],
+      ['¿Qué programa de Windows sirve para dibujar?', ['Paint', 'Explorador', 'Bloc de notas', 'Panel de control'], 'Paint es el programa de dibujo.'],
+      ['¿Qué tecla sirve para cambiar el nombre de un archivo?', ['F2', 'F5', 'Esc', 'Tab'], 'Seleccionás el archivo y apretás F2.'],
+      ['¿Qué letra tiene normalmente el disco principal?', ['C:', 'A:', 'Z:', 'P:'], 'El disco donde está Windows es C:.'],
+      ['¿Dónde se cambia el fondo de pantalla o el volumen?', ['En Configuración o Panel de control', 'En Paint', 'En la papelera', 'En Word'], 'La configuración de la PC está en Configuración / Panel de control.']] },
+    'c1-word': { k: 'read', t: 'Word: el procesador de texto', d: 'Formato, diseño de página, imágenes y ortografía.', html:
+      '<p><b>Microsoft Word</b> es un procesador de texto: sirve para escribir, corregir y darle formato a documentos (trabajos prácticos, informes, cartas). Los archivos se guardan como <code>.docx</code>.</p>' +
+      '<h3>La cinta de opciones</h3><table class="res-table"><tr><th>Pestaña</th><th>Qué tiene</th></tr><tr><td>Inicio</td><td>Fuente (tipo, tamaño, color, <b>negrita</b>, <i>cursiva</i>, <u>subrayado</u>), párrafo (alineación, viñetas, interlineado), copiar y pegar.</td></tr><tr><td>Insertar</td><td>Imágenes, tablas, formas, encabezado y pie de página, número de página, portada.</td></tr><tr><td>Diseño / Disposición</td><td>Márgenes, orientación (vertical u horizontal), tamaño del papel (A4, Oficio), columnas.</td></tr><tr><td>Revisar</td><td>Ortografía y gramática (F7), sinónimos, contar palabras, comentarios.</td></tr></table>' +
+      '<h3>Consejos para un buen trabajo</h3><ul><li>Una portada con título, nombre, curso y escuela.</li><li>Títulos más grandes y en negrita; texto justificado y de tamaño 11 o 12.</li><li>Imágenes con <b>Ajuste de texto</b> para que no desarmen el párrafo.</li><li>Revisar la ortografía antes de entregar y <b>guardar seguido</b> (en Word en español: Ctrl + G).</li></ul>' +
+      '<h3>Atajos útiles en Word (en español)</h3><table class="res-table"><tr><td>Ctrl + N</td><td>Negrita</td></tr><tr><td>Ctrl + K</td><td>Cursiva</td></tr><tr><td>Ctrl + S</td><td>Subrayado</td></tr><tr><td>Ctrl + G</td><td>Guardar</td></tr><tr><td>Ctrl + P</td><td>Imprimir</td></tr><tr><td>F7</td><td>Revisar ortografía</td></tr></table>' },
+    'word-pest': { k: 'sort', t: 'Juego: ¿en qué pestaña está?', d: 'Ubicá cada herramienta de Word en su pestaña.', b: ['Inicio', 'Insertar', 'Disposición', 'Revisar'],
+      items: [['Negrita', 0], ['Color de fuente', 0], ['Alineación centrada', 0], ['Viñetas', 0], ['Imagen', 1], ['Tabla', 1], ['Encabezado', 1], ['Número de página', 1], ['Márgenes', 2], ['Orientación', 2], ['Tamaño del papel', 2], ['Columnas', 2], ['Ortografía y gramática', 3], ['Sinónimos', 3], ['Contar palabras', 3]] },
+    'word-quiz': { k: 'mc', t: 'Preguntas: Word', d: '8 preguntas sobre el procesador de texto.', q: [
+      ['¿Para qué sirve Word?', ['Para escribir y dar formato a documentos', 'Para hacer presentaciones con diapositivas', 'Para navegar por internet', 'Para dibujar'], 'Word es un procesador de texto.'],
+      ['¿Con qué extensión se guarda un documento de Word?', ['.docx', '.pptx', '.jpg', '.exe'], 'Los documentos de Word son .docx.'],
+      ['¿Qué tecla revisa la ortografía?', ['F7', 'F5', 'F2', 'Esc'], 'F7 abre la revisión ortográfica.'],
+      ['¿Dónde se cambian los márgenes de la hoja?', ['En Disposición (Diseño de página)', 'En Inicio', 'En Revisar', 'En Insertar'], 'Márgenes, orientación y tamaño están en Disposición.'],
+      ['¿Cómo se pone una foto en el documento?', ['Insertar → Imágenes', 'Inicio → Negrita', 'Revisar → Ortografía', 'Archivo → Cerrar'], 'Las imágenes se agregan desde Insertar.'],
+      ['¿Qué es el encabezado?', ['Un texto que se repite arriba de cada página', 'El título de la portada', 'La primera letra grande', 'Un tipo de letra'], 'Encabezado arriba y pie de página abajo, en todas las hojas.'],
+      ['¿Qué alineación deja el texto parejo de los dos lados?', ['Justificada', 'Izquierda', 'Centrada', 'Derecha'], 'Justificar alinea ambos márgenes.'],
+      ['¿Qué orientación usarías para una tabla muy ancha?', ['Horizontal', 'Vertical', 'Diagonal', 'Ninguna'], 'La hoja horizontal da más ancho.']] },
+    'c1-ppt': { k: 'read', t: 'PowerPoint: presentaciones', d: 'Diapositivas, objetos, transiciones y animaciones.', html:
+      '<p><b>PowerPoint</b> sirve para hacer <b>presentaciones</b> con diapositivas, para exponer un tema frente al curso. Los archivos se guardan como <code>.pptx</code>.</p>' +
+      '<ul><li><b>Diapositiva:</b> cada “hoja” de la presentación. Se elige un <b>diseño</b> (título, título y contenido, dos columnas…).</li><li><b>Tema:</b> colores, fondos y letras que se aplican a todas las diapositivas.</li><li><b>Objetos:</b> cuadros de texto, imágenes, formas, gráficos, tablas, videos.</li><li><b>Transición:</b> el efecto <b>entre</b> una diapositiva y la siguiente.</li><li><b>Animación:</b> el efecto de un <b>objeto</b> dentro de la diapositiva (un texto que entra volando, una imagen que aparece).</li><li><b>F5</b> empieza la presentación desde el principio; <b>Esc</b> la termina.</li></ul>' +
+      '<h3>Regla del 6 × 6</h3><p>Para que se lea bien: no más de <b>6 renglones</b> por diapositiva y no más de <b>6 palabras</b> por renglón. Mejor palabras clave e imágenes que párrafos largos. Letra grande, buen contraste y pocas animaciones.</p>' },
+    'ppt-sort': { k: 'sort', t: 'Juego: ¿transición o animación?', d: 'Clasificá cada efecto de PowerPoint.', b: ['Transición (entre diapositivas)', 'Animación (de un objeto)'],
+      items: [['La diapositiva entera se desvanece al pasar a la siguiente', 0], ['El paso a la siguiente diapositiva es como pasar la página', 0], ['La nueva diapositiva entra deslizándose', 0], ['Un título entra volando desde la izquierda', 1], ['Una foto aparece al hacer clic', 1], ['Las viñetas aparecen de a una', 1], ['Un gráfico gira para destacarse', 1], ['Cambio de diapositiva con efecto “cubo”', 0]] },
+    'ppt-quiz': { k: 'mc', t: 'Preguntas: PowerPoint', d: '7 preguntas sobre presentaciones.', q: [
+      ['¿Para qué sirve PowerPoint?', ['Para hacer presentaciones con diapositivas', 'Para escribir cartas', 'Para hacer cálculos', 'Para editar fotos'], 'PowerPoint es para presentaciones.'],
+      ['¿Qué tecla empieza la presentación desde el principio?', ['F5', 'F7', 'F2', 'Supr'], 'F5 inicia la presentación.'],
+      ['El efecto entre una diapositiva y la siguiente se llama…', ['Transición', 'Animación', 'Viñeta', 'Tema'], 'Transición = entre diapositivas.'],
+      ['El efecto de una imagen que entra volando se llama…', ['Animación', 'Transición', 'Diseño', 'Fondo'], 'Animación = efecto de un objeto.'],
+      ['¿Cuál es un buen consejo para una diapositiva?', ['Pocas palabras clave y letra grande', 'Copiar párrafos largos', 'Letra chica para que entre todo', 'Muchas animaciones juntas'], 'Regla del 6 × 6: poco texto, bien grande.'],
+      ['¿Con qué extensión se guarda una presentación?', ['.pptx', '.docx', '.mp3', '.txt'], 'Las presentaciones son .pptx.'],
+      ['¿Qué aplica los mismos colores y letras a todas las diapositivas?', ['El tema', 'La transición', 'La animación', 'El zoom'], 'El tema da un estilo común.']] },
+    'seguridad': { k: 'mc', t: 'Seguridad y ética informática', d: '8 preguntas para cuidarte en la compu y en internet.', q: [
+      ['¿Cuál es la contraseña más segura?', ['Mate.Verde-2026!', '123456', 'tunombre', 'contraseña'], 'Larga, con mayúsculas, números y símbolos, y difícil de adivinar.'],
+      ['Te llega un mensaje: “Ganaste un celular, poné tus datos en este link”. ¿Qué hacés?', ['No entro y lo borro: es un engaño (phishing)', 'Pongo mis datos rápido', 'Se lo reenvío a todos', 'Pongo los datos de mis papás'], 'Es phishing: intentan robar datos.'],
+      ['¿Qué es un virus informático?', ['Un programa que daña la PC o roba información', 'Una pieza rota', 'Un cable suelto', 'Un tipo de pantalla'], 'Es software malicioso (malware).'],
+      ['¿Qué ayuda a proteger la PC?', ['Un antivirus actualizado y no abrir archivos raros', 'Apagarla con el botón siempre', 'Tener el escritorio lleno', 'Usar la misma contraseña en todo'], 'Antivirus y cuidado con lo que se descarga.'],
+      ['¿Está bien compartir la contraseña con amigos?', ['No, la contraseña es personal', 'Sí, siempre', 'Solo por WhatsApp', 'Solo si es corta'], 'Nunca se comparte.'],
+      ['Si ves que molestan a un compañero en un grupo, ¿qué es mejor hacer?', ['No reenviar, apoyarlo y avisar a un adulto', 'Sumarse a las burlas', 'Compartirlo en otros grupos', 'Ignorarlo siempre'], 'El ciberacoso se frena no difundiendo y pidiendo ayuda.'],
+      ['¿Por qué conviene guardar los trabajos en dos lugares (PC y pendrive)?', ['Para tener una copia de seguridad', 'Para que ocupen más', 'Porque lo pide Windows', 'No conviene'], 'Una copia de seguridad evita perder el trabajo.'],
+      ['Usar fotos o textos de otra persona sin decir de quién son…', ['No es correcto: hay que citar la fuente', 'Está bien siempre', 'Es obligatorio', 'Mejora la nota'], 'Respetar la autoría es parte de la ética.']] },
+
+    /* ===== 4° año · Instalación de computadoras ===== */
+    'c4-org': { k: 'read', t: 'Organización y estructura de la computadora', d: 'CPU, memoria, entrada/salida, buses, binario y tipos de dispositivos.', html:
+      '<p>El <b>hardware</b> es la parte física de la computadora. En su forma más simple, una computadora tiene una <b>unidad central de proceso (CPU)</b>, una <b>unidad de memoria</b> y una <b>unidad de entrada/salida</b>, unidas por líneas de comunicación llamadas <b>bus</b>.</p>' +
+      '<div class="cu-flow"><span>Entrada</span><i>⇄</i><span>CPU</span><i>⇄</i><span>Memoria</span><i>⇄</i><span>Salida</span></div><p class="res-note">Todos se comunican por el bus: datos, direcciones y señales de control.</p>' +
+      '<ul><li>La <b>memoria</b> está organizada en celdas; cada una tiene una <b>dirección</b> única y guarda una instrucción o un dato.</li><li>La <b>CPU</b> ejecuta las instrucciones para procesar los datos y controla toda la computadora.</li><li>Cada periférico de entrada/salida también tiene una dirección para ser identificado.</li><li>Internamente todo se guarda en <b>sistema binario</b>: solo 0 y 1. Cada 0 o 1 es un <b>bit</b> (binary digit).</li></ul>' +
+      '<h3>Tipos de dispositivos según su función</h3><table class="res-table"><tr><th>Tipo</th><th>Función</th><th>Ejemplos</th></tr><tr><td>Entrada</td><td>Ingresan datos</td><td>Teclado, mouse, escáner</td></tr><tr><td>Salida</td><td>Muestran resultados</td><td>Monitor, impresora, parlantes</td></tr><tr><td>Comunicación</td><td>Conectan computadoras entre sí</td><td>Módem, placa de red, router</td></tr><tr><td>Almacenamiento</td><td>Guardan datos</td><td>Disco duro, CD, DVD, pendrive, tarjeta de memoria</td></tr><tr><td>Cómputo</td><td>Procesan y controlan</td><td>CPU, memoria, bus de datos</td></tr></table>' +
+      '<h3>Las memorias</h3><div class="cu-two"><div><b>RAM</b><p>Memoria principal de trabajo. Es <b>volátil</b>: se borra al apagar la PC.</p></div><div><b>ROM</b><p>Solo lectura y <b>permanente</b>: guarda lo que la PC necesita para arrancar (el firmware BIOS/UEFI).</p></div></div><p><b>Caché:</b> memoria volátil pero muy rápida, dentro del procesador, para las instrucciones y datos que se usan todo el tiempo.</p>' },
+    'disp5': { k: 'sort', t: 'Juego: tipos de dispositivos', d: 'Entrada, salida, comunicación, almacenamiento o cómputo.', b: ['Entrada', 'Salida', 'Comunicación', 'Almacenamiento', 'Cómputo'],
+      items: [['Teclado', 0], ['Escáner', 0], ['Micrófono', 0], ['Monitor', 1], ['Impresora', 1], ['Parlantes', 1], ['Módem', 2], ['Placa de red', 2], ['Router', 2], ['Disco duro', 3], ['DVD', 3], ['Tarjeta de memoria', 3], ['Procesador (CPU)', 4], ['Memoria RAM', 4], ['Bus de datos', 4]] },
+    'memorias': { k: 'sort', t: 'Juego: RAM, ROM o caché', d: '¿A qué memoria corresponde cada característica?', b: ['RAM', 'ROM', 'Caché'],
+      items: [['Se borra al apagar la PC y es la memoria principal de trabajo', 0], ['Se mide en GB y se coloca en ranuras DIMM', 0], ['Guarda los programas abiertos mientras los usás', 0], ['Solo se puede leer y no se borra al apagar', 1], ['Guarda la información para arrancar la PC (firmware)', 1], ['Está en un chip de la placa madre con el BIOS/UEFI', 1], ['Está dentro del procesador y es la más rápida', 2], ['Guarda las instrucciones que el procesador usa todo el tiempo', 2], ['Se organiza en niveles L1, L2 y L3', 2]] },
+    'binario': { k: 'widget', w: 'binario', t: 'Sistema binario', d: 'Prendé y apagá bits para formar números: conversor y juego.' },
+    'calor-read': { k: 'read', t: 'Calor, electricidad y electrónica', d: 'Qué se calienta en la PC y cómo se enfría.', html:
+      '<p>El calor está presente en todo sistema electrónico. Un exceso de calor hace que los equipos fallen, se cuelguen o se rompan, por eso se usan sistemas para <b>disiparlo</b>.</p>' +
+      '<h3>¿Qué componentes generan más calor?</h3><ul><li><b>Procesador:</b> necesita disipación activa (cooler).</li><li><b>Placa de video:</b> en alto rendimiento consume mucho y llega a 80-90 °C.</li><li><b>Fuente de alimentación:</b> produce mucho calor; trae su propio ventilador.</li><li><b>Discos duros y lectoras:</b> producen bastante.</li><li><b>RAM, placa madre y chipset:</b> menos calor; alcanza con refrigeración pasiva.</li></ul>' +
+      '<div class="cu-two"><div><b>Refrigeración activa</b><p>Usa energía y partes que se mueven: ventiladores (coolers), bombas de refrigeración líquida.</p></div><div><b>Refrigeración pasiva</b><p>Sin partes móviles: disipadores de aluminio o cobre, heatpipes, pasta térmica, el propio gabinete.</p></div></div>' +
+      '<h3>¿Cómo viaja el calor?</h3><table class="res-table"><tr><th>Forma</th><th>Cómo es</th><th>Ejemplo en la PC</th></tr><tr><td>Conducción</td><td>Por contacto, a través de un material</td><td>Del procesador a la pasta térmica y al disipador</td></tr><tr><td>Convección</td><td>Un fluido (aire o agua) se mueve y se lleva el calor</td><td>El ventilador saca el aire caliente del disipador</td></tr><tr><td>Radiación</td><td>Por ondas, sin tocar</td><td>El calor que sentís cerca de una placa de video caliente</td></tr></table>' +
+      '<p><b>Efecto térmico de la corriente (efecto Joule):</b> cuando la corriente pasa por un conductor, hace vibrar sus átomos; a más vibración, más temperatura. Por eso todo lo que usa electricidad se calienta.</p>' +
+      '<p><b>Electricidad y electrónica:</b> la electricidad es la energía que mueve a la PC; la electrónica usa esa corriente, controlando el flujo de electrones en circuitos (transistores, chips), para procesar, guardar y transmitir información.</p>' },
+    'calor-sort': { k: 'sort', t: 'Juego: refrigeración activa o pasiva', d: 'Clasificá cada sistema para enfriar la PC.', b: ['Activa (con energía y movimiento)', 'Pasiva (sin partes móviles)'],
+      items: [['Cooler del procesador con ventilador', 0], ['Ventilador del gabinete', 0], ['Bomba de refrigeración líquida', 0], ['Ventilador de la fuente', 0], ['Ventiladores de la placa de video', 0], ['Disipador de aluminio de la memoria RAM', 1], ['Pasta térmica', 1], ['Disipador del chipset', 1], ['Heatpipes de cobre', 1], ['Disipador del disco M.2', 1]] },
+    'calor-transf': { k: 'sort', t: 'Juego: conducción, convección o radiación', d: '¿Cómo viaja el calor en cada caso?', b: ['Conducción', 'Convección', 'Radiación'],
+      items: [['El calor pasa del procesador al disipador a través de la pasta térmica', 0], ['La base de cobre del cooler se calienta al tocar el procesador', 0], ['Un cable caliente calienta la pieza que toca', 0], ['El ventilador saca el aire caliente del gabinete', 1], ['El aire caliente sube y sale por arriba del gabinete', 1], ['El líquido de la refrigeración líquida lleva el calor al radiador', 1], ['Sentís calor cerca de la placa de video sin tocarla', 2], ['El sol que entra por la ventana calienta el gabinete', 2]] },
+    'calor-quiz': { k: 'mc', t: 'Preguntas: calor y refrigeración', d: '8 preguntas del práctico de calor y electricidad.', q: [
+      ['¿Qué componente necesita casi siempre refrigeración activa?', ['El procesador', 'La pila CMOS', 'El cable SATA', 'La memoria ROM'], 'El procesador necesita un cooler.'],
+      ['¿Hasta qué temperatura puede llegar una placa de video exigida?', ['80 a 90 °C', '20 °C', '200 °C', '0 °C'], 'Por eso las placas de video traen grandes ventiladores.'],
+      ['¿Para qué sirve la pasta térmica?', ['Para mejorar el contacto y la conducción entre procesador y disipador', 'Para pegar el procesador', 'Para aislar la electricidad', 'Para que el ventilador gire'], 'Rellena las imperfecciones y conduce el calor.'],
+      ['¿Qué tipo de refrigeración es un disipador sin ventilador?', ['Pasiva', 'Activa', 'Líquida', 'Eléctrica'], 'No tiene partes móviles.'],
+      ['El ventilador que mueve el aire caliente es un ejemplo de…', ['Convección', 'Conducción', 'Radiación', 'Inducción'], 'El aire en movimiento se lleva el calor.'],
+      ['¿Por qué se calienta un conductor cuando pasa corriente?', ['Porque sus átomos vibran más (efecto térmico)', 'Porque tiene virus', 'Por la luz del monitor', 'No se calienta'], 'El efecto Joule convierte energía eléctrica en calor.'],
+      ['¿Qué estudia la electrónica?', ['Circuitos que controlan el flujo de electrones para procesar información', 'Solo los enchufes', 'Los programas de la PC', 'Los gabinetes'], 'La electrónica controla corrientes para manejar información.'],
+      ['¿Qué puede pasar si la PC se calienta demasiado?', ['Se cuelga, se apaga sola o se dañan piezas', 'Anda más rápido', 'No pasa nada', 'Mejora la imagen'], 'Por eso hay que limpiar el polvo y cuidar la ventilación.']] },
+    'placa-quiz': { k: 'mc', t: 'Preguntas: la placa madre y sus componentes', d: '10 preguntas del trabajo práctico de la placa madre.', q: [
+      ['¿Qué es la placa madre?', ['El circuito principal que conecta y alimenta a todos los componentes', 'Un tipo de procesador', 'La tapa del gabinete', 'Un programa'], 'Interconecta, alimenta y coordina todo.'],
+      ['¿Dónde se coloca el procesador?', ['En el zócalo (socket)', 'En una ranura PCIe', 'En el puerto SATA', 'En la ranura DIMM'], 'El socket tiene una palanca para fijarlo.'],
+      ['¿Para qué sirven las muescas de las ranuras de RAM?', ['Para que solo entre el tipo de memoria correcto', 'Para ventilar', 'Para decorar', 'Para atornillar'], 'DDR4 y DDR5 tienen la muesca en otro lugar.'],
+      ['¿Qué maneja el puente sur del chipset?', ['Los periféricos más lentos: SATA, USB, audio, red', 'Solo el procesador', 'La pantalla', 'La fuente'], 'El puente norte manejaba lo rápido (RAM y video); hoy está dentro del procesador.'],
+      ['¿Qué se conecta en una ranura PCI Express x16?', ['La placa de video', 'La memoria RAM', 'El cable de 24 pines', 'El cooler'], 'PCIe x16 es para la placa de video.'],
+      ['¿Qué tipo de disco va directo sobre la placa en una ranura chiquita?', ['M.2 (NVMe)', 'HDD de 3,5”', 'DVD', 'Disquete'], 'M.2 se atornilla directo a la placa.'],
+      ['¿Qué puerto del panel trasero sirve para la red con cable?', ['RJ-45 (Ethernet)', 'HDMI', 'USB-C', 'Audio 3,5 mm'], 'RJ-45 es el conector de red.'],
+      ['¿Qué hace el BIOS/UEFI al encender la PC?', ['El POST (autodiagnóstico) y carga el sistema operativo', 'Enfría el procesador', 'Muestra videos', 'Guarda los documentos'], 'Es el primer programa que se ejecuta.'],
+      ['¿Para qué sirve la pila CMOS (CR2032)?', ['Para mantener la hora y la configuración del BIOS con la PC apagada', 'Para encender la PC', 'Para cargar el celular', 'Para la placa de video'], 'Es una pila de litio redonda.'],
+      ['¿Qué significa Dual Channel en la memoria RAM?', ['Usar dos módulos en paralelo para que vaya más rápido', 'Tener dos placas madre', 'Usar dos procesadores', 'Conectar dos monitores'], 'Dos módulos en canales distintos duplican el ancho de banda.']] },
+    'cpu-read': { k: 'read', t: 'Procesador: instrucciones, registros y arquitecturas', d: 'Encapsulados, ciclo de instrucción, Von Neumann y Harvard.', html:
+      '<p>El <b>procesador</b> es el cerebro del sistema: ejecuta todas las instrucciones de los programas. Es una pastilla de silicio que va en el <b>socket</b> de la placa madre (en las notebooks suele ir soldado). Los fabricantes más conocidos son <b>Intel</b> y <b>AMD</b>.</p>' +
+      '<h3>Encapsulados</h3><table class="res-table"><tr><th>Tipo</th><th>Cómo es</th></tr><tr><td>PGA</td><td>Los pines están en el procesador y entran en agujeritos del socket.</td></tr><tr><td>LGA</td><td>El procesador tiene contactos planos y los pines están en el socket de la placa.</td></tr><tr><td>BGA</td><td>El procesador va soldado a la placa con bolitas de estaño (notebooks, celulares).</td></tr></table>' +
+      '<h3>Componentes</h3><ul><li><b>Núcleos:</b> cada uno ejecuta instrucciones por su cuenta.</li><li><b>Caché:</b> memoria rapidísima interna.</li><li><b>Controlador de memoria:</b> se comunica con la RAM.</li><li><b>Gráficos integrados</b> y otros elementos auxiliares.</li><li>Dentro de cada núcleo: <b>ALU</b> (hace las cuentas), <b>unidad de control</b> (dirige) y <b>registros</b> (cajitas de memoria ultrarrápida).</li></ul>' +
+      '<h3>Instrucciones y registros</h3><p>Una <b>instrucción</b> es una orden que el procesador entiende. Tiene dos campos: el <b>código de operación</b> (qué hacer: sumar, mover, comparar) y los <b>datos u operandos</b> (con qué registros o valores). El conjunto de instrucciones de un procesador se llama <b>ISA</b> (x86 en las PC, ARM en celulares). La instrucción se guarda en el <b>registro de instrucción</b> para decodificarla.</p>' +
+      '<div class="cu-flow"><span>Leer la instrucción</span><i>→</i><span>Buscar los datos</span><i>→</i><span>Realizar la operación</span><i>→</i><span>Pasar a la siguiente</span></div><p class="res-note">Todo sincronizado por el <b>reloj</b> del procesador.</p>' +
+      '<h3>Von Neumann y Harvard</h3><div class="cu-two"><div><b>Von Neumann</b><p>Una sola memoria para instrucciones y datos, y un solo camino (bus). Es más simple, pero instrucciones y datos tienen que turnarse.</p></div><div><b>Harvard</b><p>Memorias y buses separados para instrucciones y datos: puede leer los dos a la vez. Se usa en microcontroladores y en la caché L1 de los procesadores (L1 de instrucciones y L1 de datos).</p></div></div>' },
+    'vn-harv': { k: 'sort', t: 'Juego: Von Neumann o Harvard', d: 'Clasificá cada característica de la arquitectura.', b: ['Von Neumann', 'Harvard'],
+      items: [['Una sola memoria para instrucciones y datos', 0], ['Un solo bus: instrucciones y datos se turnan', 0], ['Es la base de casi todas las computadoras de uso general', 0], ['Su límite se llama “cuello de botella”', 0], ['Memorias separadas para instrucciones y datos', 1], ['Puede leer una instrucción y un dato al mismo tiempo', 1], ['Se usa en microcontroladores', 1], ['Se usa en la caché L1, dividida en instrucciones y datos', 1]] },
+    'cpu-quiz': { k: 'mc', t: 'Preguntas: el procesador', d: '8 preguntas de la guía del procesador.', q: [
+      ['¿En qué encapsulado los pines están en el socket de la placa?', ['LGA', 'PGA', 'BGA', 'DIMM'], 'LGA: Land Grid Array, contactos planos en el procesador.'],
+      ['¿Qué encapsulado va soldado (notebooks)?', ['BGA', 'LGA', 'PGA', 'ATX'], 'BGA usa bolitas de estaño.'],
+      ['¿Qué parte del procesador hace las cuentas?', ['La ALU', 'La caché', 'El reloj', 'El socket'], 'Unidad aritmético-lógica.'],
+      ['¿Qué indica el código de operación de una instrucción?', ['Qué operación hay que hacer', 'La temperatura', 'La velocidad del ventilador', 'El tamaño del disco'], 'Por ejemplo: sumar, mover, comparar.'],
+      ['¿Qué sincroniza todos los bloques del procesador?', ['El reloj', 'La pila CMOS', 'El disco', 'El monitor'], 'Cada tic del reloj es un paso.'],
+      ['¿Cuál es el orden del ciclo?', ['Leer instrucción → buscar datos → operar → siguiente', 'Operar → leer → apagar', 'Buscar datos → apagar → leer', 'Siguiente → operar → leer'], 'Es el ciclo de instrucción.'],
+      ['En la arquitectura Harvard…', ['Instrucciones y datos tienen memorias separadas', 'Hay una sola memoria', 'No hay memoria', 'Solo hay disco'], 'Por eso puede leer las dos cosas a la vez.'],
+      ['¿Qué conjunto de instrucciones usan las PC con Intel y AMD?', ['x86', 'ARM', 'HTML', 'USB'], 'x86 (en su versión de 64 bits, x86-64).']] },
+
+    /* ===== 5° año · Instalación y reemplazo de componentes internos ===== */
+    'fuente-read': { k: 'read', t: 'La fuente de alimentación', d: 'Etapas, CA y CC, magnitudes, etiqueta, conectores y multímetro.', html:
+      '<p>La fuente convierte la <b>corriente alterna (CA)</b> de la red (220 V, 50 Hz) en <b>corriente continua (CC)</b> de 12 V, 5 V y 3,3 V para la placa madre, los discos, la placa de video y las lectoras.</p>' +
+      '<div class="cu-two"><div><b>Corriente alterna</b><p>Cambia de sentido muchas veces por segundo (50 en Argentina). Su gráfico es una onda.</p></div><div><b>Corriente continua</b><p>Va siempre en el mismo sentido y con un valor constante. Su gráfico es una línea recta.</p></div></div>' +
+      '<h3>Las 4 etapas</h3><div class="cu-flow"><span>1 · Transformación</span><i>→</i><span>2 · Rectificación</span><i>→</i><span>3 · Filtrado</span><i>→</i><span>4 · Regulación</span></div>' +
+      '<ul><li><b>Transformación:</b> el transformador baja la tensión.</li><li><b>Rectificación:</b> los diodos (puente rectificador) convierten la alterna en continua pulsante.</li><li><b>Filtrado:</b> los capacitores alisan la tensión.</li><li><b>Regulación:</b> mantiene la tensión estable aunque cambie el consumo.</li></ul><p class="res-note">En las fuentes <b>conmutadas (switching)</b> de las PC, primero se rectifica y filtra la tensión de la red y después se conmuta a alta frecuencia para usar un transformador chico. Miralo en el juego “Fuente por dentro”.</p>' +
+      '<h3>Magnitudes eléctricas</h3><table class="res-table"><tr><th>Magnitud</th><th>Qué es</th><th>Unidad</th></tr><tr><td>Tensión</td><td>La “fuerza” que empuja a los electrones</td><td>Voltio (V)</td></tr><tr><td>Intensidad de corriente</td><td>Cuántos electrones pasan por segundo</td><td>Ampere (A)</td></tr><tr><td>Potencia</td><td>Cuánta energía se usa por segundo (P = V × I)</td><td>Watt (W)</td></tr><tr><td>Resistencia</td><td>Cuánto se opone un material al paso de la corriente</td><td>Ohm (Ω)</td></tr></table>' +
+      '<h3>La etiqueta de la fuente</h3><p>Muestra la potencia total (W), la tensión de entrada (por ejemplo 100-240 V), la corriente y potencia de cada salida (+12 V, +5 V, +3,3 V, +5 VSB, −12 V), la certificación 80 PLUS y las normas de seguridad.</p>' +
+      '<h3>Según el cableado</h3><ul><li><b>No modulares:</b> todos los cables vienen soldados.</li><li><b>Semimodulares:</b> 24 pines y CPU fijos; el resto se enchufa.</li><li><b>Full modulares:</b> todos los cables se enchufan.</li></ul>' +
+      '<h3>El multímetro (tester)</h3><p>Mide tensión (V), corriente (A) y resistencia (Ω). Para medir la <b>continuidad</b> de un cable (por ejemplo el cable Power), se pone en la posición de continuidad (el símbolo del parlantito), se toca un extremo del cable con cada punta y, si el cable está sano, suena o marca casi 0 Ω.</p>' },
+    'fuente-orden': { k: 'order', t: 'Juego: las etapas de la fuente', d: 'Ordená cómo se convierte la alterna en continua.', rounds: [
+      { t: 'Etapas de una fuente de alimentación', s: ['Transformación: el transformador baja la tensión', 'Rectificación: los diodos convierten la alterna en continua pulsante', 'Filtrado: los capacitores alisan la tensión', 'Regulación: la tensión queda estable para la PC'] },
+      { t: 'Medir la continuidad del cable Power', s: ['Desenchufar el cable de la red y de la fuente', 'Poner el multímetro en la posición de continuidad', 'Tocar con una punta un extremo y con la otra el mismo cable en el otro extremo', 'Si suena o marca casi 0 Ω, el cable está sano'] }] },
+    'conectores': { k: 'sort', t: 'Juego: ¿a dónde va cada conector?', d: 'Llevá cada conector de la fuente a la pieza que alimenta.', b: ['Placa madre', 'Procesador', 'Placa de video', 'Discos y lectoras'],
+      items: [['ATX de 24 pines', 0], ['ATX de 20 pines (viejas)', 0], ['EPS de 8 pines (4+4)', 1], ['ATX12V de 4 pines', 1], ['PCIe de 8 pines (6+2)', 2], ['12V-2x6 (12VHPWR)', 2], ['PCIe de 6 pines', 2], ['SATA de energía', 3], ['Molex de 4 pines', 3], ['Berg (disquetera)', 3]] },
+    'electronicos': { k: 'sort', t: 'Juego: componentes electrónicos de la fuente', d: 'Uní cada componente con su función.', b: ['Capacitor', 'Transformador', 'Fusible', 'Circuito integrado', 'Transistor', 'Resistencia'],
+      items: [['Almacena energía y la entrega rápido; filtra la tensión', 0], ['Aumenta o disminuye la tensión de un bobinado respecto del otro', 1], ['Aísla el sistema si hay un cortocircuito o una tensión muy alta', 2], ['Un chip o pastilla con millones de dispositivos microelectrónicos', 3], ['Semiconductor que controla una corriente grande con una señal muy pequeña', 4], ['Provoca una caída de tensión y limita la corriente', 5]] },
+    'gab-read': { k: 'read', t: 'Gabinetes y formatos de placa madre', d: 'Tipos de gabinete, partes, historia y formatos AT, ATX, ITX y BTX.', html:
+      '<p>El <b>gabinete</b> (torre, caja, carcasa o chasis) es la estructura de metal o plástico que protege los componentes internos: placa madre, procesador, RAM, fuente, placas de expansión y unidades de almacenamiento.</p>' +
+      '<h3>Partes del gabinete</h3><ul><li><b>Chasis:</b> el esqueleto donde se atornilla todo.</li><li><b>Tapas laterales:</b> protegen del polvo y los golpes.</li><li><b>Panel frontal:</b> botón de encendido, reset, LED, USB y audio.</li><li><b>Bahías:</b> los lugares para discos y lectoras.</li><li><b>Zonas de ventilación:</b> rejillas y lugares para ventiladores.</li></ul>' +
+      '<h3>Tipos de gabinete</h3><table class="res-table"><tr><th>Tipo</th><th>Características</th></tr><tr><td>Barebone</td><td>Muy chico; poco espacio para agregar piezas y puede calentarse.</td></tr><tr><td>Minitorre</td><td>Compacto, para placas Micro-ATX; pocas bahías.</td></tr><tr><td>Semitorre (mid tower)</td><td>El más común: buen espacio y ventilación, para placas ATX.</td></tr><tr><td>Gran torre (full tower)</td><td>Muy grande: refrigeración líquida, varias placas de video y muchos discos.</td></tr></table>' +
+      '<h3>Formatos de placa madre</h3><table class="res-table"><tr><th>Formato</th><th>Características</th></tr><tr><td>AT</td><td>De la época del 386 y 486. Conectores de energía P8 y P9: si se invertían, se podía quemar la placa.</td></tr><tr><td>ATX (1995)</td><td>El estándar: 305 × 244 mm, puertos traseros integrados, encendido por software, mejor ventilación.</td></tr><tr><td>Micro-ATX</td><td>244 × 244 mm: más chica y económica, menos ranuras.</td></tr><tr><td>Mini-ITX</td><td>170 × 170 mm: una sola ranura de video y dos de RAM.</td></tr><tr><td>BTX</td><td>Propuesta de Intel (2004) con flujo de aire recto; casi no se usó.</td></tr></table>' +
+      '<h3>Un poco de historia</h3><p>Las primeras PC eran de <b>escritorio horizontal</b>: el monitor se apoyaba arriba del gabinete. Después llegaron las <b>torres verticales</b>, con más espacio para discos y lectoras. Durante años fueron de color <b>beige</b>; desde los 2000 se impusieron los gabinetes negros y, hoy, con vidrio templado y luces RGB.</p>' },
+    'gab-sort': { k: 'sort', t: 'Juego: tipos de gabinete y formatos', d: 'Clasificá cada característica.', b: ['Barebone', 'Minitorre', 'Semitorre', 'Gran torre'],
+      items: [['Muy pequeño, casi no se puede agregar nada', 0], ['Puede calentarse por su tamaño chico', 0], ['Para placas Micro-ATX, pocas bahías', 1], ['Compacto, ocupa poco lugar en el escritorio', 1], ['El más común, para placas ATX', 2], ['Equilibrio entre espacio y ventilación', 2], ['Para refrigeración líquida y varias placas de video', 3], ['Gigante, usado en servidores y PC entusiastas', 3]] },
+    'formatos-quiz': { k: 'mc', t: 'Preguntas: placa madre, gabinete y formatos', d: '8 preguntas de la guía de arquitectura y del práctico de gabinetes.', q: [
+      ['¿Qué formato de placa usa conectores de energía P8 y P9?', ['AT', 'ATX', 'Mini-ITX', 'BTX'], 'Las AT usaban P8 y P9; invertirlos podía quemar la placa.'],
+      ['¿Cuál es el formato estándar actual?', ['ATX', 'AT', 'BTX', 'XT'], 'ATX, desde 1995.'],
+      ['¿Qué ventaja trajo ATX?', ['Puertos traseros integrados y encendido por software', 'Más calor', 'Sin ranuras', 'Disquetera obligatoria'], 'Además mejoró la ventilación.'],
+      ['¿Qué formato es el más chico de estos?', ['Mini-ITX', 'Micro-ATX', 'ATX', 'E-ATX'], 'Mini-ITX mide 17 × 17 cm.'],
+      ['¿Qué gabinete es el más común?', ['Semitorre', 'Barebone', 'Gran torre', 'Horizontal'], 'Mid tower: el equilibrio justo.'],
+      ['¿Qué función NO es de la placa madre?', ['Guardar los documentos para siempre', 'Distribuir la energía de la fuente', 'Intercambiar datos entre componentes', 'Detectar anomalías como sobrecalentamiento'], 'Guardar a largo plazo es tarea del disco.'],
+      ['¿Para qué sirven las bahías del gabinete?', ['Para colocar discos y lectoras', 'Para la memoria RAM', 'Para el procesador', 'Para la pila'], 'Son los “estantes” de almacenamiento.'],
+      ['Las primeras PC de escritorio eran…', ['Horizontales, con el monitor arriba', 'Torres de vidrio', 'Siempre negras', 'Todas notebooks'], 'Las torres llegaron después.']] },
+    'buses-read': { k: 'read', t: 'Buses y conectores', d: 'Bus de datos, direcciones y control; ISA, PCI, AGP, PCIe, SATA, USB.', html:
+      '<p>Un <b>bus</b> es un canal de comunicación: un conjunto de pistas por donde viajan los datos entre los componentes, como las calles de una ciudad.</p>' +
+      '<h3>Según su función</h3><ul><li><b>Bus de datos:</b> lleva la información (los bits de una foto, un texto).</li><li><b>Bus de direcciones:</b> indica a qué lugar de la memoria va o de dónde viene.</li><li><b>Bus de control:</b> lleva las órdenes (leer, escribir, interrupciones).</li></ul>' +
+      '<h3>Buses de expansión y de conexión</h3><table class="res-table"><tr><th>Bus</th><th>Época</th><th>Para qué</th></tr><tr><td>ISA</td><td>1981</td><td>Ranuras negras y largas de las primeras PC (8 y 16 bits).</td></tr><tr><td>PCI</td><td>1992</td><td>Ranuras blancas: placas de sonido, red, módem.</td></tr><tr><td>AGP</td><td>1997</td><td>Ranura marrón solo para la placa de video.</td></tr><tr><td>PCI Express</td><td>2004</td><td>Serie, por carriles (x1, x4, x16): placa de video, discos NVMe y placas de expansión.</td></tr><tr><td>SATA</td><td>2003</td><td>Discos HDD, SSD y lectoras (hasta 6 Gb/s).</td></tr><tr><td>USB</td><td>1996</td><td>Periféricos externos: teclado, mouse, pendrive, impresora.</td></tr></table>' +
+      '<h3>Conectores externos de la placa madre</h3><p>USB-A y USB-C, HDMI y DisplayPort (video), RJ-45 (red), jacks de audio de 3,5 mm y, en placas viejas, PS/2 (teclado y mouse), VGA, serie y paralelo. Practicalos en el juego del panel trasero.</p>' },
+    'buses-sort': { k: 'sort', t: 'Juego: ¿qué bus o conector es?', d: 'Clasificá cada descripción.', b: ['ISA', 'PCI', 'AGP', 'PCI Express', 'SATA', 'USB'],
+      items: [['Ranura negra y larga de la IBM PC', 0], ['Ranura blanca para placas de sonido o red (1992)', 1], ['Ranura marrón solo para placas de video (1997)', 2], ['Trabaja por carriles x1, x4, x16', 3], ['Hoy se usa para placas de video y discos NVMe', 3], ['Cable fino para discos y lectoras', 4], ['Llega a 6 Gb/s en su versión III', 4], ['Conecta pendrives, teclados e impresoras', 5], ['Su versión C es reversible', 5]] },
+    'ram-sort': { k: 'sort', t: 'Juego: DDR3, DDR4 o DDR5', d: 'Ubicá cada característica en su generación de memoria.', b: ['DDR3', 'DDR4', 'DDR5'],
+      items: [['240 pines y 1,5 V', 0], ['Salió en 2007', 0], ['Velocidades de 800 a 2133 MT/s', 0], ['288 pines y 1,2 V', 1], ['Salió en 2014', 1], ['Velocidades de 2133 a 3200 MT/s', 1], ['288 pines y 1,1 V', 2], ['Trae su propio regulador de voltaje en el módulo', 2], ['Velocidades desde 4800 MT/s', 2]] },
+    'ram-quiz': { k: 'mc', t: 'Preguntas: memoria RAM y ROM', d: '8 preguntas sobre memorias.', q: [
+      ['¿Qué memoria pierde los datos al apagar la PC?', ['RAM', 'ROM', 'Disco SSD', 'Pendrive'], 'La RAM es volátil.'],
+      ['¿Qué guarda la ROM de la placa madre?', ['El firmware BIOS/UEFI', 'Los juegos', 'Las fotos', 'El sistema operativo completo'], 'Es lo primero que se ejecuta al encender.'],
+      ['¿Se puede poner una DDR4 en una ranura DDR5?', ['No: la muesca está en otro lugar', 'Sí, sin problema', 'Sí, si se empuja fuerte', 'Solo en notebooks'], 'La muesca evita errores.'],
+      ['¿Qué pasa si tenés poca RAM?', ['La PC se pone lenta al abrir muchos programas', 'La PC no se puede apagar', 'Se borra el disco', 'Anda más rápido'], 'Windows usa el disco como memoria, que es mucho más lento.'],
+      ['Si la PC no arranca y pita, una prueba “por descarte” es…', ['Probar los módulos de RAM de a uno', 'Cambiar el monitor', 'Formatear el disco', 'Cambiar el mouse'], 'Así se encuentra el módulo fallado.'],
+      ['¿Para qué sirve Dual Channel?', ['Para duplicar el ancho de banda con dos módulos', 'Para usar dos sistemas operativos', 'Para tener dos discos', 'Para conectar dos monitores'], 'Dos módulos en canales distintos.'],
+      ['¿Cómo se llama el formato de los módulos de RAM de escritorio?', ['DIMM', 'SO-DIMM', 'M.2', 'BGA'], 'SO-DIMM es el formato chico de notebooks.'],
+      ['¿Qué significa RAM?', ['Memoria de acceso aleatorio', 'Memoria de solo lectura', 'Memoria de disco', 'Registro de arranque'], 'Random Access Memory.']] },
+    'almac-read': { k: 'read', t: 'Almacenamiento y BIOS/UEFI', d: 'HDD, SSD, SATA, NVMe, M.2, almacenamiento externo, BIOS, UEFI y arranque.', html:
+      '<div class="cu-two"><div><b>HDD (disco rígido)</b><p>Magnético y mecánico: platos que giran (5400 o 7200 rpm) y un cabezal que lee y escribe. Más lento, más barato por GB, sensible a los golpes.</p></div><div><b>SSD (estado sólido)</b><p>Electrónico, con memoria flash NAND. Sin partes móviles: mucho más rápido, silencioso y resistente.</p></div></div>' +
+      '<h3>Conectores y formatos</h3><ul><li><b>SATA:</b> interfaz tradicional (protocolo AHCI); un SSD SATA de 2,5” llega a unos 600 MB/s.</li><li><b>NVMe:</b> protocolo para memoria flash que viaja por carriles PCIe: varios miles de MB/s.</li><li><b>M.2:</b> es el <b>formato físico</b> (una tarjetita atornillada a la placa). Puede ser M.2 SATA (muesca B+M) o M.2 NVMe (muesca M).</li></ul>' +
+      '<h3>Almacenamiento externo</h3><table class="res-table"><tr><th>Medio</th><th>Capacidad típica</th></tr><tr><td>Disquete</td><td>1,44 MB</td></tr><tr><td>CD-R / CD-RW</td><td>700 MB (el R se graba una vez; el RW se puede borrar)</td></tr><tr><td>DVD-R / DVD-RW</td><td>4,7 GB</td></tr><tr><td>Pendrive</td><td>de 8 GB a 1 TB</td></tr><tr><td>Tarjeta de memoria</td><td>de 16 GB a 1 TB</td></tr><tr><td>Disco externo (USB)</td><td>de 1 a 5 TB o más</td></tr></table>' +
+      '<h3>BIOS y UEFI</h3><table class="res-table"><tr><th></th><th>BIOS (Legacy)</th><th>UEFI</th></tr><tr><td>Interfaz</td><td>Texto, solo teclado</td><td>Gráfica, con mouse</td></tr><tr><td>Particiones</td><td>MBR: hasta 2 TB y 4 primarias</td><td>GPT: discos enormes y 128 particiones</td></tr><tr><td>Seguridad</td><td>Contraseñas</td><td>Secure Boot (arranque firmado)</td></tr><tr><td>Velocidad</td><td>Arranque más lento</td><td>Arranque más rápido</td></tr></table>' +
+      '<p>El módulo <b>CSM</b> permite que UEFI arranque sistemas viejos como si fuera un BIOS. En el BIOS/UEFI se configura el <b>orden de arranque</b>, Secure Boot, el modo SATA (AHCI/RAID) y las contraseñas.</p>' +
+      '<h3>¿Cómo arranca la PC?</h3><div class="cu-flow"><span>Botón</span><i>→</i><span>Energía</span><i>→</i><span>POST</span><i>→</i><span>Buscar disco</span><i>→</i><span>Cargar el sistema</span><i>→</i><span>Escritorio</span></div>' },
+    'hdd-ssd': { k: 'sort', t: 'Juego: HDD o SSD', d: 'Clasificá cada característica de los discos.', b: ['HDD (disco rígido)', 'SSD (estado sólido)'],
+      items: [['Tiene platos que giran a 7200 rpm', 0], ['Lee y escribe con un cabezal magnético', 0], ['Es más barato por cada GB', 0], ['Se puede dañar con un golpe mientras funciona', 0], ['Usa memoria flash NAND', 1], ['No tiene partes móviles', 1], ['Puede ser M.2 NVMe y superar los 3000 MB/s', 1], ['Es silencioso y arranca Windows en segundos', 1]] },
+    'bios-uefi': { k: 'sort', t: 'Juego: BIOS o UEFI', d: '¿Qué característica es de cada uno?', b: ['BIOS (Legacy)', 'UEFI'],
+      items: [['Interfaz de texto, solo con teclado', 0], ['Usa particiones MBR (hasta 2 TB)', 0], ['Modo de 16 bits', 0], ['Arranque más lento', 0], ['Interfaz gráfica con mouse', 1], ['Usa particiones GPT', 1], ['Tiene Secure Boot', 1], ['Puede emular el modo viejo con CSM', 1]] },
+    'arranque': { k: 'order', t: 'Juego: el arranque de la PC', d: 'Ordená lo que pasa desde que apretás el botón.', rounds: [
+      { t: 'Desde el botón hasta el escritorio', s: ['Apretás el botón de encendido', 'La fuente reparte la energía a todas las piezas', 'El BIOS/UEFI hace el POST (chequeo del hardware)', 'El BIOS/UEFI busca el disco de arranque', 'Se carga el sistema operativo en la memoria RAM', 'Aparece la pantalla de inicio y el escritorio'] },
+      { t: 'Instalar un disco M.2 NVMe', s: ['Apagar la PC y desenchufar la fuente', 'Descargarse de la electricidad estática', 'Sacar el tornillo de la ranura M.2', 'Insertar el disco en ángulo y bajarlo', 'Atornillarlo y ponerle el disipador', 'Encender y verificar que aparezca en el BIOS/UEFI'] }] },
+    'almac-quiz': { k: 'mc', t: 'Preguntas: almacenamiento', d: '8 preguntas de discos y almacenamiento externo.', q: [
+      ['¿Qué es M.2?', ['Un formato físico que puede ser SATA o NVMe', 'Un tipo de memoria RAM', 'Un puerto de video', 'Una marca de discos'], 'M.2 es la forma; NVMe o SATA es el protocolo.'],
+      ['¿Cuál es más rápido?', ['SSD M.2 NVMe', 'SSD SATA', 'HDD de 7200 rpm', 'DVD'], 'NVMe usa carriles PCIe.'],
+      ['¿Cuánto guarda un DVD-R común?', ['4,7 GB', '700 MB', '1,44 MB', '25 GB'], 'Un DVD de una capa: 4,7 GB.'],
+      ['¿Qué diferencia hay entre CD-R y CD-RW?', ['El RW se puede borrar y regrabar', 'El R es más grande', 'El RW es de música', 'No hay diferencia'], 'R = grabable una vez; RW = regrabable.'],
+      ['¿Qué dispositivo externo es el más usado para llevar datos?', ['El pendrive', 'El disquete', 'El CD', 'La cinta'], 'Por su tamaño y capacidad.'],
+      ['¿Dónde se elige desde qué disco arranca la PC?', ['En el BIOS/UEFI (orden de arranque)', 'En Word', 'En el monitor', 'En la fuente'], 'Boot Order.'],
+      ['Un disco de 4 TB con Windows moderno necesita particiones…', ['GPT (con UEFI)', 'MBR', 'FAT12', 'No necesita'], 'MBR solo llega a 2 TB.'],
+      ['¿Qué hace el POST?', ['Revisa que el hardware funcione al encender', 'Borra el disco', 'Instala programas', 'Apaga el monitor'], 'Power-On Self-Test.']] },
+    'gpu-read': { k: 'read', t: 'Placas de expansión: video y sonido', d: 'GPU, VRAM, CUDA/OpenCL y placa de sonido.', html:
+      '<p>Las <b>placas de expansión</b> se colocan en las ranuras PCI Express para agregar funciones a la PC.</p>' +
+      '<h3>Placa de video</h3><ul><li><b>GPU:</b> el procesador gráfico. Tiene miles de núcleos chiquitos que trabajan en paralelo para dibujar la imagen.</li><li><b>VRAM:</b> la memoria de la placa de video (GDDR6, GDDR7), separada de la RAM.</li><li><b>Salidas:</b> HDMI y DisplayPort para los monitores.</li><li><b>Energía:</b> las potentes necesitan cables PCIe de 8 pines o el conector 12V-2x6 de la fuente.</li><li><b>CUDA</b> (NVIDIA) y <b>OpenCL</b> (abierto) permiten usar la GPU para otros cálculos: video, ciencia, inteligencia artificial.</li><li>También existe la <b>GPU integrada</b> dentro del procesador: alcanza para trabajar y ver videos.</li></ul>' +
+      '<h3>Placa de sonido</h3><p>Convierte el sonido digital en analógico (DAC) para los parlantes y el del micrófono en digital (ADC). La mayoría de las placas madre la traen integrada; las placas aparte dan mejor calidad, más canales (5.1, 7.1) y menos ruido. Conectores: verde (salida de parlantes), rosa (micrófono), celeste (entrada de línea) y salidas digitales.</p>' },
+    'gpu-quiz': { k: 'mc', t: 'Preguntas: placa de video y sonido', d: '8 preguntas de placas de expansión.', q: [
+      ['¿Qué es la VRAM?', ['La memoria propia de la placa de video', 'La RAM del procesador', 'Un tipo de disco', 'La pila de la placa'], 'GDDR6 o GDDR7 en las placas actuales.'],
+      ['¿En qué ranura va la placa de video?', ['PCI Express x16', 'DIMM', 'SATA', 'M.2'], 'La más larga, con traba.'],
+      ['¿Qué permiten CUDA y OpenCL?', ['Usar la GPU para cálculos además de gráficos', 'Conectar el monitor', 'Enfriar la placa', 'Guardar archivos'], 'Video, ciencia e inteligencia artificial.'],
+      ['¿Qué conector usan las placas de video más potentes?', ['12V-2x6 o PCIe de 8 pines', 'Molex', 'Berg', 'USB'], 'Necesitan mucha energía.'],
+      ['¿Qué color de jack es el micrófono?', ['Rosa', 'Verde', 'Celeste', 'Negro'], 'Verde = parlantes, rosa = micrófono.'],
+      ['¿Qué hace el DAC de la placa de sonido?', ['Convierte el sonido digital en analógico para los parlantes', 'Enfría la placa', 'Guarda música', 'Conecta la red'], 'Digital → analógico.'],
+      ['La GPU tiene…', ['Miles de núcleos chicos trabajando en paralelo', 'Un solo núcleo grande', 'Ningún núcleo', 'Solo memoria'], 'Ideal para tareas en paralelo.'],
+      ['¿Qué pasa si conectás el monitor a la placa madre teniendo placa de video?', ['Usa la GPU integrada (o no da imagen si no hay)', 'Explota', 'Anda más rápido', 'Se apaga la fuente'], 'Hay que conectarlo a la placa de video.']] },
+
+    /* ===== 5° Automotores · Tecnología de los procesos productivos ===== */
+    'au-e1-read': { k: 'read', t: 'De la producción artesanal a la automatización', d: 'Artesanal, Ford T, Taylor, Toyota y robots.', html:
+      '<p>Un <b>proceso productivo</b> es el conjunto de pasos organizados que transforman materias primas e insumos en un producto o servicio. Fabricar un auto, reparar un motor o cambiar un embrague son procesos productivos: tienen <b>entrada</b> (materiales, repuestos, información), <b>transformación</b> (trabajo humano y de máquinas) y <b>salida</b> (el vehículo listo, la pieza fabricada, el cliente satisfecho).</p>' +
+      '<div class="cu-time"><div><b>Principios del siglo XX</b><span>Producción artesanal: pocos operarios muy calificados arman cada auto a mano. Lento, caro y cada unidad distinta.</span></div><div><b>1908</b><span>Henry Ford presenta el modelo T.</span></div><div><b>1911</b><span>Frederick Taylor publica sus principios de la administración científica del trabajo.</span></div><div><b>1913</b><span>Ford instala la línea de montaje en movimiento: de más de 12 horas a unos 90 minutos por auto.</span></div><div><b>Posguerra (desde 1950)</b><span>Toyota desarrolla su sistema: justo a tiempo, kanban, jidoka y kaizen.</span></div><div><b>1961</b><span>Primer robot industrial (Unimate) en una planta de General Motors.</span></div><div><b>Hoy</b><span>Automatización flexible: robots de soldadura y pintura y máquinas CNC que se reprograman para otra pieza.</span></div></div>' +
+      '<h3>Fordismo</h3><p><b>Piezas intercambiables</b> (todas iguales, sin ajuste a mano) y <b>línea de montaje</b>: el auto se mueve y cada operario repite una tarea. Producción en <b>serie o en masa</b>, más barata.</p>' +
+      '<h3>Taylorismo</h3><p>Organización <b>científica</b> del trabajo: estudio de <b>tiempos y movimientos</b>; la oficina técnica planifica y el operario ejecuta tareas simples y cronometradas.</p>' +
+      '<h3>Toyotismo</h3><p>Producir solo lo que el mercado pide: <b>justo a tiempo</b> (just in time, sin acumular stock), <b>kanban</b> (tarjetas que avisan qué reponer), <b>jidoka</b> (parar la línea ante un defecto: calidad en cada puesto), <b>kaizen</b> (mejora continua propuesta también por los operarios) y <b>trabajador polivalente</b>.</p>' +
+      '<table class="res-table"><tr><th>Aspecto</th><th>Fordismo</th><th>Toyotismo</th></tr><tr><td>Objetivo</td><td>Producir mucho y acumular stock</td><td>Producir lo que se pide (just in time)</td></tr><tr><td>Trabajador</td><td>Especializado en una tarea</td><td>Polivalente</td></tr><tr><td>Calidad</td><td>Al final de la línea</td><td>En cada puesto (jidoka)</td></tr><tr><td>Mejora</td><td>La decide la oficina técnica</td><td>También la proponen los operarios (kaizen)</td></tr></table>' +
+      '<h3>En Argentina</h3><p>En 1955 se instaló Industrias Kaiser Argentina (IKA) en Córdoba, de donde salió el Torino (1966). Hoy las terminales automotrices se concentran en Córdoba, Buenos Aires y Santa Fe; San Juan tiene una amplia red de pymes: talleres, gomerías, lubricentros, concesionarias y autopartistas.</p>' },
+    'au-modelos': { k: 'sort', t: 'Juego: Fordismo, Taylorismo o Toyotismo', d: 'Clasificá cada idea en su modelo de producción.', b: ['Fordismo', 'Taylorismo', 'Toyotismo'],
+      items: [['Línea de montaje en movimiento', 0], ['Piezas intercambiables, todas iguales', 0], ['Producción en masa de un modelo estandarizado', 0], ['Estudio de tiempos y movimientos con cronómetro', 1], ['La oficina técnica planifica y el operario ejecuta', 1], ['Organización científica del trabajo', 1], ['Justo a tiempo: sin acumular stock', 2], ['Kanban: tarjetas para reponer lo que se usó', 2], ['Kaizen: mejora continua con ideas de los operarios', 2], ['Trabajador polivalente', 2]] },
+    'au-linea': { k: 'order', t: 'Juego: línea de tiempo de la producción', d: 'Ordená los hechos de más viejo a más nuevo.', rounds: [
+      { t: 'Historia de la producción automotriz', s: ['Autos armados a mano en forma artesanal', 'Ford presenta el modelo T (1908)', 'Taylor publica la administración científica (1911)', 'Ford pone en marcha la línea de montaje móvil (1913)', 'Primer robot industrial en General Motors (1961)', 'Se difunde el sistema Toyota y el justo a tiempo', 'Automatización flexible con robots y CNC (hoy)'] }] },
+    'au-e1-quiz': { k: 'mc', t: 'Preguntas: modelos de producción', d: '8 preguntas del eje 1.', q: [
+      ['¿Qué es un proceso productivo?', ['Pasos organizados que transforman insumos en un producto o servicio', 'Solo fabricar autos', 'Vender repuestos', 'Un tipo de motor'], 'Entrada → transformación → salida.'],
+      ['¿Qué innovación hizo Ford con el modelo T?', ['La línea de montaje con piezas intercambiables', 'El motor eléctrico', 'El robot de pintura', 'El just in time'], 'Así nació la producción en serie.'],
+      ['¿Qué propuso Taylor?', ['Estudiar científicamente los tiempos y movimientos', 'Producir sin stock', 'Robots en las fábricas', 'Trabajadores polivalentes'], 'Organización científica del trabajo.'],
+      ['¿Qué significa “justo a tiempo”?', ['Fabricar y recibir materiales solo cuando se necesitan', 'Trabajar más rápido', 'Llegar puntual a la fábrica', 'Acumular repuestos'], 'Es la base del Toyotismo.'],
+      ['¿Qué es el kaizen?', ['La mejora continua, con ideas de los operarios', 'Un tipo de auto', 'Un control al final de la línea', 'Una máquina CNC'], 'Pequeñas mejoras todos los días.'],
+      ['¿Dónde se controla la calidad en el Toyotismo?', ['En cada puesto de trabajo (jidoka)', 'Solo al final', 'En la concesionaria', 'No se controla'], 'Si hay un defecto se para la línea.'],
+      ['¿Qué ventaja tiene una máquina CNC?', ['Mecaniza con mucha precisión y se reprograma para otra pieza', 'No usa electricidad', 'No necesita operarios nunca', 'Es manual'], 'Control numérico computarizado.'],
+      ['¿Qué trabajador es típico del Fordismo?', ['Especializado en una sola tarea repetitiva', 'Polivalente', 'Artesano que arma todo el auto', 'Robot'], 'Cada operario repite el mismo movimiento.']] },
+    'au-e2-read': { k: 'read', t: 'Organización: mercado, costos y calidad', d: 'Oferta y demanda, costos fijos y variables, punto de equilibrio y normas ISO.', html:
+      '<h3>Oferta y demanda</h3><p>El precio de un repuesto o de la hora de mano de obra depende de la <b>oferta</b> (cuánto hay disponible o cuántos talleres ofrecen el servicio) y de la <b>demanda</b> (cuánta gente lo necesita). Si hay poca oferta y mucha demanda, el precio sube. Conviven repuestos <b>originales</b> (de la terminal) y <b>alternativos</b>, y la producción nacional con la importación.</p>' +
+      '<h3>Costos de un taller</h3><div class="cu-two"><div><b>Costos fijos</b><p>Se pagan igual aunque se trabaje más o menos: alquiler, sueldo básico, seguro, internet.</p></div><div><b>Costos variables</b><p>Crecen con cada trabajo: repuestos usados, aceite y filtros, insumos, horas extra.</p></div></div>' +
+      '<h3>Punto de equilibrio</h3><p>Es la cantidad de trabajos a partir de la cual el taller empieza a ganar, porque ya cubrió sus costos.</p><p class="cu-formula">Punto de equilibrio = Costos fijos ÷ (Precio de venta − Costo variable por trabajo)</p><p>Ejemplo: costos fijos de $1.200.000 por mes, cambio de aceite a $30.000 con un costo variable de $18.000 → 1.200.000 ÷ 12.000 = <b>100 cambios de aceite</b> por mes para no perder.</p>' +
+      '<h3>Calidad</h3><p>Planificar la producción (repuestos, lubricantes, chapa y pintura) y controlar la calidad para detectar defectos típicos: piezas mal mecanizadas, soldaduras porosas, pintura con burbujas o chorreaduras, torques mal aplicados. Se usan <b>diagramas de flujo</b> y <b>listas de verificación</b> (checklists).</p><p>La familia <b>ISO 9000</b> fija requisitos generales de gestión de la calidad. El sector automotor tiene su propia norma, la <b>IATF 16949</b> (reemplazó a la ISO/TS 16949), mucho más exigente, porque una pieza defectuosa puede poner en riesgo la vida de las personas.</p>' },
+    'au-costos': { k: 'sort', t: 'Juego: costos fijos o variables', d: 'Clasificá los gastos de un taller mecánico.', b: ['Costo fijo', 'Costo variable'],
+      items: [['Alquiler del local', 0], ['Sueldo básico del empleado', 0], ['Seguro del taller', 0], ['Internet y teléfono', 0], ['Cuota del elevador', 0], ['Monotributo', 0], ['Repuestos usados en cada auto', 1], ['Aceite y filtros', 1], ['Trapos, guantes y desengrasante', 1], ['Horas extra por trabajos urgentes', 1], ['Comisión por cada service', 1]] },
+    'au-equilibrio': { k: 'widget', w: 'equilibrio', t: 'Calculadora: punto de equilibrio', d: 'Calculá cuántos trabajos necesita un taller para no perder plata.' },
+    'au-e2-quiz': { k: 'mc', t: 'Preguntas: mercado, costos y calidad', d: '8 preguntas del eje 2.', q: [
+      ['Si hay pocos repuestos importados y muchos clientes los necesitan, el precio…', ['Sube', 'Baja', 'No cambia', 'Desaparece'], 'Poca oferta y mucha demanda.'],
+      ['¿Cuál es un costo fijo?', ['El alquiler del local', 'El aceite de cada service', 'Los filtros usados', 'Los repuestos'], 'No depende de cuánto se trabaje.'],
+      ['¿Cuál es un costo variable?', ['Los repuestos de cada reparación', 'El alquiler', 'El seguro', 'El sueldo básico'], 'Crece con cada trabajo.'],
+      ['Costos fijos $600.000, precio $25.000, costo variable $13.000. ¿Punto de equilibrio?', ['50 trabajos', '24 trabajos', '100 trabajos', '12 trabajos'], '600.000 ÷ (25.000 − 13.000) = 50.'],
+      ['¿Qué norma de calidad es propia de la industria automotriz?', ['IATF 16949', 'ISO 14001', 'IRAM 2063', 'ISO 27001'], 'Reemplazó a la ISO/TS 16949.'],
+      ['¿Para qué sirve una lista de verificación (checklist)?', ['Para no olvidar ningún control del trabajo', 'Para cobrar más', 'Para pintar', 'Para importar repuestos'], 'Asegura que cada paso se haga.'],
+      ['¿Qué es un repuesto alternativo?', ['Uno fabricado por otra empresa, no por la terminal', 'Uno usado siempre', 'Uno trucho e ilegal', 'Uno importado siempre'], 'Suelen ser más económicos.'],
+      ['¿Qué es un defecto típico de una soldadura?', ['La porosidad (agujeritos)', 'El color', 'El brillo', 'El tamaño del taller'], 'Se detecta en el control de calidad.']] },
+    'au-u3-read': { k: 'read', t: 'Procesos regionales, seguridad e higiene', d: 'El taller como proceso, controles, Ley 19.587, EPP y residuos.', html:
+      '<p>San Juan no tiene grandes terminales automotrices, pero sí una amplia red de <b>pymes</b>: talleres mecánicos, gomerías, lubricentros, chapa y pintura, concesionarias con service oficial, distribuidores de repuestos y pequeñas metalmecánicas.</p>' +
+      '<h3>El taller como proceso productivo</h3><div class="cu-flow"><span>Recepción</span><i>→</i><span>Diagnóstico</span><i>→</i><span>Presupuesto</span><i>→</i><span>Reparación</span><i>→</i><span>Control de calidad</span><i>→</i><span>Entrega</span></div>' +
+      '<h3>Controles</h3><ul><li><b>Habilitación municipal</b> para funcionar.</li><li><b>VTV</b> (Verificación Técnica Vehicular): revisa periódicamente la seguridad de los vehículos.</li><li><b>Residuos peligrosos</b>: aceites usados, baterías y filtros se entregan a empresas habilitadas.</li></ul>' +
+      '<h3>Seguridad e higiene</h3><p>La <b>Ley N.º 19.587</b> de Higiene y Seguridad en el Trabajo y su <b>Decreto 351/79</b> fijan las condiciones mínimas de todo lugar de trabajo. Riesgos típicos del taller: cortes, golpes, quemaduras, gases y vapores, riesgo eléctrico, incendio y caídas de piezas pesadas.</p><p><b>EPP</b> (elementos de protección personal): guantes, protección ocular o máscara, calzado de seguridad, protección auditiva y respirador. Además: usar bien los elevadores, cuidar las herramientas eléctricas y guardar los inflamables lejos del calor y las chispas.</p>' +
+      '<h3>Procesos primarios y secundarios</h3><div class="cu-two"><div><b>Primarios</b><p>Obtienen la materia prima de la naturaleza: minería del hierro, aluminio y plomo; extracción de petróleo. Sin control generan devastación ambiental.</p></div><div><b>Secundarios</b><p>Transforman la materia prima en productos o reparan: fabricar una pieza, pintar, reparar un motor. Generan residuos: aceites usados, baterías, neumáticos fuera de uso (NFU), filtros y trapos con hidrocarburos. Nunca se tiran al suelo, a la cloaca ni a la basura común.</p></div></div>' },
+    'au-taller': { k: 'order', t: 'Juego: el proceso del taller', d: 'Ordená cómo se atiende un vehículo en el taller.', rounds: [
+      { t: 'Atención de un vehículo en el taller', s: ['Recepción del vehículo y relevamiento del problema', 'Diagnóstico técnico', 'Presupuesto al cliente', 'Reparación o fabricación de la pieza', 'Control de calidad del trabajo', 'Entrega al cliente'] },
+      { t: 'Cambio de aceite y filtro', s: ['Poner el EPP: guantes y protección ocular', 'Levantar el auto con el elevador de forma segura', 'Drenar el aceite usado en un recipiente', 'Cambiar el filtro de aceite', 'Cargar el aceite nuevo y verificar el nivel', 'Guardar el aceite usado para la empresa habilitada'] }] },
+    'au-epp': { k: 'sort', t: 'Juego: ¿qué EPP corresponde?', d: 'Elegí el elemento de protección para cada tarea.', b: ['Guantes', 'Protección ocular o máscara', 'Calzado de seguridad', 'Protección auditiva', 'Respirador'],
+      items: [['Manipular aceite caliente y piezas con bordes filosos', 0], ['Trabajar con baterías y ácido', 0], ['Soldar una pieza', 1], ['Amolar y que salten chispas', 1], ['Mover un motor o piezas pesadas', 2], ['Trabajar debajo del elevador con riesgo de caída de piezas', 2], ['Usar la llave de impacto y el compresor todo el día', 3], ['Pintar con soplete', 4], ['Lijar masilla en chapa y pintura', 4]] },
+    'au-residuos': { k: 'sort', t: 'Juego: ¿qué hago con cada residuo?', d: 'Llevá cada residuo del taller a su destino correcto.', b: ['Residuo peligroso: empresa habilitada', 'Reciclaje o devolución al proveedor', 'Centro de acopio de neumáticos'],
+      items: [['Aceite usado (en bidón cerrado)', 0], ['Trapos y filtros con aceite', 0], ['Líquido refrigerante y de frenos usados', 0], ['Batería vieja de plomo', 1], ['Chatarra metálica y piezas de acero', 1], ['Neumático fuera de uso (NFU)', 2], ['Cubiertas viejas de la gomería', 2]] },
+    'au-u3-quiz': { k: 'mc', t: 'Preguntas: seguridad, controles y ambiente', d: '8 preguntas de la unidad 3.', q: [
+      ['¿Qué ley regula la higiene y seguridad en el trabajo en Argentina?', ['Ley 19.587 (Decreto 351/79)', 'Ley de Tránsito', 'Ley de Educación', 'Ley de Defensa del Consumidor'], 'Es el marco legal de seguridad laboral.'],
+      ['¿Qué es la VTV?', ['La revisión periódica de seguridad de los vehículos', 'Un repuesto', 'Un tipo de aceite', 'Un seguro'], 'Verificación Técnica Vehicular.'],
+      ['¿Qué se hace con el aceite usado?', ['Se guarda cerrado y se entrega a una empresa habilitada', 'Se tira a la cloaca', 'Se tira a la tierra', 'Se quema'], 'Un litro de aceite contamina miles de litros de agua.'],
+      ['¿Qué significa EPP?', ['Elementos de protección personal', 'Empresa de producción privada', 'Equipo de pintura profesional', 'Elevador para piezas'], 'Guantes, anteojos, calzado, protección auditiva, respirador.'],
+      ['La extracción de minerales para fabricar acero es un proceso…', ['Primario', 'Secundario', 'Terciario', 'De servicio'], 'Obtiene la materia prima de la naturaleza.'],
+      ['Reparar un motor en el taller es un proceso…', ['Secundario', 'Primario', 'Minero', 'Agrícola'], 'Transforma o repara con materias ya elaboradas.'],
+      ['¿Dónde se guardan los inflamables (nafta, thinner)?', ['Lejos del calor y las chispas, en recipientes cerrados', 'Al lado de la soldadora', 'Debajo del elevador', 'En la oficina'], 'Para evitar incendios.'],
+      ['¿Qué necesita un taller para funcionar legalmente?', ['Habilitación municipal', 'Solo un cartel', 'Una VTV', 'Nada'], 'La municipalidad habilita el local.']] }
+  };
+
+  /* ---------- Cursos: estructura según los programas ---------- */
+  function L(go, t, d, ex) { var o = { go: go, t: t, d: d }; if (ex) for (var k in ex) o[k] = ex[k]; return o; }
+  var CURSOS = {
+    c1: { tag: '1° año', name: '1° año · Informática', esc: 'EPET N.º 1 «Ing. Rogelio Boero»', sub: 'Ciclo Básico · Taller de Informática · 2ª y 7ª división', col: '#2f7fd1',
+      intro: 'Conocer la computadora por dentro y por fuera, usar Windows y aprender Word y PowerPoint, con normas de seguridad y ética informática.',
+      ejes: [
+        { t: 'Eje 1 · Informática', when: 'Marzo', temas: 'Hardware y software · periféricos · capacidad de almacenamiento · ciclo de procesamiento de datos · armado y desarmado de una PC · partes internas',
+          items: ['c1-intro', 'hw-sw', 'perif', 'ciclo', 'capacidad', 'cap-quiz',
+            L('muy-basica', 'Armá una PC muy básica', 'Reconocé las partes internas armando una PC simple.'),
+            L('basica', 'Armá una PC básica', 'Una PC completa de 12 piezas.'),
+            L('cableado', 'Conectá los cables', 'Llevá cada cable de la fuente a su pieza.'),
+            L('frontal', 'Panel frontal', 'Botones, luces, USB y audio del gabinete.'),
+            L('elegir', 'Elegí tu PC', 'Elegí cada pieza y verificá que sea compatible.'),
+            L('niveles', 'Juego completo · modo Básico', '7 fases con evaluaciones y ayuda de nombres.', { mode: 'b' })] },
+        { t: 'Eje 2 · Sistema operativo Windows', when: 'Abril', temas: 'Ventanas · archivos y carpetas · explorador · panel de control · Paint · mouse y teclado · papelera de reciclaje',
+          items: ['c1-win', 'win-ventana', 'win-ext', 'win-quiz'] },
+        { t: 'Eje 3 · Procesador de texto Word', when: 'Abril y mayo', temas: 'Formato de fuente y párrafo · diseño de página · imágenes · revisión ortográfica',
+          items: ['c1-word', 'word-pest', 'word-quiz'] },
+        { t: 'Eje 4 · Presentaciones con PowerPoint', when: 'Mayo', temas: 'Diapositivas · objetos · transiciones y animaciones',
+          items: ['c1-ppt', 'ppt-sort', 'ppt-quiz'] },
+        { t: 'Seguridad y ética informática', when: 'Todo el año', temas: 'Contraseñas · engaños · virus · ciberacoso · copias de seguridad · respeto de la autoría',
+          items: ['seguridad'] },
+        { t: 'Para seguir explorando', when: 'Extra', temas: 'Historia de la computadora y primeras fallas',
+          items: [L('historia', 'Historia: placas madre', 'De la IBM PC de 1981 a hoy, con fotos.', { hcat: 'placa' }), L('historia', 'Historia: discos', 'Del disquete al SSD.', { hcat: 'disco' }),
+            L('reparacion', 'Reparar PC · nivel 1', 'Las fallas más simples y cómo resolverlas.', { replv: 1 }), L('evaluaciones', 'Evaluaciones por fase', 'Para practicar antes de una prueba.')] }] },
+    c4: { tag: '4° año', name: '4° año · Instalación de computadoras', esc: 'EPET N.º 8', sub: 'Instalación de computadoras', col: '#2b8a57',
+      intro: 'Organización y estructura de la computadora, fenómenos de calor y electricidad, la placa madre y el procesador.',
+      ejes: [
+        { t: 'Organización y estructura de la computadora', when: 'Guía 2', temas: 'CPU, memoria y entrada/salida · bus · sistema binario · tipos de dispositivos · RAM, ROM y caché',
+          items: ['c4-org', 'disp5', 'memorias', 'binario', 'capacidad', 'perif',
+            L('basica', 'Armá una PC básica', 'Ubicá cada componente en el gabinete.'), L('elegir', 'Elegí tu PC', 'Elegí piezas compatibles paso a paso.')] },
+        { t: 'Calor, electricidad y electrónica', when: 'Práctico 3', temas: 'Componentes que generan calor · refrigeración activa y pasiva · conducción, convección y radiación · efecto térmico de la corriente',
+          items: ['calor-read', 'calor-sort', 'calor-transf', 'calor-quiz',
+            L('resistencias', 'Ley de Ohm', 'Calculá tensión, corriente o resistencia.', { res: 'res-ohm' }), L('resistencias', 'Código de colores', 'Leé las bandas de una resistencia.', { res: 'res-intro' }),
+            L('resistencias', 'Juego: leé la resistencia', 'Mirá los colores y elegí su valor.', { res: 'res-leer' }), L('fuente-int', 'Fuente por dentro', 'Los componentes electrónicos de la fuente.')] },
+        { t: 'La placa madre', when: 'Trabajo práctico 4', temas: 'Socket LGA/PGA · ranuras de RAM · chipset · PCI Express · SATA y M.2 · panel de puertos · BIOS/UEFI · pila CMOS',
+          items: ['placa-quiz', L('placa', 'Armá la placa madre', 'Base, intermedia y gamer: armá y nombrá sus partes.'), L('frontal', 'Panel frontal', 'Conectores del frente del gabinete.'),
+            L('cableado', 'Cableado', 'Los conectores de energía de la placa.'), L('historia', 'Historia: placas madre', 'De 1981 a hoy.', { hcat: 'placa' }), L('historia', 'Juego: placas madre', 'Armá placas de cada época.', { evo: 'placa' }),
+            L('historia', 'Juego: memoria RAM', 'Cada época con su ranura.', { evo: 'ram' })] },
+        { t: 'El procesador', when: 'Guía 6', temas: 'Encapsulados PGA, LGA y BGA · núcleos, caché y controlador de memoria · instrucciones y registros · Von Neumann y Harvard',
+          items: ['cpu-read', 'vn-harv', 'cpu-quiz', L('cpu-int', 'Procesador por dentro', 'Armá el procesador, poné los nombres y mirá cómo funciona.'),
+            L('historia', 'Historia: procesadores', 'Del 8088 a hoy.', { hcat: 'cpu' }), L('historia', 'Juego: procesadores y sockets', 'DIP, PGA, Slot y LGA.', { evo: 'cpu' })] },
+        { t: 'Integración', when: 'Cierre', temas: 'Armado completo, fallas y evaluación',
+          items: [L('niveles', 'Juego completo · modo Básico', '7 fases con evaluaciones.', { mode: 'b' }), L('gamer', 'Armá una PC gamer', '23 piezas.'), L('reparacion', 'Reparar PC', '10 niveles de fallas reales.'), L('integradora', 'Evaluación integradora', 'Básica y avanzada.')] }] },
+    c5: { tag: '5° año', name: '5° año · Instalación y reemplazo de componentes internos', esc: 'EPET N.º 8', sub: 'Instalación y reemplazo de componentes internos · 1ª y 2ª división', col: '#d9821b',
+      intro: 'Fuente de alimentación, gabinetes, buses, memoria, placa madre, procesador, almacenamiento, BIOS/UEFI y placas de expansión.',
+      ejes: [
+        { t: 'Eje 1 · La fuente de alimentación', when: '1er trimestre', temas: 'CA y CC · tensión, corriente, potencia y resistencia · etapas · etiqueta · ATX/EPS · 80 PLUS · modulares · conectores · multímetro',
+          items: ['fuente-read', 'fuente-orden', 'conectores', 'electronicos',
+            L('fuente-int', 'Fuente por dentro', 'Componentes, nombres y cables, de 80 PLUS a Titanium.'), L('cableado', 'Cableado', 'Conectá la fuente a cada pieza.'),
+            L('historia', 'Historia: fuentes', 'De AT a ATX 3.1.', { hcat: 'fuente' }), L('historia', 'Juego: fuentes', 'Los conectores de cada época.', { evo: 'fuente' }),
+            L('resistencias', 'Ley de Ohm y potencia', 'V = I × R y P = V × I.', { res: 'res-ohm' }), L('resistencias', 'Juego: ¿pasa el control?', 'Medí con el multímetro.', { res: 'res-medir' })] },
+        { t: 'Eje 1 · Gabinetes, buses y conectores', when: '1er trimestre', temas: 'Tipos de gabinete · formatos AT, ATX, ITX y BTX · buses ISA, PCI, AGP, PCIe, SATA y USB · conectores externos',
+          items: ['gab-read', 'gab-sort', 'formatos-quiz', 'buses-read', 'buses-sort', L('frontal', 'Panel frontal', 'Botones, luces, USB y audio.'), L('basica', 'Armá una PC básica', 'Ubicá todo en el gabinete.')] },
+        { t: 'Eje 2 · Memoria, placa madre y procesador', when: '2º trimestre', temas: 'RAM DDR3, DDR4 y DDR5 · ROM · placa madre · microprocesadores: zócalos, ALU, unidad de control, registros, caché y núcleos',
+          items: ['memorias', 'ram-sort', 'ram-quiz', 'placa-quiz', 'cpu-read', 'cpu-quiz',
+            L('placa', 'Armá la placa madre', 'Base, intermedia y gamer.'), L('cpu-int', 'Procesador por dentro', 'Armá el procesador y poné los nombres.'),
+            L('historia', 'Juego: memoria RAM', 'Cada época con su ranura.', { evo: 'ram' }), L('historia', 'Juego: procesadores y sockets', 'DIP, PGA, Slot y LGA.', { evo: 'cpu' }), L('historia', 'Juego: placas madre', 'Armá placas de cada época.', { evo: 'placa' })] },
+        { t: 'Eje 3 · Almacenamiento y BIOS/UEFI', when: '2º trimestre', temas: 'HDD y SSD · SATA, NVMe y M.2 · almacenamiento externo · BIOS y UEFI · MBR y GPT · arranque',
+          items: ['almac-read', 'hdd-ssd', 'bios-uefi', 'arranque', 'almac-quiz', L('historia', 'Historia: discos', 'Del disquete al SSD NVMe.', { hcat: 'disco' }), L('historia', 'Juego: discos', 'Cada disco con su cable.', { evo: 'disco' })] },
+        { t: 'Eje 4 · Placas de expansión', when: '3er trimestre', temas: 'Placa de video: GPU, VRAM, CUDA y OpenCL · placa de sonido',
+          items: ['gpu-read', 'gpu-quiz', L('historia', 'Historia: placas de video', 'De CGA a hoy.', { hcat: 'video' }), L('historia', 'Juego: placas de video', 'ISA, PCI, AGP y PCIe.', { evo: 'video' }), L('gamer', 'Armá una PC gamer', 'Con placa de video y varias memorias.'), L('elegir', 'Elegí tu PC', 'Piezas compatibles paso a paso.')] },
+        { t: 'Integrador', when: 'Cierre', temas: 'Cómo funciona una computadora · arranque · reemplazo de componentes · diagnóstico de fallas',
+          items: [L('niveles', 'Juego completo · modo Avanzado', '10 fases sin ayudas.', { mode: 'a' }), L('reparacion', 'Reparar PC', '10 niveles de fallas reales.'), L('integradora', 'Evaluación integradora', 'Básica y avanzada.'), L('evaluaciones', 'Evaluaciones por fase', 'Para repasar.')] }] },
+    au: { tag: '5° Automotores', name: '5° Automotores · Tecnología de los procesos productivos', esc: 'EPET N.º 1 «Ing. Rogelio Boero»', sub: 'Tecnología de los procesos productivos · Automotores', col: '#b0483a',
+      intro: 'De la producción artesanal a la automatización, la organización de la producción (costos y calidad) y los procesos regionales, con seguridad e higiene y cuidado del ambiente.',
+      ejes: [
+        { t: 'Eje 1 · Ciencia, tecnología y sociedad', when: '1er trimestre', temas: 'Producción artesanal · Ford y la línea de montaje · Taylorismo · Toyotismo · automatización y robots · industria argentina',
+          items: ['au-e1-read', 'au-modelos', 'au-linea', 'au-e1-quiz'] },
+        { t: 'Eje 2 · Organización de la producción', when: '2º trimestre', temas: 'Oferta y demanda de repuestos · costos fijos y variables · punto de equilibrio · control de calidad · ISO 9000 e IATF 16949',
+          items: ['au-e2-read', 'au-costos', 'au-equilibrio', 'au-e2-quiz'] },
+        { t: 'Unidad 3 · Procesos productivos regionales', when: '3er trimestre', temas: 'Pymes de San Juan · el taller como proceso · habilitación y VTV · Ley 19.587 · EPP · residuos peligrosos · procesos primarios y secundarios',
+          items: ['au-u3-read', 'au-taller', 'au-epp', 'au-residuos', 'au-u3-quiz'] }] }
+  };
+  var CU_ORDER = ['c1', 'c4', 'c5', 'au'];
+  window.CURSOS = CURSOS;
+
+  (function () {
+    var root = document.getElementById('cu-root'); if (!root) return;
+    var KEY = 'arma-tu-pc-cursos', S = { cur: 'c1', best: {} };
+    try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw && raw.best) S = raw; } catch (_) {}
+    if (!CURSOS[S.cur]) S.cur = 'c1';
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} }
+    function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function stars(n) { var s = n >= 90 ? 3 : n >= 70 ? 2 : n >= 50 ? 1 : 0; return '★★★'.slice(0, s) + '☆☆☆'.slice(0, 3 - s); }
+    var KIND = { read: 'Lectura', mc: 'Preguntas', sort: 'Juego', order: 'Juego', label: 'Juego', widget: 'Herramienta y juego' };
+    var view = null, from = null;
+
+    function itemTile(it, ci) {
+      if (typeof it === 'string') {
+        var a = ACT[it]; if (!a) return '';
+        var b = S.best[it], st = a.k === 'read' ? (b ? 'Leído ✓' : 'Leer →') : (b != null ? stars(b) + ' ' + b + ' · Repetir →' : 'Jugar →');
+        return '<button type="button" class="w-tile cu-tile k-' + a.k + (a.k === 'read' ? '' : ' game') + (b != null ? ' done' : '') + '" data-act="' + it + '"><em>' + KIND[a.k] + '</em><strong>' + a.t + '</strong><span>' + a.d + '</span><b>' + st + '</b></button>';
+      }
+      var ex = '';
+      ['hcat', 'evo', 'res', 'replv', 'mode'].forEach(function (k) { if (it[k] != null) ex += ' data-' + k + '="' + it[k] + '"'; });
+      return '<button type="button" class="w-tile cu-tile k-link" data-go="' + it.go + '"' + ex + '><em>Juego de la app</em><strong>' + it.t + '</strong><span>' + it.d + '</span><b>Abrir →</b></button>';
+    }
+    function countOf(c) { var n = 0, d = 0; c.ejes.forEach(function (e) { e.items.forEach(function (it) { if (typeof it === 'string' && ACT[it]) { n++; if (S.best[it] != null) d++; } }); }); return [d, n]; }
+    function renderHome() {
+      view = null;
+      var c = CURSOS[S.cur], cnt = countOf(c);
+      root.innerHTML = '<nav class="cu-switch" aria-label="Cursos">' + CU_ORDER.map(function (k) { return '<button type="button" data-cur="' + k + '" class="' + (k === S.cur ? 'on' : '') + '" style="--cc:' + CURSOS[k].col + '">' + CURSOS[k].tag + '</button>'; }).join('') + '</nav>' +
+        '<header class="cu-head panel" style="--cc:' + c.col + '"><span class="label">' + c.esc + '</span><h2>' + c.name + '</h2><p class="cu-sub">' + c.sub + ' · Prof. Luis David Milla</p><p>' + c.intro + '</p>' +
+          '<div class="cu-prog"><i style="width:' + Math.round(cnt[1] ? cnt[0] * 100 / cnt[1] : 0) + '%"></i></div><p class="cu-sub">' + cnt[0] + ' de ' + cnt[1] + ' actividades hechas</p></header>' +
+        c.ejes.map(function (e, ei) { return '<section class="cu-eje" style="--cc:' + c.col + '"><div class="cu-ejeh"><h3>' + e.t + '</h3><span>' + e.when + '</span></div><p class="cu-temas">' + e.temas + '</p><div class="w-tiles">' + e.items.map(function (it) { return itemTile(it, ei); }).join('') + '</div></section>'; }).join('');
+    }
+    function findNext(id) {
+      var c = CURSOS[S.cur], flat = [];
+      c.ejes.forEach(function (e) { e.items.forEach(function (it) { if (typeof it === 'string') flat.push(it); }); });
+      var i = flat.indexOf(id); return i >= 0 && i < flat.length - 1 ? flat[i + 1] : null;
+    }
+    function scrollTop() { try { root.scrollIntoView({ block: 'start' }); } catch (_) {} }
+    function openAct(id) {
+      var a = ACT[id]; if (!a) return renderHome();
+      view = id;
+      var nx = findNext(id);
+      root.innerHTML = '<div class="cu-bar"><button type="button" class="btn cu-back-btn">← Volver a ' + CURSOS[S.cur].tag + '</button><span class="cu-crumb">' + KIND[a.k] + '</span></div>' +
+        '<article class="cu-act panel"><h2>' + a.t + '</h2><p class="cu-sub">' + a.d + '</p><div class="cu-body"></div></article>';
+      var body = root.querySelector('.cu-body');
+      if (a.k === 'read') {
+        body.innerHTML = '<div class="cu-read">' + a.html + '</div><div class="btns cu-end">' + (nx ? '<button type="button" class="btn primary" data-act="' + nx + '">Siguiente: ' + ACT[nx].t + ' →</button>' : '') + '<button type="button" class="btn cu-back-btn">Volver al curso</button></div>';
+        if (S.best[id] == null) { S.best[id] = 100; save(); }
+      } else if (a.k === 'mc') runMC(body, a, id);
+      else if (a.k === 'sort') runSort(body, a, id);
+      else if (a.k === 'order') runOrder(body, a, id);
+      else if (a.k === 'label') runLabel(body, a, id);
+      else if (a.k === 'widget') (WID[a.w] || function () {})(body, a, id);
+      scrollTop();
+    }
+    function finish(body, id, score, extra) {
+      var prev = S.best[id];
+      if (prev == null || score > prev) { S.best[id] = score; save(); }
+      if (score >= 60) sfx.win();
+      var nx = findNext(id);
+      var res = document.createElement('div'); res.className = 'cu-result';
+      res.innerHTML = '<div class="cu-score"><b>' + score + '</b><span>/100</span></div><p class="cu-stars">' + stars(score) + '</p><p>' + (score >= 90 ? '¡Excelente!' : score >= 70 ? '¡Muy bien!' : score >= 50 ? 'Aprobado. Podés mejorar repitiendo.' : 'Repasá la lectura y volvé a intentarlo.') + (extra ? ' ' + extra : '') + '</p>' +
+        '<p class="cu-sub">Tu mejor nota: ' + S.best[id] + '</p><div class="btns"><button type="button" class="btn primary cu-again">Jugar de nuevo</button>' + (nx ? '<button type="button" class="btn" data-act="' + nx + '">Siguiente actividad →</button>' : '') + '<button type="button" class="btn cu-back-btn">Volver al curso</button></div>';
+      body.innerHTML = ''; body.appendChild(res);
+      res.querySelector('.cu-again').onclick = function () { openAct(id); };
+      scrollTop();
+    }
+    function penal(n, err) { return Math.max(0, Math.round(100 * (n - err * 0.5) / n)); }
+    function game(body, key) {
+      body.innerHTML = '<div class="cu-game"></div>';
+      var g = body.querySelector('.cu-game'); htAttach(g, key); return g;
+    }
+
+    /* opción múltiple */
+    function runMC(body, a, id) {
+      var g = game(body, 'mini-mc'), qs = shuf(a.q), i = 0, ok = 0;
+      function q() {
+        var Q = qs[i], opts = shuf(Q[1].map(function (t, j) { return [t, j === 0]; }));
+        g.innerHTML = '<p class="cu-count">Pregunta ' + (i + 1) + ' de ' + qs.length + ' · ' + ok + ' bien</p><h3 class="cu-q">' + Q[0] + '</h3><div class="cu-opts">' +
+          opts.map(function (o, j) { return '<button type="button" class="cu-opt" data-ok="' + (o[1] ? 1 : 0) + '">' + o[0] + '</button>'; }).join('') + '</div><div class="cu-fb" hidden></div>';
+        g.querySelectorAll('.cu-opt').forEach(function (b) {
+          b.onclick = function () {
+            if (g.querySelector('.cu-opt[disabled]')) return;
+            var right = b.dataset.ok === '1';
+            g.querySelectorAll('.cu-opt').forEach(function (x) { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('ok'); });
+            if (right) ok++; else { b.classList.add('bad'); sfx.error(); }
+            var fb = g.querySelector('.cu-fb'); fb.hidden = false; fb.className = 'cu-fb ' + (right ? 'ok' : 'bad');
+            fb.innerHTML = '<b>' + (right ? '¡Correcto!' : 'No es así.') + '</b> ' + Q[2] + '<div class="btns"><button type="button" class="btn primary cu-next">' + (i < qs.length - 1 ? 'Siguiente pregunta →' : 'Ver mi nota') + '</button></div>';
+            fb.querySelector('.cu-next').onclick = function () { i++; if (i < qs.length) q(); else finish(body, id, Math.round(ok * 100 / qs.length), ok + ' de ' + qs.length + ' respuestas correctas.'); };
+            try { fb.querySelector('.cu-next').focus({ preventScroll: true }); } catch (_) {}
+          };
+        });
+      }
+      q();
+    }
+
+    /* clasificar */
+    function runSort(body, a, id) {
+      var g = game(body, 'mini-sort'), items = shuf(a.items), i = 0, err = 0, placed = a.b.map(function () { return []; });
+      function draw() {
+        var it = items[i];
+        g.innerHTML = '<p class="cu-count">Tarjeta ' + (i + 1) + ' de ' + items.length + ' · Errores: ' + err + '</p>' +
+          '<div class="cu-card" aria-live="polite">' + it[0] + '</div><p class="cu-hint">¿Dónde va? Tocá el grupo correcto:</p>' +
+          '<div class="cu-buckets' + (a.b.length > 4 ? ' many' : '') + '">' + a.b.map(function (b, j) { return '<button type="button" class="cu-bucket" data-j="' + j + '"><strong>' + b + '</strong><span class="cu-chips">' + placed[j].map(function (p) { return '<i>' + p + '</i>'; }).join('') + '</span></button>'; }).join('') + '</div>';
+        g.querySelectorAll('.cu-bucket').forEach(function (b) {
+          b.onclick = function () {
+            var j = +b.dataset.j;
+            if (j === it[1]) { placed[j].push(it[0]); i++; if (i < items.length) draw(); else finish(body, id, penal(items.length, err), 'Errores: ' + err + '.'); }
+            else { err++; sfx.error(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); g.querySelector('.cu-count').textContent = 'Tarjeta ' + (i + 1) + ' de ' + items.length + ' · Errores: ' + err; var c = g.querySelector('.cu-card'); c.classList.add('bad'); setTimeout(function () { c.classList.remove('bad'); }, 500); }
+          };
+        });
+      }
+      draw();
+    }
+
+    /* ordenar */
+    function runOrder(body, a, id) {
+      var g = game(body, 'mini-order'), r = 0, err = 0, tot = 0;
+      a.rounds.forEach(function (x) { tot += x.s.length; });
+      function round() {
+        var R = a.rounds[r], done = 0, sh = shuf(R.s.map(function (t, k) { return [t, k]; }));
+        g.innerHTML = '<p class="cu-count">' + (a.rounds.length > 1 ? 'Parte ' + (r + 1) + ' de ' + a.rounds.length + ' · ' : '') + 'Errores: ' + err + '</p><h3 class="cu-q">' + R.t + '</h3>' +
+          '<ol class="cu-ord">' + R.s.map(function (_, k) { return '<li class="empty"><b>' + (k + 1) + '</b><span>…</span></li>'; }).join('') + '</ol><p class="cu-hint">Tocá los pasos en el orden correcto:</p>' +
+          '<div class="cu-pool">' + sh.map(function (s) { return '<button type="button" class="cu-step" data-k="' + s[1] + '">' + s[0] + '</button>'; }).join('') + '</div>';
+        g.querySelectorAll('.cu-step').forEach(function (b) {
+          b.onclick = function () {
+            if (+b.dataset.k === done) {
+              var li = g.querySelectorAll('.cu-ord li')[done]; li.classList.remove('empty'); li.querySelector('span').textContent = b.textContent; b.remove(); done++;
+              if (done === R.s.length) { r++; setTimeout(function () { if (r < a.rounds.length) round(); else finish(body, id, penal(tot, err), 'Errores: ' + err + '.'); }, 600); }
+            } else { err++; sfx.error(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); g.querySelector('.cu-count').textContent = (a.rounds.length > 1 ? 'Parte ' + (r + 1) + ' de ' + a.rounds.length + ' · ' : '') + 'Errores: ' + err; }
+          };
+        });
+      }
+      round();
+    }
+
+    /* nombrar partes (Windows) */
+    var WIN_PARTS = [
+      ['Barra de título', 300, 35], ['Minimizar', 515, 35], ['Maximizar', 545, 35], ['Cerrar', 580, 35], ['Cinta de opciones', 330, 72],
+      ['Barra de direcciones', 360, 107], ['Panel de navegación', 120, 220], ['Área de archivos y carpetas', 380, 200], ['Barra de desplazamiento', 594, 230],
+      ['Barra de estado', 300, 340], ['Botón Inicio', 20, 405], ['Barra de tareas', 330, 405], ['Papelera de reciclaje', 28, 60]];
+    function winSvg() {
+      var f = '';
+      for (var r = 0; r < 2; r++) for (var c = 0; c < 4; c++) { var x = 205 + c * 92, y = 135 + r * 92; f += (r + c) % 2 ? '<rect x="' + (x + 14) + '" y="' + (y + 6) + '" width="42" height="52" rx="3" fill="#fff" stroke="#9aa7b4"/><path d="M' + (x + 22) + ' ' + (y + 20) + 'h26M' + (x + 22) + ' ' + (y + 30) + 'h26M' + (x + 22) + ' ' + (y + 40) + 'h18" stroke="#2f7fd1" stroke-width="3"/>' : '<path d="M' + (x + 8) + ' ' + (y + 14) + 'h22l6 6h28v38h-56z" fill="#f2c14e" stroke="#c99a26"/>'; f += '<rect x="' + (x + 6) + '" y="' + (y + 64) + '" width="58" height="6" rx="3" fill="#c7cfd8"/>'; }
+      return '<svg class="cu-win" viewBox="0 0 640 420" role="img" aria-label="Escritorio de Windows con una ventana del Explorador">' +
+        '<rect width="640" height="420" fill="#2d6fb3"/><path d="M0 300 Q200 220 640 330 V420 H0z" fill="#3b84c9" opacity=".6"/>' +
+        '<g transform="translate(8 30)"><path d="M10 10h24l-3 34h-18z" fill="#dfe6ee" stroke="#8a97a6"/><path d="M8 8h28" stroke="#8a97a6" stroke-width="3"/><text x="22" y="58" font-size="8" fill="#fff" text-anchor="middle">Papelera</text></g>' +
+        '<rect x="60" y="20" width="540" height="330" rx="6" fill="#fff" stroke="#7d8a99"/>' +
+        '<rect x="60" y="20" width="540" height="30" rx="6" fill="#e8eef5"/><text x="80" y="40" font-size="13" fill="#1d2733">Explorador de archivos — Documentos</text>' +
+        '<path d="M507 35h16" stroke="#1d2733" stroke-width="2"/><rect x="538" y="28" width="14" height="13" fill="none" stroke="#1d2733" stroke-width="1.6"/><rect x="565" y="22" width="35" height="26" fill="#d64545"/><path d="M575 28l14 14M589 28l-14 14" stroke="#fff" stroke-width="2"/>' +
+        '<rect x="60" y="50" width="540" height="45" fill="#f4f6f9"/>' + ['Archivo', 'Inicio', 'Compartir', 'Vista'].map(function (t, k) { return '<text x="' + (74 + k * 70) + '" y="64" font-size="11" fill="#1d2733">' + t + '</text>'; }).join('') +
+        [0, 1, 2, 3, 4, 5, 6].map(function (k) { return '<rect x="' + (74 + k * 44) + '" y="70" width="34" height="20" rx="3" fill="#dfe6ee"/>'; }).join('') +
+        '<rect x="60" y="95" width="540" height="25" fill="#fff" stroke="#e0e5eb"/><text x="72" y="112" font-size="12" fill="#1d2733">←  →  ↑</text><rect x="130" y="99" width="360" height="17" rx="3" fill="#f4f6f9" stroke="#c7cfd8"/><text x="138" y="112" font-size="11" fill="#1d2733">Este equipo › Disco local (C:) › Usuarios › Documentos</text><rect x="498" y="99" width="94" height="17" rx="3" fill="#f4f6f9" stroke="#c7cfd8"/><text x="506" y="112" font-size="10" fill="#6a7684">Buscar…</text>' +
+        '<rect x="60" y="120" width="120" height="210" fill="#f7f9fb"/>' + ['Acceso rápido', 'Escritorio', 'Descargas', 'Documentos', 'Imágenes', 'Música', 'Este equipo', 'Disco (C:)', 'Pendrive (E:)'].map(function (t, k) { return '<text x="72" y="' + (140 + k * 21) + '" font-size="11" fill="#1d2733">' + t + '</text>'; }).join('') +
+        f + '<rect x="588" y="120" width="12" height="210" fill="#eef1f5"/><rect x="590" y="130" width="8" height="60" rx="4" fill="#9aa7b4"/>' +
+        '<rect x="60" y="330" width="540" height="20" fill="#f4f6f9"/><text x="70" y="344" font-size="10.5" fill="#4b5867">8 elementos · 1 elemento seleccionado</text>' +
+        '<rect x="0" y="390" width="640" height="30" fill="#1b2430"/><g transform="translate(9 396)"><rect width="8" height="8" fill="#5fb0ff"/><rect x="10" width="8" height="8" fill="#5fb0ff"/><rect y="10" width="8" height="8" fill="#5fb0ff"/><rect x="10" y="10" width="8" height="8" fill="#5fb0ff"/></g>' +
+        '<rect x="50" y="395" width="150" height="20" rx="3" fill="#2a3644"/><text x="58" y="409" font-size="10" fill="#9aa7b4">Buscar</text><rect x="220" y="396" width="22" height="18" rx="2" fill="#f2c14e"/><rect x="252" y="396" width="22" height="18" rx="2" fill="#2f7fd1"/><text x="600" y="409" font-size="10" fill="#fff" text-anchor="middle">10:30</text>' +
+        WIN_PARTS.map(function (p, k) { return '<g class="cu-mk" data-k="' + k + '" transform="translate(' + p[1] + ' ' + p[2] + ')"><circle r="12"/><text y="4.5" text-anchor="middle">' + (k + 1) + '</text></g>'; }).join('') + '</svg>';
+    }
+    function runLabel(body, a, id) {
+      var g = game(body, 'mini-label'), order = shuf(WIN_PARTS.map(function (_, k) { return k; })), i = 0, err = 0, done = {};
+      g.innerHTML = '<p class="cu-count"></p><div class="cu-lab"><div class="cu-svgw">' + winSvg() + '</div><div><h3 class="cu-q"></h3><div class="cu-names"></div><ol class="cu-legend">' + WIN_PARTS.map(function (p, k) { return '<li data-k="' + k + '">…</li>'; }).join('') + '</ol></div></div>';
+      var names = shuf(WIN_PARTS.map(function (p, k) { return k; }));
+      function step() {
+        var k = order[i];
+        g.querySelectorAll('.cu-mk').forEach(function (m) { m.classList.toggle('cur', +m.dataset.k === k); });
+        g.querySelector('.cu-count').textContent = 'Parte ' + (i + 1) + ' de ' + order.length + ' · Errores: ' + err;
+        g.querySelector('.cu-q').textContent = '¿Cómo se llama la parte marcada con el ' + (k + 1) + '?';
+        g.querySelector('.cu-names').innerHTML = names.map(function (n) { return '<button type="button" class="cu-step" data-n="' + n + '"' + (done[n] ? ' disabled' : '') + '>' + WIN_PARTS[n][0] + '</button>'; }).join('');
+        g.querySelectorAll('.cu-names .cu-step').forEach(function (b) {
+          b.onclick = function () {
+            if (+b.dataset.n === k) {
+              done[k] = 1; var m = g.querySelector('.cu-mk[data-k="' + k + '"]'); m.classList.remove('cur'); m.classList.add('ok');
+              g.querySelector('.cu-legend li[data-k="' + k + '"]').innerHTML = '<b>' + WIN_PARTS[k][0] + '</b>'; i++;
+              if (i < order.length) step(); else finish(body, id, penal(order.length, err), 'Errores: ' + err + '.');
+            } else { err++; sfx.error(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); g.querySelector('.cu-count').textContent = 'Parte ' + (i + 1) + ' de ' + order.length + ' · Errores: ' + err; }
+          };
+        });
+      }
+      step();
+    }
+
+    /* herramientas con desafío */
+    function numIn(v) { return Math.round(v * 1000) / 1000; }
+    function fmt(n) { return (Math.round(n * 1000) / 1000).toLocaleString('es-AR', { maximumFractionDigits: 3 }); }
+    function challenge(body, id, key, title, gen, n) {
+      var box = document.createElement('section'); box.className = 'cu-chal'; body.appendChild(box);
+      box.innerHTML = '<h3>' + title + '</h3><div class="cu-game"></div>';
+      var g = box.querySelector('.cu-game'); htAttach(g, key);
+      var i = 0, ok = 0;
+      function q() {
+        var Q = gen(i);
+        g.innerHTML = '<p class="cu-count">Desafío ' + (i + 1) + ' de ' + n + ' · ' + ok + ' bien</p>' + Q.html + '<div class="cu-fb" hidden></div>';
+        Q.bind(g, function (right, msg) {
+          if (right) ok++; else sfx.error();
+          var fb = g.querySelector('.cu-fb'); fb.hidden = false; fb.className = 'cu-fb ' + (right ? 'ok' : 'bad');
+          fb.innerHTML = '<b>' + (right ? '¡Correcto!' : 'No es así.') + '</b> ' + msg + '<div class="btns"><button type="button" class="btn primary cu-next">' + (i < n - 1 ? 'Siguiente →' : 'Ver mi nota') + '</button></div>';
+          fb.querySelector('.cu-next').onclick = function () { i++; if (i < n) q(); else finish(body, id, Math.round(ok * 100 / n), ok + ' de ' + n + ' desafíos bien.'); };
+        });
+      }
+      q();
+    }
+    function mcQ(text, opts, right, msg) {
+      var sh = shuf(opts.map(function (o, j) { return [o, j === right]; }));
+      return { html: '<h3 class="cu-q">' + text + '</h3><div class="cu-opts">' + sh.map(function (o) { return '<button type="button" class="cu-opt" data-ok="' + (o[1] ? 1 : 0) + '">' + o[0] + '</button>'; }).join('') + '</div>',
+        bind: function (g, cb) { g.querySelectorAll('.cu-opt').forEach(function (b) { b.onclick = function () { if (g.querySelector('.cu-opt[disabled]')) return; g.querySelectorAll('.cu-opt').forEach(function (x) { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('ok'); }); if (b.dataset.ok !== '1') b.classList.add('bad'); cb(b.dataset.ok === '1', msg); }; }); } };
+    }
+    function numQ(text, ans, msg, unit) {
+      return { html: '<h3 class="cu-q">' + text + '</h3><div class="cu-numrow"><input type="number" inputmode="decimal" class="cu-num" aria-label="Tu respuesta">' + (unit ? '<span>' + unit + '</span>' : '') + '<button type="button" class="btn primary cu-chk">Comprobar</button></div>',
+        bind: function (g, cb) { var inp = g.querySelector('.cu-num'), bt = g.querySelector('.cu-chk'); function go() { if (inp.value === '' || bt.disabled) return; bt.disabled = true; inp.disabled = true; cb(Math.abs(parseFloat(inp.value) - ans) < 0.01, msg); } bt.onclick = go; inp.onkeydown = function (e) { if (e.key === 'Enter') go(); }; try { inp.focus({ preventScroll: true }); } catch (_) {} } };
+    }
+    var UN = ['bit', 'byte', 'KB', 'MB', 'GB', 'TB'];
+    function toBits(v, u) { return u === 0 ? v : v * 8 * Math.pow(1024, u - 1); }
+    var WID = {
+      unidades: function (body, a, id) {
+        body.innerHTML = '<div class="cu-read"><p>La información se mide en <b>bits</b> (0 o 1). <b>8 bits = 1 byte</b>, que alcanza para guardar una letra. Después cada unidad es <b>1024 veces</b> la anterior.</p>' +
+          '<div class="cu-flow"><span>8 bits = 1 byte</span><i>→</i><span>1024 bytes = 1 KB</span><i>→</i><span>1024 KB = 1 MB</span><i>→</i><span>1024 MB = 1 GB</span><i>→</i><span>1024 GB = 1 TB</span></div>' +
+          '<table class="res-table"><tr><th>Archivo</th><th>Tamaño aproximado</th></tr><tr><td>Una letra</td><td>1 byte</td></tr><tr><td>Una página de texto</td><td>2 a 4 KB</td></tr><tr><td>Una foto del celular</td><td>3 a 5 MB</td></tr><tr><td>Una canción MP3</td><td>4 MB</td></tr><tr><td>Una película</td><td>1 a 4 GB</td></tr><tr><td>Un juego moderno</td><td>50 a 150 GB</td></tr></table></div>' +
+          '<section class="cu-tool"><h3>Calculadora de unidades</h3><div class="cu-numrow"><input type="number" class="cu-num" id="un-v" value="1" min="0" aria-label="Cantidad"><select id="un-u" aria-label="Unidad">' + UN.map(function (u, j) { return '<option value="' + j + '"' + (j === 4 ? ' selected' : '') + '>' + u + '</option>'; }).join('') + '</select></div><table class="res-table cu-untab"></table></section>';
+        var v = body.querySelector('#un-v'), u = body.querySelector('#un-u'), t = body.querySelector('.cu-untab');
+        function calc() { var b = toBits(parseFloat(v.value) || 0, +u.value); t.innerHTML = UN.map(function (n, j) { return '<tr><td>' + n + '</td><td>' + fmt(j === 0 ? b : b / 8 / Math.pow(1024, j - 1)) + '</td></tr>'; }).join(''); }
+        v.oninput = calc; u.onchange = calc; calc();
+        challenge(body, id, 'mini-uni', 'Desafío: calculá', function () {
+          var r = Math.floor(Math.random() * 6), x;
+          if (r === 0) { x = 1 + Math.floor(Math.random() * 8); return numQ('¿Cuántos MB son ' + x + ' GB?', x * 1024, x + ' × 1024 = ' + x * 1024 + ' MB.', 'MB'); }
+          if (r === 1) { x = 1 + Math.floor(Math.random() * 6); return numQ('¿Cuántos bits son ' + x + ' bytes?', x * 8, x + ' × 8 = ' + x * 8 + ' bits.', 'bits'); }
+          if (r === 2) { x = [2048, 4096, 3072, 5120][Math.floor(Math.random() * 4)]; return numQ('¿Cuántos GB son ' + x + ' MB?', x / 1024, x + ' ÷ 1024 = ' + x / 1024 + ' GB.', 'GB'); }
+          if (r === 3) { x = [2, 4, 8][Math.floor(Math.random() * 3)]; var f = 4; return numQ('Cada foto pesa ' + f + ' MB. ¿Cuántas fotos entran en un pendrive de ' + x + ' GB?', x * 1024 / f, x + ' GB = ' + x * 1024 + ' MB; ' + x * 1024 + ' ÷ ' + f + ' = ' + x * 1024 / f + ' fotos.', 'fotos'); }
+          if (r === 4) { x = 1 + Math.floor(Math.random() * 3); return numQ('¿Cuántos GB son ' + x + ' TB?', x * 1024, x + ' × 1024 = ' + x * 1024 + ' GB.', 'GB'); }
+          var pairs = [['1 GB', '1000 KB', '1 MB', '100 MB'], ['1 TB', '1000 MB', '1 GB', '512 GB'], ['2 MB', '2000 bytes', '1024 bytes', '1 KB']];
+          var p = pairs[Math.floor(Math.random() * 3)]; return mcQ('¿Cuál es el más grande?', p, 0, p[0] + ' es el mayor.');
+        }, 6);
+      },
+      binario: function (body, a, id) {
+        var W = [128, 64, 32, 16, 8, 4, 2, 1], bits = [0, 0, 0, 0, 0, 0, 0, 0];
+        body.innerHTML = '<div class="cu-read"><p>La computadora guarda todo con <b>0 y 1</b>. Cada posición vale el doble que la de su derecha: 1, 2, 4, 8, 16, 32, 64 y 128. Para saber el número, sumás los valores de los bits que están en 1. Con 8 bits (1 byte) se forman números del 0 al 255.</p><p>Ejemplo: <code>00001101</code> = 8 + 4 + 1 = <b>13</b>.</p></div>' +
+          '<section class="cu-tool"><h3>Prendé y apagá los bits</h3><div class="cu-bits">' + W.map(function (w, j) { return '<button type="button" class="cu-bit" data-j="' + j + '"><b>0</b><small>' + w + '</small></button>'; }).join('') + '</div><p class="cu-binout">= <b>0</b></p>' +
+          '<div class="cu-numrow"><label for="bin-d">Decimal a binario:</label><input type="number" class="cu-num" id="bin-d" min="0" max="255" placeholder="0 a 255"></div></section>';
+        function draw() { var s = 0; body.querySelectorAll('.cu-bits .cu-bit').forEach(function (b, j) { b.classList.toggle('on', !!bits[j]); b.querySelector('b').textContent = bits[j]; s += bits[j] * W[j]; }); body.querySelector('.cu-binout').innerHTML = bits.join('') + ' = <b>' + s + '</b>'; }
+        body.querySelectorAll('.cu-bits .cu-bit').forEach(function (b) { b.onclick = function () { bits[+b.dataset.j] ^= 1; draw(); }; });
+        body.querySelector('#bin-d').oninput = function () { var n = Math.max(0, Math.min(255, parseInt(this.value, 10) || 0)); W.forEach(function (w, j) { bits[j] = n & w ? 1 : 0; }); draw(); };
+        challenge(body, id, 'mini-bin', 'Desafío: formá el número', function (i) {
+          var t = i < 2 ? 1 + Math.floor(Math.random() * 15) : 16 + Math.floor(Math.random() * 240), cb = [0, 0, 0, 0, 0, 0, 0, 0];
+          if (i % 2 === 1) { var bs = W.map(function (w) { return t & w ? 1 : 0; }).join(''); return numQ('¿Qué número decimal es <code>' + bs + '</code>?', t, bs + ' = ' + W.filter(function (w) { return t & w; }).join(' + ') + ' = ' + t + '.'); }
+          return { html: '<h3 class="cu-q">Prendé los bits para formar el número <b>' + t + '</b></h3><div class="cu-bits">' + W.map(function (w, j) { return '<button type="button" class="cu-bit" data-j="' + j + '"><b>0</b><small>' + w + '</small></button>'; }).join('') + '</div><p class="cu-binout">= <b>0</b></p><div class="btns"><button type="button" class="btn primary cu-chk">Comprobar</button></div>',
+            bind: function (g, cbk) {
+              function d() { var s = 0; g.querySelectorAll('.cu-bit').forEach(function (b, j) { b.classList.toggle('on', !!cb[j]); b.querySelector('b').textContent = cb[j]; s += cb[j] * W[j]; }); g.querySelector('.cu-binout').innerHTML = cb.join('') + ' = <b>' + s + '</b>'; return s; }
+              g.querySelectorAll('.cu-bit').forEach(function (b) { b.onclick = function () { if (g.querySelector('.cu-chk').disabled) return; cb[+b.dataset.j] ^= 1; d(); }; });
+              g.querySelector('.cu-chk').onclick = function () { this.disabled = true; cbk(d() === t, t + ' en binario es ' + W.map(function (w) { return t & w ? 1 : 0; }).join('') + ' (' + W.filter(function (w) { return t & w; }).join(' + ') + ').'); };
+            } };
+        }, 6);
+      },
+      equilibrio: function (body, a, id) {
+        body.innerHTML = '<div class="cu-read"><p class="cu-formula">Punto de equilibrio = Costos fijos ÷ (Precio − Costo variable)</p><p>La diferencia entre el precio y el costo variable se llama <b>margen de contribución</b>: es lo que deja cada trabajo para pagar los costos fijos. Cuando la suma de los márgenes cubre los costos fijos, el taller deja de perder y empieza a ganar.</p></div>' +
+          '<section class="cu-tool"><h3>Calculadora</h3><div class="cu-eqf"><label>Costos fijos por mes ($)<input type="number" class="cu-num" id="eq-cf" value="1200000"></label><label>Precio de cada trabajo ($)<input type="number" class="cu-num" id="eq-p" value="30000"></label><label>Costo variable de cada trabajo ($)<input type="number" class="cu-num" id="eq-cv" value="18000"></label></div><div class="cu-eqout"></div></section>';
+        function money(n) { return '$' + Math.round(n).toLocaleString('es-AR'); }
+        function calc() {
+          var cf = +body.querySelector('#eq-cf').value || 0, p = +body.querySelector('#eq-p').value || 0, cv = +body.querySelector('#eq-cv').value || 0, o = body.querySelector('.cu-eqout'), m = p - cv;
+          if (m <= 0) { o.innerHTML = '<p class="cu-fb bad">El precio tiene que ser mayor que el costo variable: si no, cada trabajo hace perder plata.</p>'; return; }
+          var pe = Math.ceil(cf / m);
+          o.innerHTML = '<p>Margen por trabajo: ' + money(p) + ' − ' + money(cv) + ' = <b>' + money(m) + '</b></p><p class="cu-big">Punto de equilibrio: <b>' + pe + ' trabajos</b> por mes</p>' +
+            '<table class="res-table"><tr><th>Trabajos</th><th>Ingresos</th><th>Costos totales</th><th>Resultado</th></tr>' + [0.5, 1, 1.5].map(function (f) { var q = Math.round(pe * f), ing = q * p, ct = cf + q * cv, r = ing - ct; return '<tr><td>' + q + '</td><td>' + money(ing) + '</td><td>' + money(ct) + '</td><td style="color:var(' + (r < 0 ? '--err' : '--ok') + ')"><b>' + (r < 0 ? 'Pérdida ' : r > 0 ? 'Ganancia ' : '') + money(Math.abs(r)) + '</b></td></tr>'; }).join('') + '</table>';
+        }
+        body.querySelectorAll('.cu-eqf input').forEach(function (x) { x.oninput = calc; }); calc();
+        challenge(body, id, 'mini-eq', 'Desafío: calculá el punto de equilibrio', function () {
+          var m = [5000, 8000, 10000, 12000, 15000][Math.floor(Math.random() * 5)], q = [20, 40, 50, 60, 80, 100][Math.floor(Math.random() * 6)], cv = [6000, 10000, 13000, 18000][Math.floor(Math.random() * 4)], p = cv + m, cf = m * q;
+          var jobs = ['cambios de aceite', 'alineaciones', 'services completos', 'cambios de pastillas de freno', 'balanceos'];
+          return numQ('Un taller tiene costos fijos de <b>' + money(cf) + '</b> por mes. Cobra <b>' + money(p) + '</b> cada trabajo y gasta <b>' + money(cv) + '</b> en materiales por trabajo. ¿Cuántos ' + jobs[Math.floor(Math.random() * jobs.length)] + ' necesita para no perder?', q, money(cf) + ' ÷ (' + money(p) + ' − ' + money(cv) + ') = ' + money(cf) + ' ÷ ' + money(m) + ' = ' + q + '.', 'trabajos');
+        }, 4);
+      }
+    };
+
+    root.addEventListener('click', function (e) {
+      var c = e.target.closest('[data-cur]'), ac = e.target.closest('[data-act]'), bk = e.target.closest('.cu-back-btn'), lk = e.target.closest('[data-go]');
+      if (c) { S.cur = c.dataset.cur; save(); renderHome(); return; }
+      if (bk) { renderHome(); scrollTop(); return; }
+      if (ac) { openAct(ac.dataset.act); return; }
+      if (lk && window.goContent) { from = S.cur; window.goContent(lk.dataset); syncBack(); }
+    });
+    var backBtn = document.createElement('button'); backBtn.type = 'button'; backBtn.className = 'btn cu-backfab'; backBtn.hidden = true;
+    (document.querySelector('.wrap') || document.body).appendChild(backBtn);
+    backBtn.onclick = function () { from = null; backBtn.hidden = true; if (window.cuShow) window.cuShow(); };
+    function syncBack(name) {
+      var cur = name || (location.hash || '').slice(1);
+      backBtn.hidden = !from || cur === 'curso' || document.body.classList.contains('playing');
+      if (from) backBtn.textContent = '← Volver a ' + CURSOS[from].tag;
+    }
+    window.cuSync = function (name) { if (name === 'curso') from = null; syncBack(name); };
+    window.cuClearFrom = function () { from = null; backBtn.hidden = true; };
+    window.cursoOpen = function (k) { if (CURSOS[k]) { S.cur = k; save(); } renderHome(); };
+    window.cursoCards = function () {
+      return '<div class="w-tiles cu-wcards">' + CU_ORDER.map(function (k) { var c = CURSOS[k], n = countOf(c);
+        return '<button type="button" class="w-tile cu-wcard" style="--cc:' + c.col + '" data-go="curso" data-curso="' + k + '"><em>' + c.esc + '</em><strong>' + c.tag + '</strong><span><b class="cu-wsub">' + c.sub + '</b><br>' + c.ejes.length + ' ejes · ' + n[1] + ' actividades nuevas + juegos de la app</span><span class="cu-prog"><i style="width:' + Math.round(n[1] ? n[0] * 100 / n[1] : 0) + '%"></i></span><b>' + (n[0] ? n[0] + ' de ' + n[1] + ' hechas · Seguir →' : 'Entrar →') + '</b></button>'; }).join('') + '</div>';
+    };
+    renderHome();
+  })();
+
   /* ---------- secciones y pestañas ---------- */
   var tabs = document.querySelectorAll('.tab'), tabsNav = document.querySelector('.tabs');
   var mainBtns = document.querySelectorAll('.nav-main button');
   var lastIn = {};
   function groupOf(name) { var t = document.getElementById('tab-' + name); return t ? t.dataset.group : 'juego'; }
   function show(name) {
-    if (['niveles', 'muy-basica', 'basica', 'gamer', 'placa', 'fuente-int', 'cpu-int', 'cableado', 'frontal', 'elegir', 'evaluaciones', 'integradora', 'reparacion', 'historia', 'resistencias'].indexOf(name) < 0) name = 'niveles';
+    if (['curso', 'niveles', 'muy-basica', 'basica', 'gamer', 'placa', 'fuente-int', 'cpu-int', 'cableado', 'frontal', 'elegir', 'evaluaciones', 'integradora', 'reparacion', 'historia', 'resistencias'].indexOf(name) < 0) name = 'niveles';
     if (tabLocked && name !== 'niveles') name = 'niveles';
     var g = groupOf(name); lastIn[g] = name;
     tabs.forEach(function (t) {
@@ -7305,11 +8154,13 @@ body.lb-on { overflow: hidden; }
       t.hidden = t.dataset.group !== g;
       document.getElementById('panel-' + t.dataset.tab).hidden = !on;
     });
-    tabsNav.hidden = g === 'juego';
+    tabsNav.hidden = g === 'juego' || g === 'curso';
+    if (window.cuSync) window.cuSync(name);
     mainBtns.forEach(function (b) { b.setAttribute('aria-current', b.dataset.group === g ? 'true' : 'false'); });
     fitAll();
   }
   function go(name) { show(name); try { history.replaceState(null, '', '#' + name); } catch (_) { location.hash = name; } }
+  window.cuShow = function () { go('curso'); try { window.scrollTo(0, 0); } catch (_) {} };
   tabs.forEach(function (t) { t.addEventListener('click', function () { go(t.dataset.tab); }); });
   mainBtns.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -7331,6 +8182,5 @@ body.lb-on { overflow: hidden; }
   })();
 })();
 </script>
-
 </body>
 </html>
