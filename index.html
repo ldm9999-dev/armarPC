@@ -1256,6 +1256,22 @@ body.lb-on { overflow: hidden; }
 .cu-big { font: 600 19px var(--font-display); }
 #cu-root, .cu-act, .cu-body, .cu-tool, .cu-chal { min-width: 0; max-width: 100%; }
 .cu-eqout { overflow-x: auto; }
+.cu-tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 0; }
+.cu-tri button { display: grid; gap: 2px; text-align: left; padding: 12px 14px; border-radius: 12px 12px 0 0; border: 1.5px solid var(--line); border-bottom: 0; background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; opacity: .75; }
+.cu-tri button strong { font: 700 17px var(--font-display); }
+.cu-tri button span { font-size: 12.5px; color: var(--muted); }
+.cu-tri button.on { opacity: 1; background: var(--cc); border-color: var(--cc); color: #fff; }
+.cu-tri button.on span { color: rgba(255,255,255,.88); }
+.cu-trib { border: 2px solid var(--cc); border-radius: 0 0 12px 12px; padding: 14px; background: var(--surface); margin-bottom: 16px; }
+.cu-ejes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 10px; }
+.cu-ejes > div { border-left: 4px solid var(--cc); padding: 2px 10px; }
+.cu-ejes h3 { margin: 0; font: 700 17px var(--font-display); }
+.cu-col { margin-top: 18px; }
+.cu-col .cu-ejeh h3::before { margin-right: 6px; }
+.cu-col-h .cu-ejeh h3::before { content: "📖"; } .cu-col-j .cu-ejeh h3::before { content: "🎮"; } .cu-col-e .cu-ejeh h3::before { content: "📝"; }
+.cu-ejet { font: 600 11.5px var(--font-body); color: var(--cc, var(--accent)); }
+.cu-tile.k-ev { border: 2px solid var(--cc, var(--accent)); background: var(--accent-soft); }
+@media (max-width: 640px) { .cu-tri button { padding: 9px 8px; } .cu-tri button strong { font-size: 14px; } .cu-tri button span { font-size: 11px; } .cu-trib { padding: 10px; } }
 .cu-backfab { position: fixed; left: 16px; bottom: 16px; z-index: 60; border-radius: 999px; padding: 10px 16px; box-shadow: 0 4px 14px rgba(0,0,0,.2); background: var(--surface); }
 .cu-backfab[hidden] { display: none !important; }
 @media (max-width: 760px) { .cu-lab { grid-template-columns: 1fr; } .cu-bit b { font-size: 17px; } .cu-legend { columns: 1; } }
@@ -1986,6 +2002,7 @@ body.lb-on { overflow: hidden; }
         'Calculá el rango permitido: valor − tolerancia hasta valor + tolerancia.',
         'Si la medición está adentro del rango, tocá <b>Sí, está bien</b>; si no, <b>No, está fuera de tolerancia</b>.'],
       tip: 'Ejemplo: 1 kΩ ±5 % → de 950 Ω a 1050 Ω. Una medición de 1030 Ω está bien; 1100 Ω no.' };
+    if (key === 'mini-ev') return { t: 'Evaluación del trimestre', s: ['Son preguntas <b>al azar</b> de todos los temas del trimestre: cada vez que la rendís salen otras.', 'Tocá la respuesta correcta y leé la explicación.', 'Al final ves tu nota sobre 100. Se aprueba con <b>60</b> o más y se guarda tu mejor nota.'], tip: 'Antes de rendir, repasá las lecturas y jugá los juegos del trimestre.' };
     if (key === 'mini-mc') return { t: 'Preguntas', s: ['Leé la pregunta y tocá la respuesta que te parezca correcta.', 'Enseguida ves si está bien y una explicación: <b>leela</b>, te sirve para las siguientes.', 'Tocá <b>Siguiente pregunta</b>. Al final ves tu nota sobre 100.'], tip: 'Si no sabés, volvé a la lectura del eje antes de jugar.' };
     if (key === 'mini-sort') return { t: 'Clasificá', s: ['Arriba aparece una <b>tarjeta</b> con una palabra o una frase.', 'Tocá el <b>grupo</b> donde va. Si es correcto, la tarjeta queda guardada en ese grupo y aparece la siguiente.', 'Si te equivocás, suma un <b>error</b> y tenés que volver a intentar.', 'Al terminar todas las tarjetas ves tu nota: cada error descuenta puntos.'] };
     if (key === 'mini-order') return { t: 'Ordená los pasos', s: ['Abajo están los pasos <b>mezclados</b>.', 'Tocalos en el <b>orden correcto</b>: primero el 1, después el 2 y así.', 'Si tocás uno que no sigue, suma un <b>error</b>.', 'Algunos juegos tienen más de una parte.'] };
@@ -4390,7 +4407,7 @@ body.lb-on { overflow: hidden; }
       var wt = welcomeEl._wt || 'curso';
       var TABS = [['curso', 'Mi curso'], ['jugar', 'Jugar'], ['practica', 'Práctica libre'], ['eval', 'Evaluaciones'], ['reparar', 'Reparar PC'], ['historia', 'Historia'], ['electronica', 'Electrónica']];
       var panel;
-      if (wt === 'curso') panel = '<p class="w-sub">Elegí tu curso: los temas del programa, con lecturas, juegos nuevos y los juegos de la app ubicados en cada eje.</p>' + (window.cursoCards ? window.cursoCards() : '');
+      if (wt === 'curso') panel = '<p class="w-sub">Elegí tu curso: cada uno está separado en 3 trimestres, con su historia y explicaciones, sus juegos y sus evaluaciones.</p>' + (window.cursoCards ? window.cursoCards() : '');
       else if (wt === 'jugar') panel =
         '<p class="w-sub">Elegí un modo. Las fases se desbloquean de a una; después de cada fase hay una evaluación de ' + NEV + ' preguntas y al final, la integradora.</p>' +
         '<div class="mode-cards">' +
@@ -7762,83 +7779,207 @@ body.lb-on { overflow: hidden; }
       ['La extracción de minerales para fabricar acero es un proceso…', ['Primario', 'Secundario', 'Terciario', 'De servicio'], 'Obtiene la materia prima de la naturaleza.'],
       ['Reparar un motor en el taller es un proceso…', ['Secundario', 'Primario', 'Minero', 'Agrícola'], 'Transforma o repara con materias ya elaboradas.'],
       ['¿Dónde se guardan los inflamables (nafta, thinner)?', ['Lejos del calor y las chispas, en recipientes cerrados', 'Al lado de la soldadora', 'Debajo del elevador', 'En la oficina'], 'Para evitar incendios.'],
-      ['¿Qué necesita un taller para funcionar legalmente?', ['Habilitación municipal', 'Solo un cartel', 'Una VTV', 'Nada'], 'La municipalidad habilita el local.']] }
+      ['¿Qué necesita un taller para funcionar legalmente?', ['Habilitación municipal', 'Solo un cartel', 'Una VTV', 'Nada'], 'La municipalidad habilita el local.']] },
+    /* ===== actividades agregadas para completar los trimestres ===== */
+    'gen-comp': { k: 'read', t: 'Historia: las generaciones de computadoras', d: 'Del ábaco a los celulares: válvulas, transistores, circuitos integrados y microprocesadores.', html:
+      '<p>Antes de las computadoras electrónicas, las personas usaron herramientas para calcular: el <b>ábaco</b> (hace más de 4000 años), la <b>Pascalina</b> de Blaise Pascal (1642), que sumaba con engranajes, y la <b>máquina analítica</b> de Charles Babbage (1837), que ya tenía la idea de memoria y programa. <b>Ada Lovelace</b> escribió para ella el primer algoritmo: se la considera la primera programadora.</p>' +
+      '<div class="cu-time"><div><b>1ª generación (1946-1958) · Válvulas</b><span>La <b>ENIAC</b> (1946) ocupaba una habitación entera, pesaba 27 toneladas y usaba unas 18.000 válvulas de vacío. Consumía muchísima energía y se calentaba.</span></div>' +
+      '<div><b>2ª generación (1958-1964) · Transistores</b><span>El <b>transistor</b> (inventado en 1947) reemplazó a la válvula: más chico, más rápido y casi sin calor. Aparecen los primeros lenguajes de programación como FORTRAN y COBOL.</span></div>' +
+      '<div><b>3ª generación (1964-1971) · Circuitos integrados</b><span>Muchos transistores dentro de un solo chip. Las computadoras se achican y empiezan a tener sistemas operativos.</span></div>' +
+      '<div><b>4ª generación (1971-hoy) · Microprocesador</b><span>En 1971 Intel crea el <b>4004</b>: todo el procesador en un chip. Llegan las computadoras personales: Apple II (1977), <b>IBM PC</b> (1981), Windows (1985), internet y la web (1991).</span></div>' +
+      '<div><b>Hoy</b><span>Notebooks, celulares (el smartphone se popularizó desde 2007), la nube, la inteligencia artificial: un celular tiene miles de millones de transistores.</span></div></div>' +
+      '<p>En la sección <b>Historia</b> de la app podés ver con fotos cómo cambió cada pieza de la PC desde 1981.</p>' },
+    'gen-orden': { k: 'order', t: 'Juego: la línea de tiempo de la computación', d: 'Ordená los inventos del más viejo al más nuevo.', rounds: [
+      { t: 'Del ábaco a la PC', s: ['El ábaco', 'La Pascalina de Blaise Pascal (1642)', 'La máquina analítica de Babbage (1837)', 'La ENIAC, con válvulas (1946)', 'La invención del transistor (1947)', 'El microprocesador Intel 4004 (1971)'] },
+      { t: 'De la PC a hoy', s: ['La IBM PC (1981)', 'La primera versión de Windows (1985)', 'La World Wide Web (1991)', 'Los discos SSD se vuelven comunes en las PC (década de 2010)', 'Los asistentes de inteligencia artificial (década de 2020)'] }] },
+    'gen-quiz': { k: 'mc', t: 'Preguntas: historia de la computadora', d: '6 preguntas sobre las generaciones.', q: [
+      ['¿Qué usaba la ENIAC para funcionar?', ['Válvulas de vacío', 'Microprocesadores', 'Discos SSD', 'Pantallas táctiles'], 'Unas 18.000 válvulas.'],
+      ['¿Qué invento reemplazó a las válvulas?', ['El transistor', 'El mouse', 'El disquete', 'La impresora'], 'Más chico, rápido y frío.'],
+      ['¿Qué fue el Intel 4004 (1971)?', ['El primer microprocesador comercial', 'La primera impresora', 'Un sistema operativo', 'Un juego'], 'Todo el procesador en un chip.'],
+      ['¿En qué año salió la IBM PC?', ['1981', '1946', '2007', '1642'], 'Dio origen a las PC compatibles.'],
+      ['¿A quién se considera la primera programadora?', ['Ada Lovelace', 'Blaise Pascal', 'Bill Gates', 'Henry Ford'], 'Escribió un algoritmo para la máquina de Babbage.'],
+      ['¿Qué tiene de nuevo la 3ª generación?', ['Circuitos integrados: muchos transistores en un chip', 'Válvulas', 'Engranajes', 'Tarjetas perforadas solamente'], 'Las computadoras se achicaron.']] },
+    'tec-duras': { k: 'sort', t: 'Juego: tecnologías duras y blandas', d: 'Articulación con Tecnología: ¿producto físico u organización y conocimiento?', b: ['Tecnología dura', 'Tecnología blanda'],
+      items: [['Fabricar una computadora', 0], ['Un celular', 0], ['Una impresora 3D', 0], ['Un destornillador', 0], ['Una máquina de soldar', 0], ['Organizar los turnos de una fábrica', 1], ['Un método para enseñar a programar', 1], ['Planificar la venta de un producto', 1], ['Administrar los stocks de un comercio', 1], ['Las normas de seguridad del laboratorio', 1]] },
+    'seg-read': { k: 'read', t: 'Seguridad y ética informática', d: 'Contraseñas, engaños, virus, ciberacoso, copias de seguridad y respeto por la autoría.', html:
+      '<h3>Normas en la sala de informática</h3><ul><li>No comer ni tomar cerca de las computadoras.</li><li>No desarmar ni tocar los cables con la PC enchufada; el armado se hace con la guía del profesor.</li><li>Apagar el equipo desde Windows (Inicio → Apagar), no con el botón.</li><li>Cuidar la silla, el teclado y el mouse: son de todos.</li></ul>' +
+      '<h3>Cuidarse en la compu y en internet</h3><ul><li><b>Contraseñas:</b> largas, con mayúsculas, números y símbolos; no se comparten.</li><li><b>Phishing:</b> mensajes que imitan a un banco, un juego o una red social para robar datos. No hagas clic en links raros.</li><li><b>Malware (virus):</b> programas que dañan la PC o roban información. Usá antivirus y no descargues programas de páginas desconocidas.</li><li><b>Datos personales:</b> no publiques tu dirección, teléfono o escuela en redes abiertas.</li><li><b>Copias de seguridad:</b> guardá tus trabajos en dos lugares (pendrive y la nube).</li></ul>' +
+      '<h3>Ética</h3><ul><li><b>Ciberacoso:</b> si molestan a alguien, no lo reenvíes y avisá a un adulto.</li><li><b>Autoría:</b> si usás un texto o una imagen de otra persona, citá la fuente.</li><li><b>Software legal:</b> hay programas gratuitos y libres (LibreOffice, GIMP, Linux) que se pueden usar sin piratear.</li></ul>' },
+    'ofi-hist': { k: 'read', t: 'Historia: de la máquina de escribir a Word y PowerPoint', d: 'Cómo nacieron los procesadores de texto y las presentaciones.', html:
+      '<div class="cu-time"><div><b>1874</b><span>Se vende la primera máquina de escribir comercial (Remington), con el teclado QWERTY que todavía usamos. Para corregir un error había que volver a escribir la hoja.</span></div>' +
+      '<div><b>Décadas de 1960 y 1970</b><span>Las presentaciones se hacían con <b>diapositivas fotográficas</b> en un proyector de carrusel o con <b>transparencias</b> en un retroproyector.</span></div>' +
+      '<div><b>1978</b><span><b>WordStar</b>, uno de los primeros procesadores de texto populares: ya se podía corregir en pantalla antes de imprimir.</span></div>' +
+      '<div><b>1983</b><span>Microsoft lanza <b>Word</b>, uno de los primeros en usar el mouse.</span></div>' +
+      '<div><b>1987</b><span>Nace <b>PowerPoint</b> (creado por la empresa Forethought) y Microsoft lo compra ese mismo año.</span></div>' +
+      '<div><b>1990</b><span><b>Microsoft Office</b> junta Word, Excel y PowerPoint en un solo paquete.</span></div>' +
+      '<div><b>Desde 2006</b><span>Programas en la nube como <b>Google Docs</b>: varias personas escriben el mismo documento a la vez. También existe <b>LibreOffice</b>, gratuito y libre.</span></div></div>' },
+    'ofi-orden': { k: 'order', t: 'Juego: línea de tiempo de Word y PowerPoint', d: 'Ordená de lo más viejo a lo más nuevo.', rounds: [
+      { t: 'Escribir y presentar a lo largo del tiempo', s: ['Máquina de escribir Remington (1874)', 'Procesador de texto WordStar (1978)', 'Microsoft Word (1983)', 'PowerPoint (1987)', 'Microsoft Office junta los programas (1990)', 'Documentos en la nube como Google Docs (2006)'] }] },
+    'word-pasos': { k: 'order', t: 'Juego: armá un trabajo práctico en Word', d: 'Ordená los pasos para entregar un buen trabajo.', rounds: [
+      { t: 'Hacer un trabajo práctico', s: ['Abrir Word y elegir un documento en blanco', 'Configurar márgenes y tamaño de hoja (Disposición)', 'Hacer la portada con título, nombre, curso y escuela', 'Escribir el texto con títulos en negrita', 'Insertar las imágenes con ajuste de texto', 'Revisar la ortografía con F7', 'Guardar con un nombre claro y entregar'] }] },
+    'ppt-pasos': { k: 'order', t: 'Juego: armá una presentación', d: 'Ordená los pasos para exponer con PowerPoint.', rounds: [
+      { t: 'Preparar una exposición', s: ['Elegir el tema y buscar la información', 'Abrir PowerPoint y elegir un diseño (tema)', 'Hacer la diapositiva de título', 'Agregar una diapositiva por idea, con pocas palabras e imágenes', 'Poner transiciones y animaciones simples', 'Ensayar con F5 y guardar'] }] },
+    'placa-partes': { k: 'sort', t: 'Juego: ¿dónde se conecta en la placa madre?', d: 'Llevá cada componente a su lugar de la placa.', b: ['Socket', 'Ranura DIMM', 'Ranura PCI Express', 'SATA o M.2', 'Panel trasero (I/O)', 'Conectores de energía'],
+      items: [['Procesador', 0], ['Cooler sobre el procesador', 0], ['Módulo de RAM DDR4', 1], ['Módulo de RAM DDR5', 1], ['Placa de video', 2], ['Placa de red WiFi', 2], ['Disco SSD NVMe', 3], ['Disco rígido de 3,5”', 3], ['Lectora de DVD', 3], ['Mouse y teclado USB', 4], ['Cable de red RJ-45', 4], ['Parlantes', 4], ['Cable ATX de 24 pines', 5], ['Cable EPS de 8 pines', 5]] },
+    'placa-armado': { k: 'order', t: 'Juego: instalar una placa madre', d: 'Ordená los pasos para montar la placa en el gabinete.', rounds: [
+      { t: 'Montar la placa madre', s: ['Desenchufar todo y descargarse de la estática', 'Colocar el procesador en el socket fuera del gabinete', 'Poner pasta térmica y el cooler', 'Colocar las memorias RAM en sus ranuras', 'Poner la placa sobre los separadores del gabinete y atornillarla', 'Conectar los cables de la fuente (24 pines y EPS)', 'Conectar el panel frontal y probar el encendido'] }] },
+    'ciclo-instr': { k: 'order', t: 'Juego: el ciclo de una instrucción', d: 'Ordená lo que hace el procesador para sumar 2 + 3.', rounds: [
+      { t: 'El procesador suma 2 + 3', s: ['Busca la instrucción en la memoria (búsqueda)', 'La guarda en el registro de instrucción', 'La unidad de control la decodifica: es una suma', 'Trae los datos 2 y 3 a los registros', 'La ALU hace la suma', 'Guarda el resultado 5 y pasa a la siguiente instrucción'] }] },
+    'encaps': { k: 'sort', t: 'Juego: PGA, LGA o BGA', d: 'Clasificá cada característica del encapsulado.', b: ['PGA', 'LGA', 'BGA'],
+      items: [['Los pines están en el procesador', 0], ['Se usa en los AMD Ryzen hasta el socket AM4', 0], ['Si se doblan los pines, se dañan en el procesador', 0], ['El procesador tiene contactos planos', 1], ['Los pines están en el socket de la placa', 1], ['Se usa en los Intel Core y en AMD AM5', 1], ['Va soldado a la placa con bolitas de estaño', 2], ['Es típico de notebooks y celulares', 2], ['No se puede cambiar el procesador fácilmente', 2]] },
+    'cambiar-fuente': { k: 'order', t: 'Juego: reemplazar la fuente', d: 'Ordená los pasos para cambiar una fuente quemada.', rounds: [
+      { t: 'Reemplazo de la fuente de alimentación', s: ['Apagar la PC y desenchufar el cable Power', 'Sacarse la electricidad estática y abrir el gabinete', 'Sacar una foto de dónde va cada cable', 'Desconectar los cables de la placa, discos y placa de video', 'Desatornillar y sacar la fuente vieja', 'Colocar la fuente nueva de igual o mayor potencia y atornillarla', 'Conectar todos los cables y probar'] }] },
+    'cambiar-ram': { k: 'order', t: 'Juego: agregar memoria RAM', d: 'Ordená los pasos para ampliar la memoria.', rounds: [
+      { t: 'Ampliar la memoria RAM', s: ['Ver qué tipo de memoria usa la placa (DDR4 o DDR5)', 'Apagar, desenchufar y descargarse de la estática', 'Abrir las trabas de la ranura DIMM', 'Alinear la muesca del módulo con la ranura', 'Presionar parejo hasta que las trabas cierren solas', 'Encender y verificar la memoria en el BIOS/UEFI o en Windows'] }] },
+    'sata-nvme': { k: 'sort', t: 'Juego: SATA o NVMe', d: 'Clasificá cada característica.', b: ['SATA', 'NVMe'],
+      items: [['Llega a unos 600 MB/s', 0], ['Usa el protocolo AHCI', 0], ['Se conecta con un cable de datos y uno de energía', 0], ['Lo usan los HDD y los SSD de 2,5”', 0], ['Viaja por carriles PCI Express', 1], ['Supera los 3000 MB/s', 1], ['Viene en formato M.2 con muesca M', 1], ['No necesita cables', 1]] },
+    'au-art-serie': { k: 'sort', t: 'Juego: artesanal o en serie', d: 'Clasificá cada característica de la producción.', b: ['Producción artesanal', 'Producción en serie'],
+      items: [['Pocos operarios muy calificados hacen todo el producto', 0], ['Cada unidad sale un poco distinta', 0], ['Es lenta y cara', 0], ['Las piezas se ajustan a mano', 0], ['Piezas intercambiables, todas iguales', 1], ['Línea de montaje', 1], ['Cada operario repite una tarea', 1], ['Produce mucho más barato', 1]] },
+    'au-oferta': { k: 'sort', t: 'Juego: ¿sube o baja el precio?', d: 'Oferta y demanda de repuestos y servicios.', b: ['El precio tiende a subir', 'El precio tiende a bajar'],
+      items: [['Se traban las importaciones de un repuesto', 0], ['Muchos autos necesitan el mismo repuesto a la vez', 0], ['Hay un solo taller especializado en la zona', 0], ['Sube el costo del acero para fabricar piezas', 0], ['Aparecen muchos fabricantes de repuestos alternativos', 1], ['Abren varios lubricentros nuevos en el barrio', 1], ['Baja la cantidad de autos de ese modelo', 1], ['Se fabrica el repuesto en el país más barato', 1]] },
+    'au-calidad': { k: 'order', t: 'Juego: el control de calidad', d: 'Ordená los pasos para controlar una reparación.', rounds: [
+      { t: 'Controlar un cambio de pastillas de freno', s: ['Leer la orden de trabajo y la lista de verificación', 'Verificar que el repuesto sea el correcto', 'Controlar el torque de los tornillos con el torquímetro', 'Revisar que no haya pérdidas de líquido de frenos', 'Probar el frenado del vehículo', 'Registrar el control en la planilla y firmar'] }] },
+    'au-prim-sec': { k: 'sort', t: 'Juego: proceso primario o secundario', d: 'Clasificá cada proceso productivo.', b: ['Proceso primario', 'Proceso secundario'],
+      items: [['Extraer mineral de hierro en una mina', 0], ['Extraer petróleo', 0], ['Obtener bauxita para fabricar aluminio', 0], ['Extraer plomo para baterías', 0], ['Fabricar un bloque de motor', 1], ['Pintar una carrocería', 1], ['Reparar una caja de cambios', 1], ['Recapar un neumático', 1], ['Mecanizar una pieza en un torno CNC', 1]] },
+    'au-hist-quiz': { k: 'mc', t: 'Preguntas: historia de la industria automotriz', d: '6 preguntas sobre la línea de tiempo y la industria argentina.', q: [
+      ['¿En qué año presentó Ford el modelo T?', ['1908', '1955', '1961', '1885'], 'El modelo T salió en 1908.'],
+      ['¿Qué logró la línea de montaje móvil de 1913?', ['Bajar el armado de más de 12 horas a unos 90 minutos', 'Fabricar autos eléctricos', 'Eliminar a todos los operarios', 'Hacer autos a mano'], 'Producción en serie mucho más rápida.'],
+      ['¿Dónde se instaló Industrias Kaiser Argentina (IKA) en 1955?', ['Córdoba', 'San Juan', 'Mendoza', 'Salta'], 'De IKA salió el Torino en 1966.'],
+      ['¿Qué fue Unimate (1961)?', ['El primer robot industrial, en una planta de General Motors', 'Un modelo de auto', 'Una norma de calidad', 'Un repuesto'], 'Empezaba la automatización.'],
+      ['¿Qué empresa desarrolló el justo a tiempo y el kanban?', ['Toyota', 'Ford', 'IKA', 'General Motors'], 'Por eso se llama Toyotismo.'],
+      ['¿Qué tipo de empresas predominan en el sector automotor de San Juan?', ['Pymes: talleres, gomerías, lubricentros y repuesteras', 'Grandes terminales automotrices', 'Astilleros', 'Fábricas de aviones'], 'Las terminales están en Córdoba, Buenos Aires y Santa Fe.']] },
+    'au-costos-quiz': { k: 'mc', t: 'Preguntas: costos y calidad (práctica)', d: '6 problemas y preguntas para practicar.', q: [
+      ['Costos fijos $900.000, precio $40.000, costo variable $25.000. ¿Punto de equilibrio?', ['60 trabajos', '36 trabajos', '22 trabajos', '90 trabajos'], '900.000 ÷ 15.000 = 60.'],
+      ['¿Qué es el margen de contribución?', ['Precio menos costo variable', 'Costos fijos más variables', 'El sueldo del dueño', 'El precio del repuesto'], 'Es lo que deja cada trabajo para cubrir los fijos.'],
+      ['Si el taller hace más trabajos que el punto de equilibrio…', ['Gana plata', 'Pierde plata', 'No cambia nada', 'Debe cerrar'], 'Ya cubrió los costos fijos.'],
+      ['¿Qué herramienta asegura el torque correcto de un tornillo?', ['El torquímetro', 'El martillo', 'La amoladora', 'El multímetro'], 'Es clave en el control de calidad.'],
+      ['¿Qué norma fija requisitos generales de gestión de la calidad?', ['ISO 9000 (ISO 9001)', 'Ley 19.587', 'VTV', 'IATF 16949 únicamente para pintura'], 'IATF 16949 es la específica del sector automotor.'],
+      ['Un diagrama de flujo sirve para…', ['Mostrar los pasos de un proceso en orden', 'Calcular el sueldo', 'Pintar un auto', 'Medir la presión'], 'Ayuda a organizar y mejorar procesos.']] },
+    'au-amb-quiz': { k: 'mc', t: 'Preguntas: EPP y residuos (práctica)', d: '6 preguntas para practicar.', q: [
+      ['¿Qué EPP corresponde para soldar?', ['Máscara de soldar y guantes', 'Solo gorra', 'Protección auditiva', 'Ninguno'], 'Protege ojos y manos de la radiación y las chispas.'],
+      ['¿Qué significa NFU?', ['Neumáticos fuera de uso', 'Norma de fabricación unificada', 'Nafta de fácil uso', 'Nuevo filtro universal'], 'Se llevan a centros de acopio.'],
+      ['Los trapos con aceite son…', ['Residuos peligrosos', 'Basura común', 'Material reciclable común', 'Abono'], 'Se entregan a empresas habilitadas.'],
+      ['Una batería vieja de plomo…', ['Se devuelve al proveedor o se recicla', 'Se tira a la basura', 'Se entierra', 'Se quema'], 'El plomo y el ácido contaminan.'],
+      ['¿Qué paso va primero en el taller?', ['Recepción del vehículo', 'Entrega', 'Control de calidad', 'Reparación'], 'Recepción → diagnóstico → presupuesto → reparación → control → entrega.'],
+      ['¿Qué protege el calzado de seguridad?', ['Los pies de golpes y caídas de piezas pesadas', 'Los oídos', 'Las manos', 'Los ojos'], 'Tiene puntera reforzada.']] },
+    'tec-quiz': { k: 'mc', t: 'Preguntas: tecnología y normas de la sala', d: '6 preguntas de integración.', q: [
+      ['¿Qué es una tecnología dura?', ['La que produce objetos físicos transformando materiales', 'Una forma de organizar el trabajo', 'Un método de estudio', 'Una ley'], 'Ejemplo: fabricar una computadora.'],
+      ['¿Qué es una tecnología blanda?', ['Conocimientos para organizar, administrar o enseñar', 'Un objeto de goma', 'Una herramienta', 'Una máquina'], 'Ejemplo: organizar los turnos de una fábrica.'],
+      ['¿Cómo se apaga correctamente la PC?', ['Inicio → Apagar', 'Desenchufándola', 'Con el botón de reset', 'Cerrando el monitor'], 'Así no se dañan los archivos.'],
+      ['¿Por qué no hay que comer cerca de la computadora?', ['Porque líquidos y migas pueden dañar el teclado y los circuitos', 'Porque se apaga', 'Porque lo prohíbe Windows', 'No pasa nada'], 'Cuidamos los equipos de todos.'],
+      ['¿Qué programa es libre y gratuito?', ['LibreOffice', 'Un Word pirata', 'Un juego crackeado', 'Ninguno'], 'Se puede usar legalmente sin pagar.'],
+      ['Antes de tocar las piezas internas de una PC hay que…', ['Apagarla, desenchufarla y descargarse de la estática', 'Dejarla prendida', 'Mojarse las manos', 'Sacar el monitor'], 'Seguridad ante todo.']] }
   };
 
-  /* ---------- Cursos: estructura según los programas ---------- */
+
+
+  /* ---------- Cursos: estructura según los programas, por trimestre ---------- */
   function L(go, t, d, ex) { var o = { go: go, t: t, d: d }; if (ex) for (var k in ex) o[k] = ex[k]; return o; }
+  var LK = {
+    muy: L('muy-basica', 'Armá una PC muy básica', 'Reconocé las partes internas armando una PC simple.'),
+    bas: L('basica', 'Armá una PC básica', 'Una PC completa de 12 piezas.'),
+    gam: L('gamer', 'Armá una PC gamer', '23 piezas, con placa de video y varias memorias.'),
+    cab: L('cableado', 'Conectá los cables', 'Llevá cada cable de la fuente a su pieza.'),
+    fro: L('frontal', 'Panel frontal', 'Botones, luces, USB y audio del gabinete.'),
+    ele: L('elegir', 'Elegí tu PC', 'Elegí cada pieza y verificá que sea compatible.'),
+    pla: L('placa', 'Armá la placa madre', 'Base, intermedia y gamer: armá y nombrá sus partes.'),
+    fue: L('fuente-int', 'Fuente por dentro', 'Componentes, nombres y cables, de 80 PLUS a Titanium.'),
+    cpu: L('cpu-int', 'Procesador por dentro', 'Armá el procesador, poné los nombres y mirá cómo funciona.'),
+    jb: L('niveles', 'Juego completo · modo Básico', '7 fases con evaluaciones y ayuda de nombres.', { mode: 'b' }),
+    ja: L('niveles', 'Juego completo · modo Avanzado', '10 fases sin ayudas.', { mode: 'a' }),
+    rep: L('reparacion', 'Reparar PC', '10 niveles de fallas reales y cómo resolverlas.'),
+    rep1: L('reparacion', 'Reparar PC · nivel 1', 'Las fallas más simples y cómo resolverlas.', { replv: 1 }),
+    evf: L('evaluaciones', 'Evaluaciones por fase', 'Las evaluaciones de cada fase del juego.'),
+    int: L('integradora', 'Evaluación integradora', 'La evaluación final del juego, básica y avanzada.'),
+    ohm: L('resistencias', 'Ley de Ohm', 'Calculá tensión, corriente o resistencia.', { res: 'res-ohm' }),
+    rcol: L('resistencias', 'Código de colores', 'Leé las bandas de una resistencia.', { res: 'res-intro' }),
+    rcal: L('resistencias', 'Calculadora de resistencias', 'De colores a ohms y de ohms a colores.', { res: 'res-calc' }),
+    rlee: L('resistencias', 'Juego: leé la resistencia', 'Mirá los colores y elegí su valor.', { res: 'res-leer' }),
+    rarm: L('resistencias', 'Juego: armá la resistencia', 'Pintá las bandas para un valor pedido.', { res: 'res-armar' }),
+    rmed: L('resistencias', 'Juego: ¿pasa el control?', 'Medí con el multímetro y compará con la tolerancia.', { res: 'res-medir' })
+  };
+  function H(c, t, d) { return L('historia', 'Historia: ' + t, d, { hcat: c }); }
+  function E(c, t, d) { return L('historia', 'Juego de historia: ' + t, d, { evo: c }); }
   var CURSOS = {
     c1: { tag: '1° año', name: '1° año · Informática', esc: 'EPET N.º 1 «Ing. Rogelio Boero»', sub: 'Ciclo Básico · Taller de Informática · 2ª y 7ª división', col: '#2f7fd1',
       intro: 'Conocer la computadora por dentro y por fuera, usar Windows y aprender Word y PowerPoint, con normas de seguridad y ética informática.',
-      ejes: [
-        { t: 'Eje 1 · Informática', when: 'Marzo', temas: 'Hardware y software · periféricos · capacidad de almacenamiento · ciclo de procesamiento de datos · armado y desarmado de una PC · partes internas',
-          items: ['c1-intro', 'hw-sw', 'perif', 'ciclo', 'capacidad', 'cap-quiz',
-            L('muy-basica', 'Armá una PC muy básica', 'Reconocé las partes internas armando una PC simple.'),
-            L('basica', 'Armá una PC básica', 'Una PC completa de 12 piezas.'),
-            L('cableado', 'Conectá los cables', 'Llevá cada cable de la fuente a su pieza.'),
-            L('frontal', 'Panel frontal', 'Botones, luces, USB y audio del gabinete.'),
-            L('elegir', 'Elegí tu PC', 'Elegí cada pieza y verificá que sea compatible.'),
-            L('niveles', 'Juego completo · modo Básico', '7 fases con evaluaciones y ayuda de nombres.', { mode: 'b' })] },
-        { t: 'Eje 2 · Sistema operativo Windows', when: 'Abril', temas: 'Ventanas · archivos y carpetas · explorador · panel de control · Paint · mouse y teclado · papelera de reciclaje',
-          items: ['c1-win', 'win-ventana', 'win-ext', 'win-quiz'] },
-        { t: 'Eje 3 · Procesador de texto Word', when: 'Abril y mayo', temas: 'Formato de fuente y párrafo · diseño de página · imágenes · revisión ortográfica',
-          items: ['c1-word', 'word-pest', 'word-quiz'] },
-        { t: 'Eje 4 · Presentaciones con PowerPoint', when: 'Mayo', temas: 'Diapositivas · objetos · transiciones y animaciones',
-          items: ['c1-ppt', 'ppt-sort', 'ppt-quiz'] },
-        { t: 'Seguridad y ética informática', when: 'Todo el año', temas: 'Contraseñas · engaños · virus · ciberacoso · copias de seguridad · respeto de la autoría',
-          items: ['seguridad'] },
-        { t: 'Para seguir explorando', when: 'Extra', temas: 'Historia de la computadora y primeras fallas',
-          items: [L('historia', 'Historia: placas madre', 'De la IBM PC de 1981 a hoy, con fotos.', { hcat: 'placa' }), L('historia', 'Historia: discos', 'Del disquete al SSD.', { hcat: 'disco' }),
-            L('reparacion', 'Reparar PC · nivel 1', 'Las fallas más simples y cómo resolverlas.', { replv: 1 }), L('evaluaciones', 'Evaluaciones por fase', 'Para practicar antes de una prueba.')] }] },
+      tri: [
+        { t: '1er trimestre', ejes: [
+          { t: 'Eje 1 · Informática', temas: 'Hardware y software · periféricos · capacidad de almacenamiento · ciclo de procesamiento de datos · armado y desarmado de una PC · partes internas',
+            items: ['c1-intro', 'gen-comp', H('placa', 'placas madre', 'De la IBM PC de 1981 a hoy, con fotos.'), 'hw-sw', 'perif', 'ciclo', 'capacidad', 'gen-orden', LK.muy, LK.bas, LK.cab, LK.fro, 'cap-quiz', 'gen-quiz'] },
+          { t: 'Eje 2 · Sistema operativo Windows', temas: 'Ventanas · archivos y carpetas · explorador · panel de control · Paint · mouse y teclado · papelera de reciclaje',
+            items: ['c1-win', 'win-ventana', 'win-ext', 'win-quiz'] }] },
+        { t: '2º trimestre', ejes: [
+          { t: 'Eje 3 · Procesador de texto Word', temas: 'Formato de fuente y párrafo · diseño de página · imágenes · revisión ortográfica',
+            items: ['ofi-hist', 'c1-word', 'word-pest', 'word-pasos', 'ofi-orden', 'word-quiz'] },
+          { t: 'Eje 4 · Presentaciones con PowerPoint', temas: 'Diapositivas · objetos · transiciones y animaciones',
+            items: ['c1-ppt', 'ppt-sort', 'ppt-pasos', 'ppt-quiz'] }] },
+        { t: '3er trimestre', ejes: [
+          { t: 'Seguridad, ética y tecnología', temas: 'Normas de seguridad en la sala · contraseñas, engaños y virus · ciberacoso · autoría · tecnologías duras y blandas',
+            items: ['seg-read', 'gen-comp', 'tec-duras', 'gen-orden', 'seguridad', 'tec-quiz', 'gen-quiz'] },
+          { t: 'Integración: armar, elegir y reparar', temas: 'Repaso del año armando una PC completa, eligiendo piezas y resolviendo fallas simples',
+            items: [H('disco', 'discos', 'Del disquete al SSD.'), E('placa', 'placas madre', 'Armá placas de cada época.'), LK.ele, LK.jb, LK.rep1, LK.evf] }] }] },
     c4: { tag: '4° año', name: '4° año · Instalación de computadoras', esc: 'EPET N.º 8', sub: 'Instalación de computadoras', col: '#2b8a57',
       intro: 'Organización y estructura de la computadora, fenómenos de calor y electricidad, la placa madre y el procesador.',
-      ejes: [
-        { t: 'Organización y estructura de la computadora', when: 'Guía 2', temas: 'CPU, memoria y entrada/salida · bus · sistema binario · tipos de dispositivos · RAM, ROM y caché',
-          items: ['c4-org', 'disp5', 'memorias', 'binario', 'capacidad', 'perif',
-            L('basica', 'Armá una PC básica', 'Ubicá cada componente en el gabinete.'), L('elegir', 'Elegí tu PC', 'Elegí piezas compatibles paso a paso.')] },
-        { t: 'Calor, electricidad y electrónica', when: 'Práctico 3', temas: 'Componentes que generan calor · refrigeración activa y pasiva · conducción, convección y radiación · efecto térmico de la corriente',
-          items: ['calor-read', 'calor-sort', 'calor-transf', 'calor-quiz',
-            L('resistencias', 'Ley de Ohm', 'Calculá tensión, corriente o resistencia.', { res: 'res-ohm' }), L('resistencias', 'Código de colores', 'Leé las bandas de una resistencia.', { res: 'res-intro' }),
-            L('resistencias', 'Juego: leé la resistencia', 'Mirá los colores y elegí su valor.', { res: 'res-leer' }), L('fuente-int', 'Fuente por dentro', 'Los componentes electrónicos de la fuente.')] },
-        { t: 'La placa madre', when: 'Trabajo práctico 4', temas: 'Socket LGA/PGA · ranuras de RAM · chipset · PCI Express · SATA y M.2 · panel de puertos · BIOS/UEFI · pila CMOS',
-          items: ['placa-quiz', L('placa', 'Armá la placa madre', 'Base, intermedia y gamer: armá y nombrá sus partes.'), L('frontal', 'Panel frontal', 'Conectores del frente del gabinete.'),
-            L('cableado', 'Cableado', 'Los conectores de energía de la placa.'), L('historia', 'Historia: placas madre', 'De 1981 a hoy.', { hcat: 'placa' }), L('historia', 'Juego: placas madre', 'Armá placas de cada época.', { evo: 'placa' }),
-            L('historia', 'Juego: memoria RAM', 'Cada época con su ranura.', { evo: 'ram' })] },
-        { t: 'El procesador', when: 'Guía 6', temas: 'Encapsulados PGA, LGA y BGA · núcleos, caché y controlador de memoria · instrucciones y registros · Von Neumann y Harvard',
-          items: ['cpu-read', 'vn-harv', 'cpu-quiz', L('cpu-int', 'Procesador por dentro', 'Armá el procesador, poné los nombres y mirá cómo funciona.'),
-            L('historia', 'Historia: procesadores', 'Del 8088 a hoy.', { hcat: 'cpu' }), L('historia', 'Juego: procesadores y sockets', 'DIP, PGA, Slot y LGA.', { evo: 'cpu' })] },
-        { t: 'Integración', when: 'Cierre', temas: 'Armado completo, fallas y evaluación',
-          items: [L('niveles', 'Juego completo · modo Básico', '7 fases con evaluaciones.', { mode: 'b' }), L('gamer', 'Armá una PC gamer', '23 piezas.'), L('reparacion', 'Reparar PC', '10 niveles de fallas reales.'), L('integradora', 'Evaluación integradora', 'Básica y avanzada.')] }] },
+      tri: [
+        { t: '1er trimestre', ejes: [
+          { t: 'Organización y estructura de la computadora', temas: 'Guía 2 · CPU, memoria y entrada/salida · bus · sistema binario · tipos de dispositivos · RAM, ROM y caché',
+            items: ['gen-comp', 'c4-org', 'disp5', 'memorias', 'binario', 'capacidad', 'gen-orden', LK.bas, LK.ele, 'gen-quiz', 'cap-quiz'] },
+          { t: 'Calor, electricidad y electrónica', temas: 'Práctico 3 · componentes que generan calor · refrigeración activa y pasiva · conducción, convección y radiación · efecto térmico de la corriente',
+            items: ['calor-read', 'calor-sort', 'calor-transf', LK.ohm, 'calor-quiz'] }] },
+        { t: '2º trimestre', ejes: [
+          { t: 'Electrónica en la PC', temas: 'Resistencias y código de colores · Ley de Ohm · componentes de la fuente',
+            items: [LK.rcol, LK.rcal, LK.rlee, LK.rarm, LK.rmed, LK.fue] },
+          { t: 'La placa madre', temas: 'Trabajo práctico 4 · socket LGA/PGA · ranuras de RAM · chipset · PCI Express · SATA y M.2 · panel de puertos · BIOS/UEFI · pila CMOS',
+            items: [H('placa', 'placas madre', 'De 1981 a hoy, con fotos.'), H('ram', 'memoria RAM', 'De la SIMM a la DDR5.'), LK.pla, 'placa-partes', 'placa-armado', LK.fro, LK.cab, E('placa', 'placas madre', 'Armá placas de cada época.'), E('ram', 'memoria RAM', 'Cada época con su ranura.'), 'placa-quiz'] }] },
+        { t: '3er trimestre', ejes: [
+          { t: 'El procesador', temas: 'Guía 6 · encapsulados PGA, LGA y BGA · núcleos, caché y controlador de memoria · instrucciones y registros · Von Neumann y Harvard',
+            items: ['cpu-read', H('cpu', 'procesadores', 'Del 8088 a hoy.'), LK.cpu, 'encaps', 'ciclo-instr', 'vn-harv', E('cpu', 'procesadores y sockets', 'DIP, PGA, Slot y LGA.'), 'cpu-quiz'] },
+          { t: 'Integración', temas: 'Armado completo, fallas y evaluación final',
+            items: [LK.jb, LK.gam, LK.rep, LK.evf, LK.int] }] }] },
     c5: { tag: '5° año', name: '5° año · Instalación y reemplazo de componentes internos', esc: 'EPET N.º 8', sub: 'Instalación y reemplazo de componentes internos · 1ª y 2ª división', col: '#d9821b',
       intro: 'Fuente de alimentación, gabinetes, buses, memoria, placa madre, procesador, almacenamiento, BIOS/UEFI y placas de expansión.',
-      ejes: [
-        { t: 'Eje 1 · La fuente de alimentación', when: '1er trimestre', temas: 'CA y CC · tensión, corriente, potencia y resistencia · etapas · etiqueta · ATX/EPS · 80 PLUS · modulares · conectores · multímetro',
-          items: ['fuente-read', 'fuente-orden', 'conectores', 'electronicos',
-            L('fuente-int', 'Fuente por dentro', 'Componentes, nombres y cables, de 80 PLUS a Titanium.'), L('cableado', 'Cableado', 'Conectá la fuente a cada pieza.'),
-            L('historia', 'Historia: fuentes', 'De AT a ATX 3.1.', { hcat: 'fuente' }), L('historia', 'Juego: fuentes', 'Los conectores de cada época.', { evo: 'fuente' }),
-            L('resistencias', 'Ley de Ohm y potencia', 'V = I × R y P = V × I.', { res: 'res-ohm' }), L('resistencias', 'Juego: ¿pasa el control?', 'Medí con el multímetro.', { res: 'res-medir' })] },
-        { t: 'Eje 1 · Gabinetes, buses y conectores', when: '1er trimestre', temas: 'Tipos de gabinete · formatos AT, ATX, ITX y BTX · buses ISA, PCI, AGP, PCIe, SATA y USB · conectores externos',
-          items: ['gab-read', 'gab-sort', 'formatos-quiz', 'buses-read', 'buses-sort', L('frontal', 'Panel frontal', 'Botones, luces, USB y audio.'), L('basica', 'Armá una PC básica', 'Ubicá todo en el gabinete.')] },
-        { t: 'Eje 2 · Memoria, placa madre y procesador', when: '2º trimestre', temas: 'RAM DDR3, DDR4 y DDR5 · ROM · placa madre · microprocesadores: zócalos, ALU, unidad de control, registros, caché y núcleos',
-          items: ['memorias', 'ram-sort', 'ram-quiz', 'placa-quiz', 'cpu-read', 'cpu-quiz',
-            L('placa', 'Armá la placa madre', 'Base, intermedia y gamer.'), L('cpu-int', 'Procesador por dentro', 'Armá el procesador y poné los nombres.'),
-            L('historia', 'Juego: memoria RAM', 'Cada época con su ranura.', { evo: 'ram' }), L('historia', 'Juego: procesadores y sockets', 'DIP, PGA, Slot y LGA.', { evo: 'cpu' }), L('historia', 'Juego: placas madre', 'Armá placas de cada época.', { evo: 'placa' })] },
-        { t: 'Eje 3 · Almacenamiento y BIOS/UEFI', when: '2º trimestre', temas: 'HDD y SSD · SATA, NVMe y M.2 · almacenamiento externo · BIOS y UEFI · MBR y GPT · arranque',
-          items: ['almac-read', 'hdd-ssd', 'bios-uefi', 'arranque', 'almac-quiz', L('historia', 'Historia: discos', 'Del disquete al SSD NVMe.', { hcat: 'disco' }), L('historia', 'Juego: discos', 'Cada disco con su cable.', { evo: 'disco' })] },
-        { t: 'Eje 4 · Placas de expansión', when: '3er trimestre', temas: 'Placa de video: GPU, VRAM, CUDA y OpenCL · placa de sonido',
-          items: ['gpu-read', 'gpu-quiz', L('historia', 'Historia: placas de video', 'De CGA a hoy.', { hcat: 'video' }), L('historia', 'Juego: placas de video', 'ISA, PCI, AGP y PCIe.', { evo: 'video' }), L('gamer', 'Armá una PC gamer', 'Con placa de video y varias memorias.'), L('elegir', 'Elegí tu PC', 'Piezas compatibles paso a paso.')] },
-        { t: 'Integrador', when: 'Cierre', temas: 'Cómo funciona una computadora · arranque · reemplazo de componentes · diagnóstico de fallas',
-          items: [L('niveles', 'Juego completo · modo Avanzado', '10 fases sin ayudas.', { mode: 'a' }), L('reparacion', 'Reparar PC', '10 niveles de fallas reales.'), L('integradora', 'Evaluación integradora', 'Básica y avanzada.'), L('evaluaciones', 'Evaluaciones por fase', 'Para repasar.')] }] },
+      tri: [
+        { t: '1er trimestre', ejes: [
+          { t: 'Eje 1 · La fuente de alimentación', temas: 'CA y CC · tensión, corriente, potencia y resistencia · etapas · etiqueta · ATX/EPS · 80 PLUS · modulares · conectores · multímetro',
+            items: ['fuente-read', H('fuente', 'fuentes', 'De AT a ATX 3.1.'), LK.fue, 'fuente-orden', 'conectores', 'electronicos', 'cambiar-fuente', LK.cab, E('fuente', 'fuentes', 'Los conectores de cada época.'), LK.ohm, LK.rmed] },
+          { t: 'Eje 1 · Gabinetes, buses y conectores', temas: 'Tipos de gabinete · formatos AT, ATX, ITX y BTX · buses ISA, PCI, AGP, PCIe, SATA y USB · conectores externos',
+            items: ['gab-read', 'buses-read', 'gab-sort', 'buses-sort', LK.fro, LK.bas, 'formatos-quiz'] }] },
+        { t: '2º trimestre', ejes: [
+          { t: 'Eje 2 · Memoria, placa madre y procesador', temas: 'RAM DDR3, DDR4 y DDR5 · ROM · placa madre · microprocesadores: zócalos, ALU, unidad de control, registros, caché y núcleos',
+            items: ['cpu-read', H('ram', 'memoria RAM', 'De la SIMM a la DDR5.'), H('cpu', 'procesadores', 'Del 8088 a hoy.'), H('placa', 'placas madre', 'De 1981 a hoy.'),
+              'memorias', 'ram-sort', 'cambiar-ram', 'placa-partes', 'encaps', 'ciclo-instr', LK.pla, LK.cpu, E('ram', 'memoria RAM', 'Cada época con su ranura.'), E('cpu', 'procesadores y sockets', 'DIP, PGA, Slot y LGA.'), E('placa', 'placas madre', 'Armá placas de cada época.'),
+              'ram-quiz', 'placa-quiz', 'cpu-quiz'] }] },
+        { t: '3er trimestre', ejes: [
+          { t: 'Eje 3 · Almacenamiento y BIOS/UEFI', temas: 'HDD y SSD · SATA, NVMe y M.2 · almacenamiento externo · BIOS y UEFI · MBR y GPT · arranque',
+            items: ['almac-read', H('disco', 'discos', 'Del disquete al SSD NVMe.'), 'hdd-ssd', 'sata-nvme', 'bios-uefi', 'arranque', E('disco', 'discos', 'Cada disco con su cable.'), 'almac-quiz'] },
+          { t: 'Eje 4 · Placas de expansión', temas: 'Placa de video: GPU, VRAM, CUDA y OpenCL · placa de sonido',
+            items: ['gpu-read', H('video', 'placas de video', 'De CGA a hoy.'), E('video', 'placas de video', 'ISA, PCI, AGP y PCIe.'), LK.gam, LK.ele, 'gpu-quiz'] },
+          { t: 'Integrador', temas: 'Cómo funciona una computadora · arranque · reemplazo de componentes · diagnóstico de fallas',
+            items: [LK.ja, LK.rep, LK.evf, LK.int] }] }] },
     au: { tag: '5° Automotores', name: '5° Automotores · Tecnología de los procesos productivos', esc: 'EPET N.º 1 «Ing. Rogelio Boero»', sub: 'Tecnología de los procesos productivos · Automotores', col: '#b0483a',
       intro: 'De la producción artesanal a la automatización, la organización de la producción (costos y calidad) y los procesos regionales, con seguridad e higiene y cuidado del ambiente.',
-      ejes: [
-        { t: 'Eje 1 · Ciencia, tecnología y sociedad', when: '1er trimestre', temas: 'Producción artesanal · Ford y la línea de montaje · Taylorismo · Toyotismo · automatización y robots · industria argentina',
-          items: ['au-e1-read', 'au-modelos', 'au-linea', 'au-e1-quiz'] },
-        { t: 'Eje 2 · Organización de la producción', when: '2º trimestre', temas: 'Oferta y demanda de repuestos · costos fijos y variables · punto de equilibrio · control de calidad · ISO 9000 e IATF 16949',
-          items: ['au-e2-read', 'au-costos', 'au-equilibrio', 'au-e2-quiz'] },
-        { t: 'Unidad 3 · Procesos productivos regionales', when: '3er trimestre', temas: 'Pymes de San Juan · el taller como proceso · habilitación y VTV · Ley 19.587 · EPP · residuos peligrosos · procesos primarios y secundarios',
-          items: ['au-u3-read', 'au-taller', 'au-epp', 'au-residuos', 'au-u3-quiz'] }] }
+      tri: [
+        { t: '1er trimestre', ejes: [
+          { t: 'Eje 1 · Ciencia, tecnología y sociedad', temas: 'Producción artesanal · Ford y la línea de montaje · Taylorismo · Toyotismo · automatización y robots · industria argentina',
+            items: ['au-e1-read', 'au-art-serie', 'au-modelos', 'au-linea', 'au-e1-quiz', 'au-hist-quiz'] }] },
+        { t: '2º trimestre', ejes: [
+          { t: 'Eje 2 · Organización de la producción', temas: 'Oferta y demanda de repuestos · costos fijos y variables · punto de equilibrio · control de calidad · ISO 9000 e IATF 16949',
+            items: ['au-e2-read', 'au-oferta', 'au-costos', 'au-equilibrio', 'au-calidad', 'au-e2-quiz', 'au-costos-quiz'] }] },
+        { t: '3er trimestre', ejes: [
+          { t: 'Unidad 3 · Procesos productivos regionales', temas: 'Pymes de San Juan · el taller como proceso · habilitación y VTV · Ley 19.587 · EPP · residuos peligrosos · procesos primarios y secundarios',
+            items: ['au-u3-read', 'au-taller', 'au-epp', 'au-residuos', 'au-prim-sec', 'au-u3-quiz', 'au-amb-quiz'] }] }] }
   };
+  /* evaluación de cada trimestre: preguntas mezcladas de todos sus cuestionarios */
+  (function () {
+    for (var k in CURSOS) CURSOS[k].tri.forEach(function (T, ti) {
+      var pool = [];
+      T.ejes.forEach(function (e) { e.items.forEach(function (it) { if (typeof it === 'string' && ACT[it] && ACT[it].k === 'mc') pool = pool.concat(ACT[it].q); }); });
+      var id = 'ev-' + k + '-' + (ti + 1);
+      ACT[id] = { k: 'mc', ev: 1, n: Math.min(12, pool.length), t: 'Evaluación del ' + T.t, d: Math.min(12, pool.length) + ' preguntas al azar de todo el trimestre. Para aprobar: 60 o más.', q: pool };
+      T.ev = id;
+    });
+  })();
   var CU_ORDER = ['c1', 'c4', 'c5', 'au'];
   window.CURSOS = CURSOS;
 
@@ -7853,28 +7994,54 @@ body.lb-on { overflow: hidden; }
     var KIND = { read: 'Lectura', mc: 'Preguntas', sort: 'Juego', order: 'Juego', label: 'Juego', widget: 'Herramienta y juego' };
     var view = null, from = null;
 
-    function itemTile(it, ci) {
+    function linkCat(it) { return it.hcat ? 'h' : (it.go === 'evaluaciones' || it.go === 'integradora') ? 'e' : 'j'; }
+    function actCat(a) { return a.k === 'read' ? 'h' : a.k === 'mc' ? 'e' : 'j'; }
+    function itemTile(it, et) {
+      var eje = et ? '<small class="cu-ejet">' + et + '</small>' : '';
       if (typeof it === 'string') {
         var a = ACT[it]; if (!a) return '';
-        var b = S.best[it], st = a.k === 'read' ? (b ? 'Leído ✓' : 'Leer →') : (b != null ? stars(b) + ' ' + b + ' · Repetir →' : 'Jugar →');
-        return '<button type="button" class="w-tile cu-tile k-' + a.k + (a.k === 'read' ? '' : ' game') + (b != null ? ' done' : '') + '" data-act="' + it + '"><em>' + KIND[a.k] + '</em><strong>' + a.t + '</strong><span>' + a.d + '</span><b>' + st + '</b></button>';
+        var b = S.best[it], st = a.k === 'read' ? (b ? 'Leído ✓' : 'Leer →') : (b != null ? stars(b) + ' ' + b + ' · Repetir →' : a.ev ? 'Rendir →' : 'Jugar →');
+        return '<button type="button" class="w-tile cu-tile k-' + a.k + (a.ev ? ' k-ev' : '') + (a.k === 'read' ? '' : ' game') + (b != null ? ' done' : '') + '" data-act="' + it + '"><em>' + (a.ev ? 'Evaluación trimestral' : KIND[a.k]) + '</em>' + eje + '<strong>' + a.t + '</strong><span>' + a.d + '</span><b>' + st + '</b></button>';
       }
       var ex = '';
       ['hcat', 'evo', 'res', 'replv', 'mode'].forEach(function (k) { if (it[k] != null) ex += ' data-' + k + '="' + it[k] + '"'; });
-      return '<button type="button" class="w-tile cu-tile k-link" data-go="' + it.go + '"' + ex + '><em>Juego de la app</em><strong>' + it.t + '</strong><span>' + it.d + '</span><b>Abrir →</b></button>';
+      return '<button type="button" class="w-tile cu-tile k-link" data-go="' + it.go + '"' + ex + '><em>' + (it.hcat ? 'Historia con fotos' : linkCat(it) === 'e' ? 'Evaluación de la app' : 'Juego de la app') + '</em>' + eje + '<strong>' + it.t + '</strong><span>' + it.d + '</span><b>Abrir →</b></button>';
     }
-    function countOf(c) { var n = 0, d = 0; c.ejes.forEach(function (e) { e.items.forEach(function (it) { if (typeof it === 'string' && ACT[it]) { n++; if (S.best[it] != null) d++; } }); }); return [d, n]; }
+    function ejeShort(t) { var p = t.split(' · '); return /^(Eje|Unidad)/.test(p[0]) && p[1] ? p[0] + ' · ' + p[1] : t; }
+    function triCols(T) {
+      var cols = { h: [], j: [], e: [] }, seen = {};
+      T.ejes.forEach(function (e) {
+        var et = T.ejes.length > 1 ? ejeShort(e.t) : '';
+        e.items.forEach(function (it) {
+          var key = typeof it === 'string' ? it : it.go + '|' + (it.hcat || it.evo || it.res || it.replv || it.mode || '');
+          if (seen[key]) return; seen[key] = 1;
+          var cat = typeof it === 'string' ? (ACT[it] ? actCat(ACT[it]) : null) : linkCat(it);
+          if (cat) cols[cat].push([it, et]);
+        });
+      });
+      cols.e.unshift([T.ev, '']);
+      return cols;
+    }
+    function triIds(T) { var c = triCols(T), r = []; ['h', 'j', 'e'].forEach(function (k) { c[k].forEach(function (x) { if (typeof x[0] === 'string') r.push(x[0]); }); }); return r; }
+    function countIds(ids) { var d = 0; ids.forEach(function (i) { if (S.best[i] != null) d++; }); return [d, ids.length]; }
+    function countOf(c) { var ids = []; c.tri.forEach(function (T) { triIds(T).forEach(function (i) { if (ids.indexOf(i) < 0) ids.push(i); }); }); return countIds(ids); }
+    function curTri() { S.tri = S.tri || {}; var t = S.tri[S.cur] || 0; return Math.min(t, CURSOS[S.cur].tri.length - 1); }
+    var COLS = [['h', 'Historia y explicaciones', 'Leé primero: la teoría del programa y la historia de cada tema.'], ['j', 'Juegos', 'Practicá lo que leíste: juegos nuevos y juegos de la app.'], ['e', 'Evaluaciones', 'Cuestionarios de cada tema y la evaluación del trimestre.']];
     function renderHome() {
       view = null;
-      var c = CURSOS[S.cur], cnt = countOf(c);
+      var c = CURSOS[S.cur], cnt = countOf(c), ti = curTri(), T = c.tri[ti], cols = triCols(T), tc = countIds(triIds(T));
       root.innerHTML = '<nav class="cu-switch" aria-label="Cursos">' + CU_ORDER.map(function (k) { return '<button type="button" data-cur="' + k + '" class="' + (k === S.cur ? 'on' : '') + '" style="--cc:' + CURSOS[k].col + '">' + CURSOS[k].tag + '</button>'; }).join('') + '</nav>' +
         '<header class="cu-head panel" style="--cc:' + c.col + '"><span class="label">' + c.esc + '</span><h2>' + c.name + '</h2><p class="cu-sub">' + c.sub + ' · Prof. Luis David Milla</p><p>' + c.intro + '</p>' +
-          '<div class="cu-prog"><i style="width:' + Math.round(cnt[1] ? cnt[0] * 100 / cnt[1] : 0) + '%"></i></div><p class="cu-sub">' + cnt[0] + ' de ' + cnt[1] + ' actividades hechas</p></header>' +
-        c.ejes.map(function (e, ei) { return '<section class="cu-eje" style="--cc:' + c.col + '"><div class="cu-ejeh"><h3>' + e.t + '</h3><span>' + e.when + '</span></div><p class="cu-temas">' + e.temas + '</p><div class="w-tiles">' + e.items.map(function (it) { return itemTile(it, ei); }).join('') + '</div></section>'; }).join('');
+          '<div class="cu-prog"><i style="width:' + Math.round(cnt[1] ? cnt[0] * 100 / cnt[1] : 0) + '%"></i></div><p class="cu-sub">' + cnt[0] + ' de ' + cnt[1] + ' actividades hechas en el año</p></header>' +
+        '<nav class="cu-tri" role="tablist" aria-label="Trimestres" style="--cc:' + c.col + '">' + c.tri.map(function (X, i) { var n = countIds(triIds(X)), evb = S.best[X.ev];
+          return '<button type="button" role="tab" aria-selected="' + (i === ti) + '" class="' + (i === ti ? 'on' : '') + '" data-tri="' + i + '"><strong>' + X.t + '</strong><span>' + n[0] + ' de ' + n[1] + ' hechas' + (evb != null ? ' · Evaluación: ' + evb : '') + '</span></button>'; }).join('') + '</nav>' +
+        '<section class="cu-trib" style="--cc:' + c.col + '"><div class="cu-ejes">' + T.ejes.map(function (e) { return '<div><h3>' + e.t + '</h3><p class="cu-temas">' + e.temas + '</p></div>'; }).join('') + '</div>' +
+          '<div class="cu-prog"><i style="width:' + Math.round(tc[1] ? tc[0] * 100 / tc[1] : 0) + '%"></i></div><p class="cu-sub">' + T.t + ': ' + tc[0] + ' de ' + tc[1] + ' actividades hechas</p>' +
+          COLS.map(function (k) { return cols[k[0]].length ? '<section class="cu-col cu-col-' + k[0] + '"><div class="cu-ejeh"><h3>' + k[1] + '</h3><span>' + cols[k[0]].length + '</span></div><p class="cu-temas">' + k[2] + '</p><div class="w-tiles">' + cols[k[0]].map(function (x) { return itemTile(x[0], x[1]); }).join('') + '</div></section>' : ''; }).join('') +
+          (ti < c.tri.length - 1 ? '<div class="btns cu-end"><button type="button" class="btn" data-tri="' + (ti + 1) + '">Ir al ' + c.tri[ti + 1].t + ' →</button></div>' : '') + '</section>';
     }
     function findNext(id) {
-      var c = CURSOS[S.cur], flat = [];
-      c.ejes.forEach(function (e) { e.items.forEach(function (it) { if (typeof it === 'string') flat.push(it); }); });
+      var flat = triIds(CURSOS[S.cur].tri[curTri()]);
       var i = flat.indexOf(id); return i >= 0 && i < flat.length - 1 ? flat[i + 1] : null;
     }
     function scrollTop() { try { root.scrollIntoView({ block: 'start' }); } catch (_) {} }
@@ -7915,7 +8082,7 @@ body.lb-on { overflow: hidden; }
 
     /* opción múltiple */
     function runMC(body, a, id) {
-      var g = game(body, 'mini-mc'), qs = shuf(a.q), i = 0, ok = 0;
+      var g = game(body, a.ev ? 'mini-ev' : 'mini-mc'), qs = shuf(a.q).slice(0, a.n || a.q.length), i = 0, ok = 0;
       function q() {
         var Q = qs[i], opts = shuf(Q[1].map(function (t, j) { return [t, j === 0]; }));
         g.innerHTML = '<p class="cu-count">Pregunta ' + (i + 1) + ' de ' + qs.length + ' · ' + ok + ' bien</p><h3 class="cu-q">' + Q[0] + '</h3><div class="cu-opts">' +
@@ -8116,6 +8283,7 @@ body.lb-on { overflow: hidden; }
     root.addEventListener('click', function (e) {
       var c = e.target.closest('[data-cur]'), ac = e.target.closest('[data-act]'), bk = e.target.closest('.cu-back-btn'), lk = e.target.closest('[data-go]');
       if (c) { S.cur = c.dataset.cur; save(); renderHome(); return; }
+      var tb = e.target.closest('[data-tri]'); if (tb) { S.tri = S.tri || {}; S.tri[S.cur] = +tb.dataset.tri; save(); renderHome(); try { root.querySelector('.cu-tri').scrollIntoView({ block: 'start' }); } catch (_) {} return; }
       if (bk) { renderHome(); scrollTop(); return; }
       if (ac) { openAct(ac.dataset.act); return; }
       if (lk && window.goContent) { from = S.cur; window.goContent(lk.dataset); syncBack(); }
@@ -8133,7 +8301,7 @@ body.lb-on { overflow: hidden; }
     window.cursoOpen = function (k) { if (CURSOS[k]) { S.cur = k; save(); } renderHome(); };
     window.cursoCards = function () {
       return '<div class="w-tiles cu-wcards">' + CU_ORDER.map(function (k) { var c = CURSOS[k], n = countOf(c);
-        return '<button type="button" class="w-tile cu-wcard" style="--cc:' + c.col + '" data-go="curso" data-curso="' + k + '"><em>' + c.esc + '</em><strong>' + c.tag + '</strong><span><b class="cu-wsub">' + c.sub + '</b><br>' + c.ejes.length + ' ejes · ' + n[1] + ' actividades nuevas + juegos de la app</span><span class="cu-prog"><i style="width:' + Math.round(n[1] ? n[0] * 100 / n[1] : 0) + '%"></i></span><b>' + (n[0] ? n[0] + ' de ' + n[1] + ' hechas · Seguir →' : 'Entrar →') + '</b></button>'; }).join('') + '</div>';
+        return '<button type="button" class="w-tile cu-wcard" style="--cc:' + c.col + '" data-go="curso" data-curso="' + k + '"><em>' + c.esc + '</em><strong>' + c.tag + '</strong><span><b class="cu-wsub">' + c.sub + '</b><br>' + '3 trimestres · ' + n[1] + ' actividades + juegos de la app</span><span class="cu-prog"><i style="width:' + Math.round(n[1] ? n[0] * 100 / n[1] : 0) + '%"></i></span><b>' + (n[0] ? n[0] + ' de ' + n[1] + ' hechas · Seguir →' : 'Entrar →') + '</b></button>'; }).join('') + '</div>';
     };
     renderHome();
   })();
