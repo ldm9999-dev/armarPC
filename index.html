@@ -1273,6 +1273,16 @@ body.lb-on { overflow: hidden; }
 .cu-tile.k-ev { border: 2px solid var(--cc, var(--accent)); background: var(--accent-soft); }
 @media (max-width: 640px) { .cu-tri button { padding: 9px 8px; } .cu-tri button strong { font-size: 14px; } .cu-tri button span { font-size: 11px; } .cu-trib { padding: 10px; } }
 
+.cu-ptab { display: block; overflow-x: auto; } .cu-ptab th { text-align: left; white-space: nowrap; padding-right: 14px; } .cu-ptab td { white-space: normal; }
+.cu-pg { max-width: 95ch; line-height: 1.55; } .cu-pg h3 { font: 700 19px var(--font-display); margin: 20px 0 6px; border-bottom: 2px solid var(--cc); padding-bottom: 3px; }
+.cu-pg ul { padding-left: 20px; } .cu-pg .cu-two ul { margin: 4px 0 0; }
+.cu-pe { border-left: 5px solid var(--cc); padding: 6px 12px; margin: 10px 0; background: var(--surface); border-radius: 0 10px 10px 0; }
+.cu-pe h4 { margin: 0; font: 700 16.5px var(--font-display); } .cu-pe p { margin: 4px 0; }
+.cu-cron { display: grid; gap: 3px; margin: 6px 0; overflow-x: auto; }
+.cu-cron-r { display: grid; grid-template-columns: minmax(90px, 1.3fr) repeat(10, minmax(26px, 1fr)); gap: 3px; align-items: center; }
+.cu-cron-r span { font: 600 13px var(--font-body); } .cu-cron-r.head i { font: 600 11px var(--font-mono); font-style: normal; text-align: center; color: var(--muted); }
+.cu-cron-r:not(.head) i { height: 22px; border-radius: 5px; background: var(--line); opacity: .45; } .cu-cron-r i.on { background: var(--cc); opacity: 1; }
+.cu-bib li { margin: 3px 0; font-size: 14px; }
 /* ---- formas de aprender: lectura, imágenes, carpeta ---- */
 .cu-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
 .cu-tools .btn.on, .cu-say.on, .cu-auto-b.on { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -8268,6 +8278,92 @@ body.lb-on { overflow: hidden; }
   };
 
 
+
+  /* ---------- Programa, temario y cronograma de cada materia (según las planificaciones) ---------- */
+  var MESES = ['Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  var PROG = {
+    c1: {
+      datos: [['Escuela', 'E.P.E.T. N.º 1 «Ing. Rogelio Boero»'], ['Ciclo', 'Básico'], ['Espacio curricular', 'Informática (Taller)'], ['Curso', '1.º año · divisiones 2.ª y 7.ª'], ['Docente', 'Luis David Milla'], ['Ciclo lectivo', '2026']],
+      fund: 'La informática es una disciplina que incluye técnicas y actividades relacionadas con el manejo de la información a través de su tratamiento en computadoras. En el contexto actual, donde predominan las TIC, es fundamental facilitar la transmisión de conocimientos para que el alumno sea el centro de las interacciones. Se busca integrar los conocimientos informáticos básicos (hardware y software) con las actividades de uso cotidiano.',
+      prop: ['Brindar conocimientos básicos de informática y manejo del vocabulario técnico.', 'Promover el uso eficiente de herramientas de software: Windows, Word y PowerPoint.', 'Fomentar el aprendizaje colaborativo, la autonomía y la responsabilidad en la entrega de tareas.'],
+      obj: ['Comprender el concepto de computadora como herramienta facilitadora del trabajo.', 'Diferenciar los componentes vitales de un sistema: hardware y software.', 'Utilizar de manera profesional procesadores de texto y programas de presentaciones.', 'Reconocer las normas y la ética de la seguridad informática.'],
+      ejes: [
+        { t: 'Eje 1: Introducción a la Informática', cap: 'Reconocer conceptos básicos de informática y el ciclo de datos.', temas: 'Informática. Sistema informático. Computadora: concepto y utilidades. Ciclo de procesamiento de datos. Estructura funcional de una computadora. Hardware: componentes básicos. Software: clasificación. Periféricos de entrada, de salida y de entrada y salida. Periféricos de almacenamiento. Capacidad.',
+          met: 'Análisis y reflexión de apuntes. Búsqueda digital de información. Esquemas y cuadros comparativos. Trabajos prácticos en PC. Armado y desarmado de una PC; reconocimiento de sus partes internas.', ev: 'Evaluación escrita, oral y actitudinal.', rec: 'Computadoras, pendrive, libros.', m: [0, 0], tri: 0 },
+        { t: 'Eje 2: Sistema operativo Windows', cap: 'Aplicar las utilidades del sistema operativo Windows.', temas: 'Sistema operativo. Ventana: partes y operaciones sobre ventanas. Archivos, carpetas y unidades. Íconos. Menús. Operaciones básicas con carpetas. Panel de control. Uso del mouse y del teclado. El escritorio de Windows. Explorador de Windows. Papelera de reciclaje. Paint.',
+          met: 'Aula invertida y prácticas guiadas en entorno digital. Operaciones básicas con carpetas y búsqueda de información.', ev: 'Evaluación de trabajos prácticos en formato digital.', rec: 'PC, pendrive, recursos digitales.', m: [1, 1], tri: 0 },
+        { t: 'Eje 3: Procesador de texto Word', cap: 'Utilizar herramientas de edición de texto de forma eficiente.', temas: 'Procesador de texto: concepto y usos. Partes de la ventana. Barras de menú y herramientas. Operaciones básicas y edición. Formato de texto. Diseño de página. Insertar imágenes y formas. Revisión ortográfica. Vista preliminar e impresión.',
+          met: 'Aprendizaje basado en proyectos (proyecto interdisciplinario). Creación de documentos e informes aplicables a otros espacios.', ev: 'Presentación del trabajo final en pendrive.', rec: 'PC, Word, manuales técnicos.', m: [1, 2], tri: 1 },
+        { t: 'Eje 4: Presentaciones con PowerPoint', cap: 'Crear presentaciones profesionales con animaciones.', temas: 'Crear, guardar y abrir una presentación. Moverse entre diapositivas. Tipos de vistas. Insertar, copiar, duplicar, mover y eliminar diapositivas. Manejar objetos: seleccionar, copiar, duplicar y mover. Trabajar con textos: insertar, modificar, eliminar y cambiar su aspecto. Corrector ortográfico. Gráficos: insertar y modificar el tipo. Animar textos y objetos.',
+          met: 'Taller práctico de diseño y exposición visual sobre temas curriculares.', ev: 'Exposición oral y defensa del proyecto.', rec: 'PC, PowerPoint, celular.', m: [2, 2], tri: 1 }],
+      nota: 'Cronograma de la planificación 2026: Eje 1 en marzo, Eje 2 en abril, Eje 3 en abril y mayo y Eje 4 en mayo. Como el taller rota por grupos, la planificación anterior de la escuela repetía el recorrido en tres rotaciones (marzo a mayo, junio a agosto y septiembre a diciembre). En la app, el 3er trimestre se usa para seguridad e integración.',
+      rot: [['1.ª rotación', 'Marzo a mayo'], ['2.ª rotación', 'Junio a agosto'], ['3.ª rotación', 'Septiembre a diciembre']],
+      eval: ['Oral', 'Escrita', 'Práctica: trabajos prácticos presentados en pendrive (requisito para la evaluación y el trabajo final)', 'Actitudinal'],
+      art: 'Proyecto interdisciplinario con Tecnología: tecnologías duras y blandas aplicadas al hardware y al software.',
+      bib: [] },
+    c4: {
+      datos: [['Escuela', 'E.P.E.T. N.º 8'], ['Ciclo', 'Orientado · Formación técnica específica'], ['Espacio curricular', 'Instalación de computadoras'], ['Curso', '4.º año · 1.ª división · turno tarde'], ['Docentes', 'Luis David Milla y Raúl Puiggros'], ['Ciclo lectivo', '2026']],
+      fund: 'Este espacio introduce la organización interna de la computadora, los fenómenos de calor, electricidad y electrónica que intervienen en su funcionamiento, y el estudio detallado de la placa madre y del procesador, como base para la instalación y el mantenimiento de equipos.',
+      prop: ['Comprender la organización y la estructura de la computadora.', 'Relacionar los fenómenos de calor y electricidad con el funcionamiento y el cuidado de los equipos.', 'Reconocer los componentes de la placa madre y del procesador y su función.'],
+      obj: ['Explicar el recorrido de los datos entre CPU, memoria y dispositivos de entrada y salida.', 'Clasificar los dispositivos según su función.', 'Identificar los sistemas de refrigeración y las formas de transmisión del calor.', 'Identificar los componentes de la placa madre.', 'Describir el funcionamiento del procesador y sus arquitecturas.'],
+      ejes: [
+        { t: 'Unidad 1: Organización y estructura de la computadora (Guía 2)', temas: 'Hardware. Unidad central de proceso, unidad de memoria y unidad de entrada/salida. Bus. Direcciones de memoria. Sistema binario: bit. Dispositivos de entrada, salida, comunicación, almacenamiento y cómputo. Memorias RAM, ROM y caché. Bus de datos.', ev: 'Cuestionario de la guía y trabajo práctico.', m: [0, 1], tri: 0 },
+        { t: 'Unidad 2: Fenómenos de calor, electricidad y electrónica (Práctico 3)', temas: 'Componentes que generan calor. Refrigeración activa y pasiva. Conducción, convección y radiación. Efecto térmico de la corriente eléctrica. Electricidad y electrónica.', ev: 'Práctico 3.', m: [1, 2], tri: 0 },
+        { t: 'Unidad 3: La placa madre (Trabajo práctico 4)', temas: 'Función de la placa madre. Socket (LGA y PGA). Ranuras de memoria DDR4 y DDR5. Chipset: puente norte y puente sur. Ranuras PCI Express x1 a x16. Conectores SATA y M.2. Panel de puertos (I/O). BIOS/UEFI. Pila CMOS CR2032.', ev: 'Trabajo práctico evaluable con informe, diagrama etiquetado y presentación.', m: [3, 6], tri: 1 },
+        { t: 'Unidad 4: El procesador (Guía 6)', temas: 'Concepto y fabricantes. Encapsulados PGA, LGA y BGA. Componentes: núcleos, caché, controlador de memoria y gráficos integrados. Etapas de ejecución. Instrucción: código de operación y operandos. Registro de instrucción. Arquitecturas Von Neumann y Harvard.', ev: 'Cuestionario de la guía y evaluación integradora.', m: [7, 9], tri: 2 }],
+      nota: 'No encontré una planificación anual de 4.º año en tu carpeta. El temario sale de las guías y los prácticos de 2026 (Guía 2, Práctico 3, TP 4 y Guía 6), y los meses son orientativos según el orden en que se trabajaron. Conviene confirmarlos.',
+      eval: ['Trabajos prácticos y guías', 'Trabajo práctico evaluable de placa madre', 'Evaluación oral y escrita'],
+      art: '', bib: [] },
+    c5: {
+      datos: [['Escuela', 'E.P.E.T. N.º 8'], ['Ciclo', 'Orientado · Formación técnica específica'], ['Espacio curricular', 'Instalación y reemplazo de componentes internos'], ['Curso', '5.º año · divisiones 1.ª y 2.ª'], ['Ciclo lectivo', '2026']],
+      fund: 'La enseñanza de la instalación y el reemplazo de componentes internos permite comprender la estructura física de los equipos informáticos y su funcionamiento. Es necesario que los estudiantes desarrollen conocimientos y habilidades para reconocer, instalar, configurar y mantener los componentes del hardware. El espacio promueve el aprendizaje teórico-práctico a través del análisis, la observación y la manipulación de equipos, el pensamiento técnico, la resolución de problemas y las normas de seguridad, para la inserción laboral o la continuidad de estudios.',
+      prop: ['Brindar conocimientos sobre la arquitectura básica del computador y sus componentes internos.', 'Promover habilidades para identificar, instalar y reemplazar componentes de hardware.', 'Fomentar el uso responsable de herramientas y el respeto por las normas de seguridad.', 'Favorecer el diagnóstico y la resolución de problemas básicos en equipos.', 'Estimular el trabajo colaborativo y la responsabilidad en el uso de los recursos.'],
+      obj: ['Identificar los componentes internos de una computadora y comprender su función.', 'Reconocer la relación entre los dispositivos que conforman la arquitectura del computador.', 'Manipular adecuadamente herramientas y dispositivos informáticos.', 'Instalar y reemplazar memorias, discos y procesadores.', 'Comprender el funcionamiento de los dispositivos de almacenamiento.', 'Aplicar normas de seguridad y cuidado del equipamiento.'],
+      ejes: [
+        { t: 'Eje 1: Arquitectura básica y energía del sistema', temas: '<b>Fuente de energía:</b> función, conectores ATX y EPS, relación con la placa madre y los periféricos; certificación 80 PLUS; elementos electrónicos internos (condensadores, transformadores, reguladores). <b>Buses:</b> ISA, PCI, PCIe, USB, SATA. <b>Conectores externos</b> de la placa madre (USB, HDMI, Ethernet, audio) y función de cada uno.',
+          met: 'Taller de desmontaje y análisis de fuentes; observación guiada de conectores y certificaciones. Aula invertida sobre buses y análisis en placas reales.', ev: 'Exposición oral grupal, informe, examen oral de localización de buses y conectores.', rec: 'Fuentes, multímetro, placas madre, manuales técnicos.', m: [0, 2], tri: 0 },
+        { t: 'Eje 2: Procesamiento y memoria', temas: '<b>Memoria RAM:</b> función y tipos (DDR3, DDR4, DDR5); <b>memoria ROM:</b> función y características. <b>Placa madre:</b> función, chipset, zócalos, ranuras de expansión, conectores; relación con CPU, RAM, fuente y periféricos. <b>Microprocesadores:</b> interfaces LGA, PGA y BGA; funcionamiento; ALU, unidad de control, registros y caché; núcleos y rendimiento.',
+          met: 'Diagnóstico por descarte con módulos RAM; ingeniería inversa visual de placas de distintas generaciones; aula invertida sobre arquitectura de CPU.', ev: 'Evaluación oral y práctica de instalación de RAM; examen práctico de identificación; instalación de un microprocesador.', rec: 'Módulos RAM, placas madre, procesadores, simuladores.', m: [3, 5], tri: 1 },
+        { t: 'Eje 3: Almacenamiento y gestión de datos', temas: '<b>Unidades de almacenamiento:</b> HDD y SSD; funcionamiento; conectores SATA, NVMe y M.2; identificación en notebooks y PC. <b>BIOS y UEFI:</b> función, diferencias, configuración básica y compatibilidad histórica.',
+          met: 'Aprendizaje por descubrimiento desmontando discos; aula invertida y configuración del BIOS/UEFI en equipos reales.', ev: 'Instalación de discos, informe técnico de conectores, configuración del BIOS/UEFI.', rec: 'HDD, SSD, cables SATA, adaptadores, notebooks, PC.', m: [6, 9], tri: 2 },
+        { t: 'Eje 4: Expansión y especialización del hardware', temas: '<b>Placa de video:</b> GPU, VRAM, tecnologías CUDA y OpenCL. <b>Placa de sonido:</b> función y conectores.',
+          met: 'Taller de instalación de placas externas; observación guiada de GPU y placas de sonido.', ev: 'Instalación de placas externas y examen escrito sobre funciones.', rec: 'Placas de video y de sonido, manuales técnicos.', m: [6, 9], tri: 2 }],
+      nota: 'Cronograma de la planificación 2026: Eje 1 en el 1er trimestre, Eje 2 en el 2.º trimestre y Ejes 3 y 4 en el 3er trimestre.',
+      eval: ['Exposiciones orales e informes técnicos', 'Evaluaciones prácticas de instalación', 'Exámenes orales y escritos'],
+      art: 'Con Mantenimiento de Hardware Monousuario (6.º año, Javier Olivares): revisión de las PC de la sala de informática de la escuela, durante los 3 trimestres.',
+      bib: ['Horak, R. (2010). Sistemas operativos y hardware: guía de estudio y referencia. McGraw-Hill.', 'Mano, M. M. (2003). Arquitectura de computadores (3.ª ed.). Pearson.', 'Mueller, S. (2017). Manual de mantenimiento y reparación de PCs (22.ª ed.). Pearson.', 'Stallings, W. (2018). Organización y arquitectura de computadores (10.ª ed.). Pearson.', 'Tanenbaum, A. S. y Austin, T. (2013). Organización de computadoras: un enfoque estructurado (6.ª ed.). Pearson.', 'Martín Castillo, J. C. (2019). Montaje y mantenimiento de equipos. Editex.', 'Raya Cabrera, J. L. y Raya González, L. (2014). Sistemas informáticos: instalación y configuración. Ra-Ma.', 'Sánchez Estella, O. y Colmenar Santos, A. (2020). Montaje y mantenimiento de equipos informáticos. Paraninfo.', 'Documentación técnica de Intel y AMD sobre procesadores, chipsets y placas madre.'] },
+    au: {
+      datos: [['Escuela', 'E.P.E.T. N.º 1 «Ing. Rogelio Boero»'], ['Nivel', 'Secundaria técnica · ciclo superior'], ['Espacio curricular', 'Tecnología de los procesos productivos'], ['Especialidad', 'Automotores'], ['Ciclo lectivo', '2026']],
+      fund: 'La Tecnología brinda a los alumnos recursos para analizar y resolver situaciones de la vida cotidiana y del mundo del trabajo. En una escuela técnica de Automotores, permite vincular los procesos productivos con la trayectoria del estudiante, que se prepara para trabajar en talleres mecánicos, service, concesionarias, gomerías, lubricentros y pymes metalmecánicas y autopartistas de San Juan y Cuyo, con compromiso ético con la comunidad y el ambiente.',
+      prop: ['Adquirir hábitos de consumo y uso racional de productos y servicios del rubro automotor.', 'Fortalecer hábitos responsables valorando los efectos sociales y naturales.', 'Evaluar el uso de las tecnologías del automóvil en forma apropiada.', 'Conocer los sistemas de producción en cadena, con la industria automotriz como referencia.', 'Reflexionar sobre los procesos primarios y secundarios y la contaminación asociada (aceites, líquidos, neumáticos, baterías, residuos metálicos).'],
+      obj: ['Demostrar interés por los procesos productivos del sector automotor y sus cambios en el tiempo.', 'Reconocer los tipos de procesos y sistemas de producción y su impacto en el taller.', 'Usar las TIC para el trabajo colaborativo y el análisis crítico.'],
+      ejes: [
+        { t: 'Eje 1: Ciencia, tecnología y sociedad', temas: 'Del trabajo artesanal a la producción en serie. El caso Ford T: piezas intercambiables y producción en cadena (Fordismo). Métodos científicos de control de la producción (Taylorismo). De la producción en gran escala a las pequeñas series: talleres y autopartistas de San Juan. De la línea de montaje a la automatización flexible: robots y control numérico. Escuela de las Relaciones Humanas. Toyotismo y neotaylorismo: justo a tiempo. De la política de stock al justo a tiempo en la cadena de suministro. Historia de la industria automotriz argentina y su impacto regional.',
+          met: 'Preguntas abiertas y desafíos; análisis de casos de talleres y autopartistas de la zona; videos de líneas de producción.', ev: 'Trabajos prácticos, participación oral, lectura de textos, exposiciones y defensa.', m: [0, 2], tri: 0 },
+        { t: 'Eje 2: Elementos de organización', temas: 'Economía: oferta y demanda de repuestos, autopartes y servicios. Mercados externos e internos: importación y producción nacional. Costos de producción y punto de equilibrio en un taller. Diseño y mejora de productos. Planificación de la producción: provisión de repuestos, lubricantes y materiales de chapa y pintura. Fabricación y tipos de control de calidad; defectos típicos. Normas ISO 9000 e IATF 16949. Uso de componentes y herramientas. Métodos de mejora: diagramas de flujo y listas de verificación.',
+          met: 'Resolución de problemas de costos y punto de equilibrio con casos de talleres reales.', ev: 'Trabajos prácticos, participación, lectura de textos.', m: [3, 6], tri: 1 },
+        { t: 'Unidad 3: Los procesos productivos regionales', temas: 'Formas de producción de las pymes locales (talleres, gomerías, lubricentros, concesionarias y service oficiales). Pequeña industria metalmecánica y de autopartes de San Juan y Cuyo. Organización del taller: recepción, diagnóstico, reparación, control de calidad y entrega. Transformación de insumos (chapa, pintura, aceites, repuestos). Controles municipales, provinciales y nacionales: habilitaciones, VTV y residuos peligrosos. Seguridad e higiene: Ley 19.587 y Decreto 351/79, EPP, elevadores, herramientas eléctricas e inflamables. Procesos primarios y su impacto. Procesos secundarios y contaminación: aceites usados, baterías, neumáticos fuera de uso y residuos metálicos.',
+          met: 'Lectura de normativa; visita a un taller, concesionaria o autopartista; entrevistas a técnicos del sector.', ev: 'Trabajos prácticos, participación, lectura de textos.', m: [6, 9], tri: 2 }],
+      nota: 'La planificación indica cronograma flexible: 1er trimestre de marzo a mayo, 2.º trimestre de junio a septiembre y 3er trimestre de septiembre a diciembre, ajustado al calendario escolar 2026 de San Juan. La planificación dice 6.º/7.º año: revisá el curso.',
+      eval: ['Trabajos prácticos', 'Participación oral, individual y grupal', 'Búsqueda y lectura de textos', 'Exposiciones orales y defensa de trabajos'],
+      art: '', bib: [] }
+  };
+  function progHtml(k) {
+    var P = PROG[k], c = CURSOS[k];
+    var cron = '<div class="cu-cron" role="table" aria-label="Cronograma"><div class="cu-cron-r head" role="row"><span role="columnheader">Eje</span>' + MESES.map(function (m) { return '<i role="columnheader">' + m + '</i>'; }).join('') + '</div>' +
+      P.ejes.map(function (e, i) { return '<div class="cu-cron-r" role="row"><span role="cell">' + e.t.split(':')[0] + '</span>' + MESES.map(function (_, j) { return '<i role="cell" class="' + (j >= e.m[0] && j <= e.m[1] ? 'on' : '') + '" style="--cc:' + c.col + '"></i>'; }).join('') + '</div>'; }).join('') + '</div>';
+    return '<section class="cu-pg"><h3>Datos</h3><table class="res-table cu-ptab">' + P.datos.map(function (d) { return '<tr><th>' + d[0] + '</th><td>' + d[1] + '</td></tr>'; }).join('') + '</table>' +
+      '<h3>Fundamentación</h3><p>' + P.fund + '</p>' +
+      '<div class="cu-two"><div><b>Propósitos</b><ul>' + P.prop.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div><b>Objetivos</b><ul>' + P.obj.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>' +
+      '<h3>Cronograma</h3>' + cron + (P.rot ? '<p class="cu-sub">' + P.rot.map(function (r) { return '<b>' + r[0] + ':</b> ' + r[1]; }).join(' · ') + '</p>' : '') + '<p class="res-note">' + P.nota + '</p>' +
+      '<h3>Temario completo</h3>' + P.ejes.map(function (e) {
+        return '<div class="cu-pe" style="--cc:' + c.col + '"><h4>' + e.t + '</h4><p class="cu-sub">' + MESES[e.m[0]] + (e.m[1] !== e.m[0] ? ' a ' + MESES[e.m[1]] : '') + ' · en la app: ' + c.tri[e.tri].t + '</p>' + (e.cap ? '<p><b>Capacidad:</b> ' + e.cap + '</p>' : '') + '<p><b>Contenidos:</b> ' + e.temas + '</p>' +
+          (e.met ? '<p><b>Metodología y actividades:</b> ' + e.met + '</p>' : '') + (e.ev ? '<p><b>Evaluación:</b> ' + e.ev + '</p>' : '') + (e.rec ? '<p><b>Recursos:</b> ' + e.rec + '</p>' : '') +
+          '<button type="button" class="btn cu-go-tri" data-tri="' + e.tri + '">Ver las actividades del ' + c.tri[e.tri].t + ' →</button></div>'; }).join('') +
+      '<h3>Evaluación</h3><ul>' + P.eval.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      (P.art ? '<h3>Articulación</h3><p>' + P.art + '</p>' : '') +
+      (P.bib.length ? '<h3>Bibliografía</h3><ul class="cu-bib">' + P.bib.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + '</section>';
+  }
   /* ---------- Cursos: estructura según los programas, por trimestre ---------- */
   function L(go, t, d, ex) { var o = { go: go, t: t, d: d }; if (ex) for (var k in ex) o[k] = ex[k]; return o; }
   var LK = {
@@ -8447,7 +8543,7 @@ body.lb-on { overflow: hidden; }
       speakStop(); view = null;
       var c = CURSOS[S.cur], cnt = countOf(c), ti = curTri(), T = c.tri[ti], cols = triCols(T), tc = countIds(triIds(T));
       root.innerHTML = '<nav class="cu-switch" aria-label="Cursos">' + CU_ORDER.map(function (k) { return '<button type="button" data-cur="' + k + '" class="' + (k === S.cur ? 'on' : '') + '" style="--cc:' + CURSOS[k].col + '">' + CURSOS[k].tag + '</button>'; }).join('') + '</nav>' +
-        '<header class="cu-head panel" style="--cc:' + c.col + '"><span class="label">' + c.esc + '</span><h2>' + c.name + '</h2><p class="cu-sub">' + c.sub + ' · Prof. Luis David Milla</p><p>' + c.intro + '</p><div class="btns cu-hbtn"><button type="button" class="btn cu-folio-btn">📁 Mi carpeta (portafolio)</button></div>' +
+        '<header class="cu-head panel" style="--cc:' + c.col + '"><span class="label">' + c.esc + '</span><h2>' + c.name + '</h2><p class="cu-sub">' + c.sub + ' · Prof. Luis David Milla</p><p>' + c.intro + '</p><div class="btns cu-hbtn"><button type="button" class="btn cu-prog-btn">📋 Programa y cronograma</button><button type="button" class="btn cu-folio-btn">📁 Mi carpeta (portafolio)</button></div>' +
           '<div class="cu-prog"><i style="width:' + Math.round(cnt[1] ? cnt[0] * 100 / cnt[1] : 0) + '%"></i></div><p class="cu-sub">' + cnt[0] + ' de ' + cnt[1] + ' actividades hechas en el año</p></header>' +
         '<nav class="cu-tri" role="tablist" aria-label="Trimestres" style="--cc:' + c.col + '">' + c.tri.map(function (X, i) { var n = countIds(triIds(X)), evb = S.best[X.ev];
           return '<button type="button" role="tab" aria-selected="' + (i === ti) + '" class="' + (i === ti ? 'on' : '') + '" data-tri="' + i + '"><strong>' + X.t + '</strong><span>' + n[0] + ' de ' + n[1] + ' hechas' + (evb != null ? ' · Evaluación: ' + evb : '') + '</span></button>'; }).join('') + '</nav>' +
@@ -8708,6 +8804,14 @@ body.lb-on { overflow: hidden; }
         '<div class="btns cu-end"><button type="button" class="btn primary" onclick="window.print()">🖨️ Imprimir mi carpeta</button><button type="button" class="btn cu-back-btn">Volver al curso</button></div></article>';
       scrollTop();
     }
+    function openProg() {
+      speakStop(); view = 'prog';
+      var c = CURSOS[S.cur];
+      root.innerHTML = '<div class="cu-bar"><button type="button" class="btn cu-back-btn">← Volver a ' + c.tag + '</button><span class="cu-crumb">Programa y cronograma</span></div>' +
+        '<article class="cu-act panel cu-programa" style="--cc:' + c.col + '"><h2>📋 Programa y cronograma · ' + c.name + '</h2><p class="cu-sub">Temario completo de la materia, cronograma del año, evaluación y bibliografía, según la planificación 2026.</p>' + progHtml(S.cur) +
+        '<div class="btns cu-end"><button type="button" class="btn primary" onclick="window.print()">🖨️ Imprimir el programa</button><button type="button" class="btn cu-back-btn">Volver al curso</button></div></article>';
+      scrollTop();
+    }
     function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
     var AUTO = { a: '😀 Me salió fácil', b: '🙂 Con un poco de ayuda', c: '😕 Me costó' };
 
@@ -8852,6 +8956,7 @@ body.lb-on { overflow: hidden; }
       var c = e.target.closest('[data-cur]'), ac = e.target.closest('[data-act]'), bk = e.target.closest('.cu-back-btn'), lk = e.target.closest('[data-go]');
       if (c) { S.cur = c.dataset.cur; save(); renderHome(); return; }
       if (e.target.closest('.cu-folio-btn')) { openFolio(); return; }
+      if (e.target.closest('.cu-prog-btn')) { openProg(); return; }
       var tb = e.target.closest('[data-tri]'); if (tb) { S.tri = S.tri || {}; S.tri[S.cur] = +tb.dataset.tri; save(); renderHome(); try { root.querySelector('.cu-tri').scrollIntoView({ block: 'start' }); } catch (_) {} return; }
       if (bk) { renderHome(); scrollTop(); return; }
       if (ac) { openAct(ac.dataset.act); return; }
