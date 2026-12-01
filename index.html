@@ -1272,6 +1272,61 @@ body.lb-on { overflow: hidden; }
 .cu-ejet { font: 600 11.5px var(--font-body); color: var(--cc, var(--accent)); }
 .cu-tile.k-ev { border: 2px solid var(--cc, var(--accent)); background: var(--accent-soft); }
 @media (max-width: 640px) { .cu-tri button { padding: 9px 8px; } .cu-tri button strong { font-size: 14px; } .cu-tri button span { font-size: 11px; } .cu-trib { padding: 10px; } }
+
+/* ---- formas de aprender: lectura, imágenes, carpeta ---- */
+.cu-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.cu-tools .btn.on, .cu-say.on, .cu-auto-b.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cu-pre, .cu-post, .cu-clave, .cu-vis, .cu-rev, .cu-auto { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 12px 0; max-width: 85ch; }
+.cu-pre { border-left: 5px solid #8a5cd1; } .cu-post { border-left: 5px solid #2b8a57; } .cu-clave { border-left: 5px solid #e7a91d; } .cu-vis { max-width: none; border-left: 5px solid var(--accent); }
+.cu-pre h3, .cu-post h3, .cu-clave h3, .cu-vis h3, .cu-rev h3, .cu-auto h3 { margin: 0 0 6px; font: 700 17px var(--font-display); }
+.cu-pre p { margin: 0 0 8px; }
+.cu-clave ul { margin: 4px 0 8px; padding-left: 22px; font-size: 17px; line-height: 1.6; } .cu-clave small, .cu-post h3 small { font: 500 13px var(--font-body); color: var(--muted); }
+.cu-analog { max-width: 85ch; background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; }
+.cu-read.big { font-size: 19px; line-height: 1.7; }
+.cu-ta { width: 100%; box-sizing: border-box; font: 15px var(--font-body); padding: 8px 10px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); resize: vertical; margin-top: 4px; }
+.cu-post label, .cu-name { display: block; font-weight: 600; font-size: 14px; margin-top: 6px; }
+.cu-saved { color: var(--ok); font-weight: 600; }
+.vz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; }
+.vz-card { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: start; border: 1px solid var(--line); border-radius: 12px; padding: 8px; background: var(--surface); }
+.vz-txt { display: grid; gap: 3px; font-size: 14px; } .vz-txt b { font: 700 15.5px var(--font-display); }
+.vz-txt em, .vz-an { color: var(--muted); font-style: italic; }
+.vz-cr { font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; } .vz-cr a { color: inherit; }
+.vz-ph.ph { margin: 0; } .vz-ph .ph-open img { display: block; width: 110px; height: 90px; object-fit: contain; background: #0b0e12; }
+.vz-ph.big .ph-open img { width: 100%; height: 220px; }
+.vz-ic { width: 110px; height: 90px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+.vz-ic.big { width: 100%; height: 220px; } .vz-ic .vz-svg { width: 64px; height: 64px; } .vz-ic.big .vz-svg { width: 150px; height: 150px; }
+.vz-mini { flex: none; display: inline-grid; } .vz-pic { display: inline-grid; place-items: center; width: 64px; height: 52px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); overflow: hidden; vertical-align: middle; }
+.vz-alt[hidden] { display: none; } .vz-alt { display: grid; place-items: center; } .vz-alt .vz-svg { width: 60%; height: 60%; } .vz-pic img { width: 100%; height: 100%; object-fit: contain; background: #0b0e12; } .vz-pic .vz-svg { width: 40px; height: 40px; }
+.cu-qimg { display: block; margin-bottom: 8px; } .cu-qimg .vz-pic { width: 220px; height: 160px; max-width: 100%; } .cu-qimg .vz-pic .vz-svg { width: 110px; height: 110px; }
+.cu-card.has-img { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; } .cu-card .vz-pic { width: 96px; height: 76px; } .cu-card .vz-pic .vz-svg { width: 56px; height: 56px; }
+.cu-help { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.cu-opt.off { opacity: .3; text-decoration: line-through; }
+.cu-fb { display: flex; gap: 12px; align-items: flex-start; } .cu-fb[hidden], .cu-saved[hidden], .cu-fbtn[hidden], .cu-face[hidden] { display: none !important; } .cu-fb > div { flex: 1; min-width: 0; }
+.cu-bucket.hint, .cu-step.hint { border-color: var(--ok) !important; box-shadow: 0 0 0 3px var(--ok-soft); animation: cu-pulse2 1s infinite; }
+@keyframes cu-pulse2 { 50% { box-shadow: 0 0 0 7px var(--ok-soft); } }
+.cu-step.has-img { display: flex; align-items: center; gap: 10px; } .cu-step .vz-pic { width: 48px; height: 40px; } .cu-step .vz-pic .vz-svg { width: 30px; height: 30px; }
+.cu-flip { max-width: 520px; margin: 6px auto; border: 2px solid var(--accent); border-radius: 16px; padding: 14px; background: var(--surface); cursor: pointer; text-align: center; min-height: 300px; display: grid; align-content: center; }
+.cu-flip.flipped { border-color: var(--ok); }
+.cu-flip { grid-template-columns: minmax(0, 1fr); } .cu-face { width: 100%; } .cu-mc.up .cu-mfront { width: 100%; } .cu-face p { margin: 8px 0 0; } .cu-fn { display: block; font: 800 24px var(--font-display); margin-bottom: 6px; }
+.cu-fbtn { justify-content: center; }
+.cu-memo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 720px; }
+.cu-mc { position: relative; min-height: 110px; border-radius: 12px; border: 2px solid var(--line); background: var(--accent); color: #fff; cursor: pointer; padding: 6px; font: inherit; display: grid; place-items: center; }
+.cu-mc .cu-mfront { display: none; } .cu-mc .cu-mback { font: 800 34px var(--font-display); }
+.cu-mc.up { background: var(--surface); color: var(--ink); } .cu-mc.up .cu-mfront { display: grid; place-items: center; text-align: center; } .cu-mc.up .cu-mback { display: none; }
+.cu-mc.done { border-color: var(--ok); background: var(--ok-soft); }
+.cu-mc .vz-pic { width: 100%; height: 90px; }
+.cu-rev ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; text-align: left; } .cu-rev li { display: flex; gap: 10px; align-items: flex-start; }
+.cu-rev, .cu-auto { margin-left: auto; margin-right: auto; text-align: left; }
+.cu-hbtn { margin-top: 8px; }
+.cu-ftab { display: block; overflow-x: auto; max-width: 100%; } .cu-ftab td { white-space: normal; } .cu-ftab td:last-child { font-size: 13.5px; } .cu-ftab td { vertical-align: top; }
+.cu-guide .cu-time span { display: block; }
+@media (max-width: 640px) { .vz-card { grid-template-columns: 84px minmax(0, 1fr); } .vz-ph .ph-open img, .vz-ic { width: 84px; height: 70px; } .cu-memo { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cu-mc { min-height: 92px; } .cu-mc .vz-pic { height: 70px; } .cu-mc b { font-size: 12.5px; } }
+@media print {
+  body { background: #fff !important; } body * { visibility: hidden; }
+  #cu-root, #cu-root * { visibility: visible; } #cu-root { position: absolute; left: 0; top: 0; width: 100%; }
+  #cu-root .btns, #cu-root .cu-bar, #cu-root .cu-tools, .cu-backfab { display: none !important; }
+  .cu-act { border: 0 !important; box-shadow: none !important; } .cu-ta { border: 1px solid #999; }
+}
 .cu-backfab { position: fixed; left: 16px; bottom: 16px; z-index: 60; border-radius: 999px; padding: 10px 16px; box-shadow: 0 4px 14px rgba(0,0,0,.2); background: var(--surface); }
 .cu-backfab[hidden] { display: none !important; }
 @media (max-width: 760px) { .cu-lab { grid-template-columns: 1fr; } .cu-bit b { font-size: 17px; } .cu-legend { columns: 1; } }
@@ -2003,6 +2058,8 @@ body.lb-on { overflow: hidden; }
         'Si la medición está adentro del rango, tocá <b>Sí, está bien</b>; si no, <b>No, está fuera de tolerancia</b>.'],
       tip: 'Ejemplo: 1 kΩ ±5 % → de 950 Ω a 1050 Ω. Una medición de 1030 Ω está bien; 1100 Ω no.' };
     if (key === 'mini-ev') return { t: 'Evaluación del trimestre', s: ['Son preguntas <b>al azar</b> de todos los temas del trimestre: cada vez que la rendís salen otras.', 'Tocá la respuesta correcta y leé la explicación.', 'Al final ves tu nota sobre 100. Se aprueba con <b>60</b> o más y se guarda tu mejor nota.'], tip: 'Antes de rendir, repasá las lecturas y jugá los juegos del trimestre.' };
+    if (key === 'mini-cards') return { t: 'Tarjetas para estudiar', s: ['Mirá la <b>imagen</b> y pensá qué es, sin apurarte.', 'Tocá la tarjeta para <b>darla vuelta</b>: vas a ver el nombre, qué es y una comparación para recordarlo.', 'Si la sabías, tocá <b>La sabía</b>. Si no, <b>Repasarla después</b>: vuelve al final del mazo.', 'Tu nota es la cantidad de tarjetas que supiste a la primera.'], tip: 'Podés escuchar cada tarjeta con el botón 🔊.' };
+    if (key === 'mini-memo') return { t: 'Memotest', s: ['Hay 12 cartas boca abajo: 6 imágenes y 6 nombres.', 'Tocá dos cartas. Si la imagen y el nombre van juntos, quedan dadas vuelta.', 'Si no coinciden, se vuelven a tapar: tratá de recordar dónde estaban.', 'Cuantos menos intentos uses, mejor nota.'] };
     if (key === 'mini-mc') return { t: 'Preguntas', s: ['Leé la pregunta y tocá la respuesta que te parezca correcta.', 'Enseguida ves si está bien y una explicación: <b>leela</b>, te sirve para las siguientes.', 'Tocá <b>Siguiente pregunta</b>. Al final ves tu nota sobre 100.'], tip: 'Si no sabés, volvé a la lectura del eje antes de jugar.' };
     if (key === 'mini-sort') return { t: 'Clasificá', s: ['Arriba aparece una <b>tarjeta</b> con una palabra o una frase.', 'Tocá el <b>grupo</b> donde va. Si es correcto, la tarjeta queda guardada en ese grupo y aparece la siguiente.', 'Si te equivocás, suma un <b>error</b> y tenés que volver a intentar.', 'Al terminar todas las tarjetas ves tu nota: cada error descuenta puntos.'] };
     if (key === 'mini-order') return { t: 'Ordená los pasos', s: ['Abajo están los pasos <b>mezclados</b>.', 'Tocalos en el <b>orden correcto</b>: primero el 1, después el 2 y así.', 'Si tocás uno que no sigue, suma un <b>error</b>.', 'Algunos juegos tienen más de una parte.'] };
@@ -5531,6 +5588,7 @@ body.lb-on { overflow: hidden; }
     var PHC = {"168_pin_and_184_pin_DIMM.jpg": ["Veeblefetzer", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:168_pin_and_184_pin_DIMM.jpg"], "200_Gb_7200_rpm_Western_digital_ide_hard_drive.jpg": ["Leon Brooks", "Public domain", "https://commons.wikimedia.org/wiki/File:200_Gb_7200_rpm_Western_digital_ide_hard_drive.jpg"], "2015_Pamięć_DDR3_1GB.jpg": ["Jacek Halicki", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2015_Pami%C4%99%C4%87_DDR3_1GB.jpg"], "2015_Złącza_SATA_w_dysku_SSD.jpg": ["Jacek Halicki", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2015_Z%C5%82%C4%85cza_SATA_w_dysku_SSD.jpg"], "2023_Podstawka_LGA_1700.jpg": ["Jacek Halicki", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2023_Podstawka_LGA_1700.jpg"], "24-pin_ATX_power_plug_from_a_Seasonic_PSU_20131105.jpg": ["Dsimic", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:24-pin_ATX_power_plug_from_a_Seasonic_PSU_20131105.jpg"], "30_pin_SIMM_-_1Mo_-_taken_from_an_Atari_STE.jpg": ["Wolfgang \"Darkoneko\" ten Weges", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:30_pin_SIMM_-_1Mo_-_taken_from_an_Atari_STE.jpg"], "AGP_and_PCI_slots_at_ECS_P4VMM2_motherboard.JPG": ["Mixabest", "Public domain", "https://commons.wikimedia.org/wiki/File:AGP_and_PCI_slots_at_ECS_P4VMM2_motherboard.JPG"], "AM5_Socket_Open.jpg": ["CristoCalis", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:AM5_Socket_Open.jpg"], "AMD_Ryzen_7_1800X.jpg": ["Brian Wong", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_1800X.jpg"], "ATX_Formate.jpg": ["darkking3", "CC BY-SA 1.0", "https://commons.wikimedia.org/wiki/File:ATX_Formate.jpg"], "ATX_PS_ATX_connector.jpg": ["Baran Ivo", "Public domain", "https://commons.wikimedia.org/wiki/File:ATX_PS_ATX_connector.jpg"], "ATX_Power_connectors_24pin_8pin_4pin_Motherboard.jpg": ["Tobias Maier", "CC0", "https://commons.wikimedia.org/wiki/File:ATX_Power_connectors_24pin_8pin_4pin_Motherboard.jpg"], "ATX_Power_connectors_24pin_8pin_4pin_PSU.jpg": ["Tobias Maier", "CC0", "https://commons.wikimedia.org/wiki/File:ATX_Power_connectors_24pin_8pin_4pin_PSU.jpg"], "Asus_Strix_RTX_4090_operational.jpg": ["Benlisquare", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090_operational.jpg"], "DDR-SDRAM-Module.jpg": ["The original uploader was W-sky at German Wikipedia.", "CC BY-SA 2.0 de", "https://commons.wikimedia.org/wiki/File:DDR-SDRAM-Module.jpg"], "DDR5_SDRAM_(with_scale)_IMGP6298_smial_wp.jpg": ["Smial (talk)", "FAL", "https://commons.wikimedia.org/wiki/File:DDR5_SDRAM_(with_scale)_IMGP6298_smial_wp.jpg"], "DDR5_SDRAM_IMGP6304_smial_wp.jpg": ["Smial (talk)", "FAL", "https://commons.wikimedia.org/wiki/File:DDR5_SDRAM_IMGP6304_smial_wp.jpg"], "Early_90s_Hard_Disk_Drive.jpg": ["CodeMaximus XT", "CC0", "https://commons.wikimedia.org/wiki/File:Early_90s_Hard_Disk_Drive.jpg"], "Edoram.jpg": ["Mariushm at English Wikipedia", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Edoram.jpg"], "Floppy_disks_-_8_inch,_5.25_inch,_3.5_inch_(17361863025).jpg": ["Kevin Savetz", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Floppy_disks_-_8_inch,_5.25_inch,_3.5_inch_(17361863025).jpg"], "IBM_350_RAMAC.jpg": ["vnunet.com", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:IBM_350_RAMAC.jpg"], "IBM_Color_Graphics_Adapter.jpg": ["Malvineous", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:IBM_Color_Graphics_Adapter.jpg"], "IBM_PC_Motherboard_(1981).jpg": ["German", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:IBM_PC_Motherboard_(1981).jpg"], "IBM_VGA_graphics_card.jpg": ["Vlask", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:IBM_VGA_graphics_card.jpg"], "Ic-photo-Intel--RK80531PC021G0K--(Pentium-4-CPU)-.JPG": ["Myself User:ZyMOS", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ic-photo-Intel--RK80531PC021G0K--(Pentium-4-CPU)-.JPG"], "Intel_80386_IV_die.JPG": ["Pauli Rautakorpi", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Intel_80386_IV_die.JPG"], "Intel_80486DX2_top.jpg": ["autor en Commons", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Intel_80486DX2_top.jpg"], "Intel_CPU_Core_i7_12700K_Alder_Lake_top.jpg": ["Eric Gaba (Sting - fr:Sting)", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Intel_CPU_Core_i7_12700K_Alder_Lake_top.jpg"], "Intel_Core_2_Duo_E7300_CPU.jpg": ["William Hook", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Intel_Core_2_Duo_E7300_CPU.jpg"], "Intel_P8088.jpg": ["Thomas Nguyen", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Intel_P8088.jpg"], "KL_Diamond_Monster3D_Voodoo_1.jpg": ["Konstantin Lanzet", "GFDL", "https://commons.wikimedia.org/wiki/File:KL_Diamond_Monster3D_Voodoo_1.jpg"], "KL_Intel_Pentium_P5.jpg": ["Konstantin Lanzet", "GFDL", "https://commons.wikimedia.org/wiki/File:KL_Intel_Pentium_P5.jpg"], "LGA_775_CPU_Socket.jpg": ["Nayu Kim from Toronto, Canada", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:LGA_775_CPU_Socket.jpg"], "M.2_connector_on_a_computer_motherboard.jpg": ["Dsimic", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:M.2_connector_on_a_computer_motherboard.jpg"], "MSATA_SATA_M.2_NVMeSSD.jpg": ["ガラパリ", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:MSATA_SATA_M.2_NVMeSSD.jpg"], "MSI_MS-6119_BX2_ATX_Motherboard.jpg": ["Mister rf", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:MSI_MS-6119_BX2_ATX_Motherboard.jpg"], "Motherboard_2005.JPG": ["Original uploader was Mathk at zh.wikipedia", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Motherboard_2005.JPG"], "NVIDIA_GeForce_8800_GTX_Board.jpg": ["Hyins", "Public domain", "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_8800_GTX_Board.jpg"], "Notch_position_between_DDR_and_DDR2.jpg": ["autor en Commons", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Notch_position_between_DDR_and_DDR2.jpg"], "Nvidia_12VHPWR_adapter,_output_side.jpg": ["Benlisquare", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Nvidia_12VHPWR_adapter,_output_side.jpg"], "Nvidia_12VHPWR_adapter.jpg": ["Benlisquare", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Nvidia_12VHPWR_adapter.jpg"], "Original_AT_motherboard.jpg": ["steverenouk", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Original_AT_motherboard.jpg"], "PC2-6400U-666_2GB.jpg": ["Project Kei", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:PC2-6400U-666_2GB.jpg"], "PCI_und_PCIe_Slots.jpg": ["The original uploader was Smial at German Wikipedia.", "CC BY-SA 2.0 de", "https://commons.wikimedia.org/wiki/File:PCI_und_PCIe_Slots.jpg"], "PCie_lanes.jpg": ["Sayeen", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:PCie_lanes.jpg"], "Pci-slots.jpg": ["autor en Commons", "Public domain", "https://commons.wikimedia.org/wiki/File:Pci-slots.jpg"], "Pentium_II_400_and_Slot_1_Motherboard.jpg": ["Oligopolism", "CC0", "https://commons.wikimedia.org/wiki/File:Pentium_II_400_and_Slot_1_Motherboard.jpg"], "Pentium_II_front.jpg": ["autor en Commons", "Public domain", "https://commons.wikimedia.org/wiki/File:Pentium_II_front.jpg"], "Power_Supply_ATX-450PNF.jpg": ["Victor Korniyenko", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Power_Supply_ATX-450PNF.jpg"], "RAM_Module_(SDRAM-DDR4).jpg": ["ElooKoN", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:RAM_Module_(SDRAM-DDR4).jpg"], "SATA_cable.jpg": ["Razor512", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:SATA_cable.jpg"], "SIMM_30_68_72.png": ["Museo8bits", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:SIMM_30_68_72.png"], "Sdr_sdram.jpg": ["BigBasyl", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sdr_sdram.jpg"], "Seagate,_Ironwolf,_NAS,_Harddrive.jpg": ["Kent Madsen", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Seagate,_Ironwolf,_NAS,_Harddrive.jpg"], "Seagate_Technology_ST-506.png": ["Tom Gardner", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Seagate_Technology_ST-506.png"], "Serial_ATA_hard_disk.jpg": ["autor en Commons", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:Serial_ATA_hard_disk.jpg"], "Socket_AM4.jpg": ["Darklanlan", "CC0", "https://commons.wikimedia.org/wiki/File:Socket_AM4.jpg"], "VisionTek_GeForce_256.jpg": ["Hyins", "Public domain", "https://commons.wikimedia.org/wiki/File:VisionTek_GeForce_256.jpg"], "2023_MSI_GeForce_RTX_2080_Gaming_X_Trio_(1).jpg": ["Jacek Halicki", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2023_MSI_GeForce_RTX_2080_Gaming_X_Trio_(1).jpg"], "At-netzteil.jpg": ["Winhistory at German Wikipedia (Original text: ich)", "Public domain", "https://commons.wikimedia.org/wiki/File:At-netzteil.jpg"], "Ibm_5150_inthebox_edit.jpg": ["okqubit.net", "Public domain", "https://commons.wikimedia.org/wiki/File:Ibm_5150_inthebox_edit.jpg"], "Intel_CPU_Core_i7_2600K_Sandy_Bridge_top.jpg": ["Eric Gaba (Sting - fr:Sting) This image was created with Com", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Intel_CPU_Core_i7_2600K_Sandy_Bridge_top.jpg"], "SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg": ["Dinkun Chen", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg"], "80_Plus_Bronze.svg": ["Ecos Consulting", "Public domain", "https://commons.wikimedia.org/wiki/File:80_Plus_Bronze.svg"], "80_Plus_Gold.svg": ["Ecos Consulting", "Public domain", "https://commons.wikimedia.org/wiki/File:80_Plus_Gold.svg"], "80_Plus_Platinum.svg": ["Ecos Consulting", "Public domain", "https://commons.wikimedia.org/wiki/File:80_Plus_Platinum.svg"], "80_Plus_Silver.svg": ["Ecos Consulting", "Public domain", "https://commons.wikimedia.org/wiki/File:80_Plus_Silver.svg"], "80_Plus_Standard.svg": ["Ecos Consulting", "Public domain", "https://commons.wikimedia.org/wiki/File:80_Plus_Standard.svg"], "80_Plus_Titanium.svg": ["Ecos Consulting", "Public domain", "https://commons.wikimedia.org/wiki/File:80_Plus_Titanium.svg"], "Be_quiet!_BQT_S6-SYS-UA-550W-1196.jpg": ["Raimond Spekking", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Be_quiet!_BQT_S6-SYS-UA-550W-1196.jpg"], "Cooler_Master_MPE-6501-AFAAG_650W_power_supply_-_front_view.jpg": ["ITEagle Europe - Sebastiaan Broekhoven", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Cooler_Master_MPE-6501-AFAAG_650W_power_supply_-_front_view.jpg"], "Enermax_Modu82_2009_Longevity_Test.jpg": ["Marco Sterpi", "CC0", "https://commons.wikimedia.org/wiki/File:Enermax_Modu82_2009_Longevity_Test.jpg"], "PSU_Xilence_1000W.JPG": ["Alan Lorenzo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:PSU_Xilence_1000W.JPG"], "TFX_power_supply_unit.jpg": ["Dsimic", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:TFX_power_supply_unit.jpg"], "Thermaltake_PurePower_TR2-420_-_420_Watt_(4816964665).jpg": ["Emilian Robert Vicol from Com. Balanesti, Romania", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Thermaltake_PurePower_TR2-420_-_420_Watt_(4816964665).jpg"], "Thermaltake_TR2-430NW.jpg": ["Beosmrx at English Wikipedia", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Thermaltake_TR2-430NW.jpg"], "Be_quiet!_Straight_Power_12_1200W_20240405_HOF1624-HDR_RAW-Export_000101.png": ["PantheraLeo1359531", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Be_quiet!_Straight_Power_12_1200W_20240405_HOF1624-HDR_RAW-Export_000101.png"], "Be_quiet!_Straight_Power_12_1200W_20240405_HOF1650-HDR_RAW-Export_000105.png": ["PantheraLeo1359531", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Be_quiet!_Straight_Power_12_1200W_20240405_HOF1650-HDR_RAW-Export_000105.png"], "Full_modular_ATX_power_supply_unit.jpg": ["Project Kei", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Full_modular_ATX_power_supply_unit.jpg"], "Kolink-Continuum-1200W-Netzteil_Anschlüsse_20201120_DSC6061.jpg": ["PantheraLeo1359531", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Kolink-Continuum-1200W-Netzteil_Anschl%C3%BCsse_20201120_DSC6061.jpg"], "MSI_ATX_desktop_power_supply_A750GF_(51994134781).jpg": ["Chi Ho Chan from Hong Kong", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:MSI_ATX_desktop_power_supply_A750GF_(51994134781).jpg"], "Stromkabel_zum_be_quiet!_Straight_Power_12_1200W_20240405_HOF1605-HDR_RAW-Export_000096.png": ["PantheraLeo1359531", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Stromkabel_zum_be_quiet!_Straight_Power_12_1200W_20240405_HOF1605-HDR_RAW-Export_000096.png"]};
     var PHU = {"168_pin_and_184_pin_DIMM.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/168_pin_and_184_pin_DIMM.jpg/500px-168_pin_and_184_pin_DIMM.jpg", "200_Gb_7200_rpm_Western_digital_ide_hard_drive.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/200_Gb_7200_rpm_Western_digital_ide_hard_drive.jpg/500px-200_Gb_7200_rpm_Western_digital_ide_hard_drive.jpg", "2015_Pamięć_DDR3_1GB.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/2015_Pami%C4%99%C4%87_DDR3_1GB.jpg/500px-2015_Pami%C4%99%C4%87_DDR3_1GB.jpg", "2015_Złącza_SATA_w_dysku_SSD.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/2015_Z%C5%82%C4%85cza_SATA_w_dysku_SSD.jpg/500px-2015_Z%C5%82%C4%85cza_SATA_w_dysku_SSD.jpg", "2023_Podstawka_LGA_1700.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/2023_Podstawka_LGA_1700.jpg/500px-2023_Podstawka_LGA_1700.jpg", "24-pin_ATX_power_plug_from_a_Seasonic_PSU_20131105.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/24-pin_ATX_power_plug_from_a_Seasonic_PSU_20131105.jpg/500px-24-pin_ATX_power_plug_from_a_Seasonic_PSU_20131105.jpg", "30_pin_SIMM_-_1Mo_-_taken_from_an_Atari_STE.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/30_pin_SIMM_-_1Mo_-_taken_from_an_Atari_STE.jpg/500px-30_pin_SIMM_-_1Mo_-_taken_from_an_Atari_STE.jpg", "AGP_and_PCI_slots_at_ECS_P4VMM2_motherboard.JPG": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/AGP_and_PCI_slots_at_ECS_P4VMM2_motherboard.JPG/500px-AGP_and_PCI_slots_at_ECS_P4VMM2_motherboard.JPG", "AM5_Socket_Open.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/AM5_Socket_Open.jpg/500px-AM5_Socket_Open.jpg", "AMD_Ryzen_7_1800X.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/AMD_Ryzen_7_1800X.jpg/500px-AMD_Ryzen_7_1800X.jpg", "ATX_Formate.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/ATX_Formate.jpg/500px-ATX_Formate.jpg", "ATX_PS_ATX_connector.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/ATX_PS_ATX_connector.jpg/500px-ATX_PS_ATX_connector.jpg", "ATX_Power_connectors_24pin_8pin_4pin_Motherboard.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/ATX_Power_connectors_24pin_8pin_4pin_Motherboard.jpg/500px-ATX_Power_connectors_24pin_8pin_4pin_Motherboard.jpg", "ATX_Power_connectors_24pin_8pin_4pin_PSU.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/ATX_Power_connectors_24pin_8pin_4pin_PSU.jpg/500px-ATX_Power_connectors_24pin_8pin_4pin_PSU.jpg", "ATX_power_supply_interior.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/ATX_power_supply_interior.jpg/500px-ATX_power_supply_interior.jpg", "Asus_Strix_RTX_4090_operational.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Asus_Strix_RTX_4090_operational.jpg/500px-Asus_Strix_RTX_4090_operational.jpg", "DDR-SDRAM-Module.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/DDR-SDRAM-Module.jpg/500px-DDR-SDRAM-Module.jpg", "DDR5_SDRAM_(with_scale)_IMGP6298_smial_wp.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/DDR5_SDRAM_(with_scale)_IMGP6298_smial_wp.jpg/500px-DDR5_SDRAM_(with_scale)_IMGP6298_smial_wp.jpg", "DDR5_SDRAM_IMGP6304_smial_wp.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/DDR5_SDRAM_IMGP6304_smial_wp.jpg/500px-DDR5_SDRAM_IMGP6304_smial_wp.jpg", "Early_90s_Hard_Disk_Drive.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Early_90s_Hard_Disk_Drive.jpg/500px-Early_90s_Hard_Disk_Drive.jpg", "Edoram.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Edoram.jpg/500px-Edoram.jpg", "Floppy_disks_-_8_inch,_5.25_inch,_3.5_inch_(17361863025).jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Floppy_disks_-_8_inch,_5.25_inch,_3.5_inch_(17361863025).jpg/500px-Floppy_disks_-_8_inch,_5.25_inch,_3.5_inch_(17361863025).jpg", "IBM_350_RAMAC.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/IBM_350_RAMAC.jpg/500px-IBM_350_RAMAC.jpg", "IBM_Color_Graphics_Adapter.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/IBM_Color_Graphics_Adapter.jpg/500px-IBM_Color_Graphics_Adapter.jpg", "IBM_PC_Motherboard_(1981).jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/IBM_PC_Motherboard_(1981).jpg/500px-IBM_PC_Motherboard_(1981).jpg", "IBM_VGA_graphics_card.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/IBM_VGA_graphics_card.jpg/500px-IBM_VGA_graphics_card.jpg", "Ic-photo-Intel--RK80531PC021G0K--(Pentium-4-CPU)-.JPG": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Ic-photo-Intel--RK80531PC021G0K--(Pentium-4-CPU)-.JPG/500px-Ic-photo-Intel--RK80531PC021G0K--(Pentium-4-CPU)-.JPG", "Intel_80386_IV_die.JPG": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Intel_80386_IV_die.JPG/500px-Intel_80386_IV_die.JPG", "Intel_80486DX2_top.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Intel_80486DX2_top.jpg/500px-Intel_80486DX2_top.jpg", "Intel_CPU_Core_i7_12700K_Alder_Lake_top.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Intel_CPU_Core_i7_12700K_Alder_Lake_top.jpg/500px-Intel_CPU_Core_i7_12700K_Alder_Lake_top.jpg", "Intel_Core_2_Duo_E7300_CPU.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Intel_Core_2_Duo_E7300_CPU.jpg/500px-Intel_Core_2_Duo_E7300_CPU.jpg", "Intel_P8088.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Intel_P8088.jpg/500px-Intel_P8088.jpg", "KL_Diamond_Monster3D_Voodoo_1.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/KL_Diamond_Monster3D_Voodoo_1.jpg/500px-KL_Diamond_Monster3D_Voodoo_1.jpg", "KL_Intel_Pentium_P5.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/KL_Intel_Pentium_P5.jpg/500px-KL_Intel_Pentium_P5.jpg", "LGA_775_CPU_Socket.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/LGA_775_CPU_Socket.jpg/500px-LGA_775_CPU_Socket.jpg", "M.2_connector_on_a_computer_motherboard.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/M.2_connector_on_a_computer_motherboard.jpg/500px-M.2_connector_on_a_computer_motherboard.jpg", "MSATA_SATA_M.2_NVMeSSD.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/MSATA_SATA_M.2_NVMeSSD.jpg/500px-MSATA_SATA_M.2_NVMeSSD.jpg", "MSI_MS-6119_BX2_ATX_Motherboard.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/MSI_MS-6119_BX2_ATX_Motherboard.jpg/500px-MSI_MS-6119_BX2_ATX_Motherboard.jpg", "Motherboard_2005.JPG": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Motherboard_2005.JPG/500px-Motherboard_2005.JPG", "NVIDIA_GeForce_8800_GTX_Board.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/NVIDIA_GeForce_8800_GTX_Board.jpg/500px-NVIDIA_GeForce_8800_GTX_Board.jpg", "Notch_position_between_DDR_and_DDR2.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Notch_position_between_DDR_and_DDR2.jpg/500px-Notch_position_between_DDR_and_DDR2.jpg", "Nvidia_12VHPWR_adapter,_output_side.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Nvidia_12VHPWR_adapter,_output_side.jpg/500px-Nvidia_12VHPWR_adapter,_output_side.jpg", "Nvidia_12VHPWR_adapter.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Nvidia_12VHPWR_adapter.jpg/500px-Nvidia_12VHPWR_adapter.jpg", "Original_AT_motherboard.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Original_AT_motherboard.jpg/500px-Original_AT_motherboard.jpg", "PC2-6400U-666_2GB.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/PC2-6400U-666_2GB.jpg/500px-PC2-6400U-666_2GB.jpg", "PCI_und_PCIe_Slots.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/PCI_und_PCIe_Slots.jpg/500px-PCI_und_PCIe_Slots.jpg", "PCie_lanes.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/PCie_lanes.jpg/500px-PCie_lanes.jpg", "Pci-slots.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Pci-slots.jpg/500px-Pci-slots.jpg", "Pentium_II_400_and_Slot_1_Motherboard.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Pentium_II_400_and_Slot_1_Motherboard.jpg/500px-Pentium_II_400_and_Slot_1_Motherboard.jpg", "Pentium_II_front.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Pentium_II_front.jpg/500px-Pentium_II_front.jpg", "Power_Supply_ATX-450PNF.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Power_Supply_ATX-450PNF.jpg/500px-Power_Supply_ATX-450PNF.jpg", "RAM_Module_(SDRAM-DDR4).jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/RAM_Module_(SDRAM-DDR4).jpg/500px-RAM_Module_(SDRAM-DDR4).jpg", "SATA_cable.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/SATA_cable.jpg/500px-SATA_cable.jpg", "SIMM_30_68_72.png": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/SIMM_30_68_72.png/500px-SIMM_30_68_72.png", "Sdr_sdram.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Sdr_sdram.jpg/500px-Sdr_sdram.jpg", "Seagate,_Ironwolf,_NAS,_Harddrive.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Seagate,_Ironwolf,_NAS,_Harddrive.jpg/500px-Seagate,_Ironwolf,_NAS,_Harddrive.jpg", "Seagate_Technology_ST-506.png": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Seagate_Technology_ST-506.png/500px-Seagate_Technology_ST-506.png", "Serial_ATA_hard_disk.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Serial_ATA_hard_disk.jpg/500px-Serial_ATA_hard_disk.jpg", "Socket_478.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Socket_478.jpg/500px-Socket_478.jpg", "Socket_AM4.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Socket_AM4.jpg/500px-Socket_AM4.jpg", "VisionTek_GeForce_256.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/VisionTek_GeForce_256.jpg/500px-VisionTek_GeForce_256.jpg"};
     function phUrl(f) { return PHD[f] || PHU[f] || ('https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f) + '?width=500'); }
+    window.PHOTO = { url: function (f) { return phUrl(f); }, c: PHC };
     function phPage(f) { return 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f); }
     function phAlt(f) { return 'Foto real: ' + f.replace(/_/g, ' ').replace(/\.[a-z]+$/i, ''); }
     function photoHtml(files, fallback, cls, title) {
@@ -7872,6 +7930,343 @@ body.lb-on { overflow: hidden; }
   };
 
 
+  /* ---------- Diccionario visual: cada ítem con imagen, definición y analogía ---------- */
+  var SV = function (b) { return '<svg viewBox="0 0 64 64" class="vz-svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + b + '</svg>'; };
+  var ICO = {
+    gabinete: SV('<rect x="18" y="6" width="28" height="52" rx="3"/><circle cx="32" cy="16" r="3"/><path d="M24 26h16M24 31h16M24 36h16"/><circle cx="26" cy="50" r="1.5" fill="currentColor"/>'),
+    cooler: SV('<rect x="10" y="10" width="44" height="44" rx="6"/><circle cx="32" cy="32" r="5"/><path d="M32 27c2-8 10-10 12-6M37 32c8 2 10 10 6 12M32 37c-2 8-10 10-12 6M27 32c-8-2-10-10-6-12"/>'),
+    disipador: SV('<rect x="10" y="44" width="44" height="8" rx="2"/><path d="M14 44V16M22 44V12M30 44V16M38 44V12M46 44V16M54 44V20"/>'),
+    pasta: SV('<path d="M12 40l22-22 10 10-22 22H12z"/><path d="M44 28l8-8-8-8-8 8"/><circle cx="18" cy="52" r="3" fill="currentColor"/>'),
+    pila: SV('<circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="14"/><path d="M28 32h8M32 28v8"/>'),
+    chip: SV('<rect x="16" y="16" width="32" height="32" rx="3"/><rect x="24" y="24" width="16" height="16" rx="1"/><path d="M22 10v6M32 10v6M42 10v6M22 48v6M32 48v6M42 48v6M10 22h6M10 32h6M10 42h6M48 22h6M48 32h6M48 42h6"/>'),
+    bios: SV('<rect x="16" y="16" width="32" height="32" rx="3"/><path d="M22 10v6M32 10v6M42 10v6M22 48v6M32 48v6M42 48v6"/><text x="32" y="37" font-size="11" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">BIOS</text>'),
+    capacitor: SV('<path d="M24 52V36M40 52V36"/><rect x="18" y="8" width="28" height="30" rx="8"/><path d="M24 16h4"/>'),
+    transformador: SV('<rect x="14" y="14" width="36" height="36" rx="2"/><path d="M14 26h36M14 38h36"/><path d="M8 20h6M8 44h6M50 20h6M50 44h6"/>'),
+    fusible: SV('<rect x="10" y="24" width="44" height="16" rx="8"/><path d="M4 32h6M54 32h6"/><path d="M18 32c4-6 8 6 12 0s8 6 12 0"/>'),
+    diodo: SV('<path d="M6 32h16M42 32h16"/><path d="M22 20v24l20-12z"/><path d="M42 20v24"/>'),
+    transistor: SV('<path d="M20 8h24v18c0 6-5 10-12 10s-12-4-12-10z"/><path d="M24 36v20M32 36v20M40 36v20"/>'),
+    resistencia: SV('<path d="M4 32h12M48 32h12"/><rect x="16" y="24" width="32" height="16" rx="7"/><path d="M24 24v16M30 24v16M36 24v16" stroke-width="3.5"/>'),
+    multimetro: SV('<rect x="16" y="6" width="32" height="52" rx="5"/><rect x="21" y="11" width="22" height="12" rx="2"/><circle cx="32" cy="37" r="7"/><path d="M32 37l4-4"/><circle cx="24" cy="51" r="2"/><circle cx="40" cy="51" r="2"/>'),
+    alterna: SV('<path d="M4 32h56" stroke-width="1.2"/><path d="M4 32c6-20 12-20 14 0s8 20 14 0 8-20 14 0 8 20 14 0"/>'),
+    continua: SV('<path d="M4 44h56" stroke-width="1.2"/><path d="M4 24h56"/><path d="M10 52v-6M10 52h4"/>'),
+    rayo: SV('<path d="M36 4L14 36h16l-4 24 24-34H34z"/>'),
+    termo: SV('<path d="M26 40V12a6 6 0 0112 0v28a10 10 0 11-12 0z"/><path d="M32 22v24"/><circle cx="32" cy="48" r="4" fill="currentColor"/>'),
+    conduccion: SV('<rect x="8" y="26" width="48" height="12" rx="3"/><path d="M8 32h48" stroke-dasharray="3 4"/><path d="M14 18l4-6 4 6M42 50l4 6 4-6"/>'),
+    conveccion: SV('<path d="M16 48c-8-10 0-18 8-14s16-4 8-14M36 48c-8-10 0-18 8-14s16-4 8-14"/><path d="M26 20l6-6 2 8"/>'),
+    radiacion: SV('<circle cx="32" cy="32" r="8"/><path d="M32 6v10M32 48v10M6 32h10M48 32h10M14 14l7 7M43 43l7 7M50 14l-7 7M21 43l-7 7"/>'),
+    liquida: SV('<path d="M32 6c10 14 16 22 16 30a16 16 0 01-32 0c0-8 6-16 16-30z"/><path d="M24 38a8 8 0 008 8"/>'),
+    bits: SV('<text x="32" y="28" font-size="16" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">0101</text><text x="32" y="50" font-size="16" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">1100</text>'),
+    alu: SV('<path d="M8 12h18l6 10 6-10h18L44 52H20z"/><text x="32" y="44" font-size="12" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">+ −</text>'),
+    reloj: SV('<circle cx="32" cy="34" r="22"/><path d="M32 20v14l9 6M26 6h12"/>'),
+    ventana: SV('<rect x="6" y="10" width="52" height="44" rx="3"/><path d="M6 20h52"/><path d="M40 15h3M46 15h3M52 15h2"/><rect x="12" y="26" width="12" height="22"/>'),
+    carpeta: SV('<path d="M6 18h20l5 6h27v30H6z"/>'),
+    archivo: SV('<path d="M16 6h22l12 12v40H16z"/><path d="M38 6v12h12M22 30h20M22 38h20M22 46h14"/>'),
+    papelera: SV('<path d="M14 18h36M26 18v-6h12v6M18 18l3 38h22l3-38"/><path d="M27 26v22M37 26v22"/>'),
+    lupa: SV('<circle cx="26" cy="26" r="14"/><path d="M36 36l18 18"/>'),
+    pincel: SV('<path d="M44 8l12 12-24 24-12-12z"/><path d="M20 32c-8 0-12 6-12 14 0 4-2 6-4 6 14 4 22-2 22-12"/>'),
+    word: SV('<rect x="10" y="6" width="44" height="52" rx="4"/><text x="32" y="44" font-size="28" text-anchor="middle" fill="currentColor" stroke="none" font-weight="800">W</text>'),
+    ppt: SV('<rect x="6" y="12" width="52" height="34" rx="3"/><path d="M32 46v10M22 56h20"/><rect x="14" y="20" width="18" height="12"/><path d="M38 22h12M38 28h12M14 38h36"/>'),
+    candado: SV('<rect x="12" y="28" width="40" height="28" rx="4"/><path d="M20 28V20a12 12 0 0124 0v8"/><circle cx="32" cy="41" r="4"/><path d="M32 45v5"/>'),
+    virus: SV('<circle cx="32" cy="34" r="14"/><path d="M32 20V8M32 48v10M18 34H6M46 34h12M22 24l-8-8M42 24l8-8M22 44l-8 8M42 44l8 8"/><circle cx="27" cy="31" r="2" fill="currentColor"/><circle cx="37" cy="37" r="2" fill="currentColor"/>'),
+    anzuelo: SV('<path d="M40 6v30a12 12 0 01-24 0v-8l8 6"/><circle cx="40" cy="6" r="2"/>'),
+    nube: SV('<path d="M18 46h30a10 10 0 000-20 14 14 0 00-27-3A11 11 0 0018 46z"/><path d="M32 30v16M26 40l6 6 6-6"/>'),
+    teclado: SV('<rect x="4" y="18" width="56" height="28" rx="4"/><path d="M11 26h2M19 26h2M27 26h2M35 26h2M43 26h2M51 26h2M11 32h2M19 32h2M27 32h2M35 32h2M43 32h2M51 32h2M18 39h28"/>'),
+    mouse: SV('<rect x="18" y="8" width="28" height="48" rx="14"/><path d="M32 8v16M18 24h28"/>'),
+    monitor: SV('<rect x="6" y="8" width="52" height="34" rx="3"/><path d="M26 42l-2 10h16l-2-10M18 54h28"/>'),
+    impresora: SV('<rect x="8" y="22" width="48" height="22" rx="3"/><path d="M18 22V8h28v14M18 38h28v18H18z"/><path d="M24 46h16M24 51h12"/>'),
+    parlante: SV('<path d="M8 24h12l14-12v40L20 40H8z"/><path d="M42 22a14 14 0 010 20M48 14a24 24 0 010 36"/>'),
+    microfono: SV('<rect x="24" y="6" width="16" height="30" rx="8"/><path d="M16 30a16 16 0 0032 0M32 46v10M24 56h16"/>'),
+    camara: SV('<circle cx="32" cy="26" r="16"/><circle cx="32" cy="26" r="6"/><path d="M22 54h20M32 42v12"/>'),
+    escaner: SV('<rect x="6" y="28" width="52" height="20" rx="3"/><path d="M10 28l6-14h32l6 14"/><path d="M12 38h40" stroke-dasharray="2 3"/>'),
+    auricular: SV('<path d="M10 40v-8a22 22 0 0144 0v8"/><rect x="6" y="38" width="10" height="16" rx="3"/><rect x="48" y="38" width="10" height="16" rx="3"/>'),
+    proyector: SV('<rect x="6" y="22" width="40" height="22" rx="4"/><circle cx="34" cy="33" r="7"/><path d="M41 28l17-8M41 38l17 8"/>'),
+    tactil: SV('<rect x="14" y="4" width="36" height="56" rx="5"/><path d="M28 52h8"/><path d="M30 36V24a3 3 0 016 0v8l6 2v10l-4 6h-8l-6-8 2-4 4 2"/>'),
+    pendrive: SV('<rect x="18" y="20" width="28" height="38" rx="4"/><rect x="24" y="6" width="16" height="14"/><path d="M28 11h2M34 11h2"/>'),
+    tarjeta: SV('<path d="M16 6h22l10 10v42H16z"/><path d="M22 6v10M28 6v10M34 6v10"/>'),
+    externo: SV('<rect x="12" y="8" width="40" height="48" rx="6"/><circle cx="32" cy="28" r="10"/><path d="M32 46v14M26 60h12"/>'),
+    cd: SV('<circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="6"/><path d="M32 14a18 18 0 0118 18"/>'),
+    router: SV('<rect x="6" y="34" width="52" height="16" rx="3"/><path d="M16 34L12 14M48 34l4-20"/><circle cx="14" cy="42" r="1.5" fill="currentColor"/><circle cx="20" cy="42" r="1.5" fill="currentColor"/><path d="M26 22a10 10 0 0112 0M22 16a16 16 0 0120 0"/>'),
+    red: SV('<rect x="16" y="10" width="32" height="30" rx="3"/><path d="M22 40v6h20v-6M24 18h16v14H24z"/><path d="M32 46v12"/>'),
+    torre: SV('<rect x="18" y="6" width="28" height="52" rx="3"/><circle cx="32" cy="16" r="3"/><path d="M24 26h16M24 31h16"/>'),
+    valvula: SV('<path d="M22 50V22a10 10 0 0120 0v28z"/><path d="M28 50v8M36 50v8M27 30h10M32 30v12"/>'),
+    auto: SV('<path d="M6 40v-8l8-12h28l10 12h6v8z"/><circle cx="18" cy="42" r="6"/><circle cx="46" cy="42" r="6"/><path d="M18 20l-4 12h40"/>'),
+    linea: SV('<rect x="4" y="40" width="56" height="8" rx="4"/><circle cx="12" cy="44" r="2"/><circle cx="32" cy="44" r="2"/><circle cx="52" cy="44" r="2"/><rect x="8" y="26" width="12" height="14"/><rect x="26" y="26" width="12" height="14"/><rect x="44" y="26" width="12" height="14"/><path d="M14 18v8M32 12v14M50 18v8"/>'),
+    crono: SV('<circle cx="32" cy="36" r="20"/><path d="M32 36l8-10M28 8h8M32 8v8M50 18l4-4"/>'),
+    kanban: SV('<rect x="6" y="8" width="52" height="48" rx="3"/><path d="M23 8v48M41 8v48"/><rect x="10" y="14" width="9" height="7"/><rect x="27" y="14" width="10" height="7"/><rect x="27" y="25" width="10" height="7"/><rect x="45" y="14" width="9" height="7"/>'),
+    escalera: SV('<path d="M6 56h12V44h12V32h12V20h16"/><path d="M46 8l8 4-8 4"/>'),
+    robot: SV('<path d="M10 56h20M20 56V42l10-14 14 6"/><circle cx="30" cy="28" r="4"/><path d="M44 34l8-6M44 34l6 8"/><rect x="12" y="50" width="16" height="6"/>'),
+    cnc: SV('<rect x="6" y="40" width="52" height="16" rx="2"/><path d="M14 40V10h36v30"/><path d="M32 10v18M28 28h8l-4 8z"/>'),
+    plata: SV('<circle cx="32" cy="32" r="24"/><path d="M40 22c-2-4-14-4-14 3s14 4 14 11-12 7-15 2M32 14v6M32 44v6"/>'),
+    casa: SV('<path d="M8 30L32 10l24 20M14 26v28h36V26"/><path d="M26 54V38h12v16"/>'),
+    balanza: SV('<path d="M32 8v46M18 54h28M10 18h44"/><path d="M10 18l-6 14h12zM54 18l-6 14h12z"/><path d="M4 32a6 6 0 0012 0M48 32a6 6 0 0012 0"/>'),
+    medalla: SV('<circle cx="32" cy="38" r="14"/><path d="M24 26L16 6h10l6 12 6-12h10l-8 20"/><path d="M27 38l4 4 7-8"/>'),
+    checklist: SV('<rect x="12" y="8" width="40" height="50" rx="4"/><path d="M20 22l3 3 6-6M20 34l3 3 6-6M20 46l3 3 6-6M34 22h12M34 34h12M34 46h12"/>'),
+    guantes: SV('<path d="M20 58V34l-6-8 4-3 6 6V12a3 3 0 016 0v14-18a3 3 0 016 0v18-14a3 3 0 016 0v16-10a3 3 0 016 0v24c0 10-6 16-14 16z"/>'),
+    anteojos: SV('<rect x="6" y="22" width="22" height="16" rx="6"/><rect x="36" y="22" width="22" height="16" rx="6"/><path d="M28 28c2-3 6-3 8 0"/>'),
+    botas: SV('<path d="M14 8h18v30l18 6c6 2 8 8 8 12H8V48z"/><path d="M8 50h50M14 16h18"/>'),
+    orejeras: SV('<path d="M12 36V30a20 20 0 0140 0v6"/><rect x="6" y="34" width="14" height="20" rx="6"/><rect x="44" y="34" width="14" height="20" rx="6"/>'),
+    respirador: SV('<path d="M10 24c8-6 36-6 44 0l-4 18c-4 6-10 10-18 10s-14-4-18-10z"/><circle cx="24" cy="38" r="5"/><circle cx="40" cy="38" r="5"/><path d="M10 24L4 18M54 24l6-6"/>'),
+    bidon: SV('<path d="M14 18h30l6 8v30H14z"/><path d="M20 18v-8h10v8M38 10l6 8"/><path d="M26 34c3 4 3 8 0 10-3-2-3-6 0-10z"/>'),
+    bateria: SV('<rect x="6" y="20" width="52" height="34" rx="3"/><path d="M14 20v-6h8v6M42 20v-6h8v6M14 34h8M18 30v8M42 34h8"/>'),
+    neumatico: SV('<circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="12"/><path d="M32 6v6M32 52v6M6 32h6M52 32h6M14 14l4 4M46 46l4 4M50 14l-4 4M18 46l-4 4"/>'),
+    vtv: SV('<path d="M6 40v-8l8-12h28l10 12h6v8z"/><circle cx="18" cy="42" r="5"/><circle cx="46" cy="42" r="5"/><circle cx="48" cy="14" r="9"/><path d="M44 14l3 3 5-6"/>'),
+    elevador: SV('<path d="M8 58V10M56 58V10"/><path d="M8 30h48"/><path d="M14 30v-6l6-8h18l8 8h4v6"/><path d="M8 58h48"/>'),
+    torquimetro: SV('<path d="M8 52L44 16"/><circle cx="50" cy="12" r="7"/><rect x="4" y="48" width="12" height="12" rx="3" transform="rotate(-45 10 54)"/><path d="M22 34l6 6"/>'),
+    fabrica: SV('<path d="M4 58V30l14 8v-8l14 8v-8l14 8V10h10v48z"/><path d="M14 48h6M28 48h6M42 48h6"/>'),
+    pico: SV('<path d="M8 20c14-12 34-12 48 0"/><path d="M32 12v46"/><path d="M8 20l4 6M56 20l-4 6"/>'),
+    gota: SV('<path d="M32 6c10 14 16 22 16 30a16 16 0 01-32 0c0-8 6-16 16-30z"/><path d="M8 58h48"/>'),
+    llave: SV('<path d="M40 8a12 12 0 00-10 18L8 48l8 8 22-22a12 12 0 0016-14l-8 8-8-2-2-8z"/>'),
+    taller: SV('<path d="M4 26L32 8l28 18v32H4z"/><path d="M14 58V34h36v24M14 42h36M14 50h36"/>'),
+    flujo: SV('<rect x="20" y="4" width="24" height="12" rx="6"/><path d="M32 16v8"/><path d="M32 24l12 8-12 8-12-8z"/><path d="M32 40v8"/><rect x="20" y="48" width="24" height="12" rx="2"/>'),
+    persona: SV('<circle cx="32" cy="16" r="9"/><path d="M14 58c0-12 8-20 18-20s18 8 18 20"/>'),
+    ojo: SV('<path d="M4 32s10-16 28-16 28 16 28 16-10 16-28 16S4 32 4 32z"/><circle cx="32" cy="32" r="8"/>'),
+    bus: SV('<rect x="6" y="14" width="10" height="36" rx="2"/><rect x="48" y="14" width="10" height="36" rx="2"/><path d="M16 22h32M16 30h32M16 38h32M16 46h32" stroke-dasharray="4 3"/>'),
+    flecha: SV('<path d="M6 32h44M38 20l12 12-12 12"/>')
+  };
+  /* [id, nombre, palabras clave (regex), foto o null, ícono, qué es, analogía] */
+  var GLO_RAW = [
+    ['teclado', 'Teclado', 'teclado', null, 'teclado', 'Periférico de entrada para escribir letras, números y dar órdenes con atajos.', 'Es como la lapicera de la computadora.'],
+    ['mouse', 'Mouse', 'mouse|rat[oó]n', null, 'mouse', 'Periférico de entrada que mueve el puntero y permite hacer clic.', 'Es como tu dedo señalando en la pantalla.'],
+    ['monitor', 'Monitor', 'monitor', null, 'monitor', 'Periférico de salida que muestra las imágenes y el texto.', 'Es la cara de la PC: ahí muestra lo que está haciendo.'],
+    ['multifuncion', 'Impresora multifunción', 'impresora multifunci[oó]n', null, 'impresora', 'Imprime, escanea y fotocopia: es de entrada y salida.', 'Es una impresora y un escáner en un solo aparato.'],
+    ['impresora', 'Impresora', 'impresora', null, 'impresora', 'Periférico de salida que pasa al papel lo que hay en la pantalla.', 'Es como un copista que pasa la pantalla a una hoja.'],
+    ['parlantes', 'Parlantes', 'parlante', null, 'parlante', 'Periférico de salida que reproduce el sonido.', 'Son la voz de la computadora.'],
+    ['microfono', 'Micrófono', 'micr[oó]fono', null, 'microfono', 'Periférico de entrada que capta la voz y los sonidos.', 'Es el oído de la computadora.'],
+    ['camara', 'Cámara web', 'c[aá]mara web|webcam', null, 'camara', 'Periférico de entrada que capta imágenes y video.', 'Son los ojos de la computadora.'],
+    ['escaner', 'Escáner', 'esc[aá]ner', null, 'escaner', 'Periférico de entrada que convierte una hoja o una foto en un archivo digital.', 'Es como una fotocopiadora que manda la copia a la PC.'],
+    ['auriculares', 'Auriculares', 'auricular', null, 'auricular', 'Periférico de salida para escuchar sin molestar; si tienen micrófono son de entrada y salida.', 'Son parlantes chiquitos solo para vos.'],
+    ['proyector', 'Proyector', 'proyector', null, 'proyector', 'Periférico de salida que muestra la imagen en grande sobre una pared o pantalla.', 'Es un monitor gigante hecho de luz.'],
+    ['tactil', 'Pantalla táctil', 'pantalla t[aá]ctil', null, 'tactil', 'Periférico de entrada y salida: muestra la imagen y recibe toques.', 'Es un monitor que además siente tus dedos.'],
+    ['pendrive', 'Pendrive', 'pendrive', null, 'pendrive', 'Memoria flash portátil que se conecta por USB para llevar archivos.', 'Es una mochila chiquita para tus archivos.'],
+    ['tarjeta', 'Tarjeta de memoria', 'tarjeta (de memoria|sd)', null, 'tarjeta', 'Memoria flash chiquita que usan celulares y cámaras.', 'Es un pendrive en miniatura.'],
+    ['externo', 'Disco externo', 'disco externo|disco port[aá]til', null, 'externo', 'Disco que se conecta por USB para guardar copias de seguridad grandes.', 'Es un ropero portátil para tus archivos.'],
+    ['cd', 'CD y DVD', '\\bcd\\b|\\bdvd\\b|cd-r|dvd-r|lectora', null, 'cd', 'Discos ópticos que se leen con un láser: CD 700 MB, DVD 4,7 GB.', 'Es como un disco de vinilo que se lee con luz.'],
+    ['disquete', 'Disquete', 'disquete', 'Floppy_disks_-_8_inch,_5.25_inch,_3.5_inch_(17361863025).jpg', 'tarjeta', 'Disco magnético viejo y flexible: el de 3,5" guardaba 1,44 MB.', 'Es el abuelo del pendrive.'],
+    ['router', 'Router', 'router', null, 'router', 'Dispositivo de comunicación que reparte internet a varias computadoras y celulares.', 'Es el cartero que lleva cada paquete de datos a su casa.'],
+    ['modem', 'Módem', 'm[oó]dem', null, 'router', 'Dispositivo que conecta la casa o la escuela con la línea de internet.', 'Es el traductor entre tu red y la de la empresa de internet.'],
+    ['red', 'Placa de red', 'placa de red|rj-45|ethernet', null, 'red', 'Dispositivo de comunicación para conectar la PC a una red con cable (RJ-45) o wifi.', 'Es el teléfono de la computadora.'],
+    ['gabinete', 'Gabinete', 'gabinete|torre', null, 'gabinete', 'La caja de metal o plástico que protege los componentes internos.', 'Es la casa de las piezas de la PC.'],
+    ['placa', 'Placa madre', 'placa madre|motherboard', 'Motherboard_2005.JPG', 'chip', 'Circuito principal: conecta, alimenta y comunica a todos los componentes.', 'Es como una ciudad: sus pistas son las calles por donde viajan los datos.'],
+    ['cpu', 'Procesador (CPU)', 'procesador|\\bcpu\\b|microprocesador', 'Intel_CPU_Core_i7_12700K_Alder_Lake_top.jpg', 'chip', 'El chip que ejecuta las instrucciones de los programas y hace los cálculos.', 'Es el cerebro de la computadora.'],
+    ['socket', 'Socket (zócalo)', 'socket|z[oó]calo', 'AM5_Socket_Open.jpg', 'chip', 'El lugar de la placa madre donde se coloca el procesador.', 'Es la cama del procesador: tiene su forma exacta.'],
+    ['ram', 'Memoria RAM', 'memoria ram|\\bram\\b|dimm', 'RAM_Module_(SDRAM-DDR4).jpg', 'chip', 'Memoria principal de trabajo: guarda lo que estás usando; se borra al apagar.', 'Es la mesa de trabajo: cuanto más grande, más cosas tenés a mano.'],
+    ['ddr3', 'DDR3', 'ddr3', '2015_Pamięć_DDR3_1GB.jpg', 'chip', 'Generación de RAM de 2007: 240 pines y 1,5 V.', 'Es el modelo anterior: ya no entra en placas nuevas.'],
+    ['ddr5', 'DDR5', 'ddr5', 'DDR5_SDRAM_IMGP6304_smial_wp.jpg', 'chip', 'Generación de RAM de 2020: 288 pines, 1,1 V y su propio regulador.', 'Es la RAM más nueva y rápida.'],
+    ['rom', 'Memoria ROM', '\\brom\\b', null, 'bios', 'Memoria de solo lectura y permanente: guarda el firmware para arrancar.', 'Es un libro de instrucciones que viene grabado de fábrica.'],
+    ['cache', 'Memoria caché', 'cach[eé]', null, 'chip', 'Memoria muy rápida dentro del procesador para lo que se usa todo el tiempo.', 'Es el bolsillo del procesador: lo más usado, siempre a mano.'],
+    ['hdd', 'Disco rígido (HDD)', 'disco r[ií]gido|\\bhdd\\b|disco duro', 'Seagate,_Ironwolf,_NAS,_Harddrive.jpg', 'externo', 'Disco magnético con platos que giran y un cabezal que lee y escribe.', 'Es como un tocadiscos que guarda datos.'],
+    ['ssd', 'SSD', '\\bssd\\b|estado s[oó]lido', '2015_Złącza_SATA_w_dysku_SSD.jpg', 'chip', 'Disco electrónico con memoria flash, sin partes móviles: muy rápido.', 'Es un pendrive gigante y rapidísimo.'],
+    ['m2', 'M.2 NVMe', 'm\\.2|nvme', 'SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg', 'chip', 'Formato de disco en forma de tarjetita que se atornilla en la placa; NVMe viaja por PCIe.', 'Es un chicle que guarda terabytes.'],
+    ['sata', 'SATA', '\\bsata\\b', 'SATA_cable.jpg', 'bus', 'Interfaz con cable fino para discos y lectoras (hasta unos 600 MB/s).', 'Es la ruta de los discos.'],
+    ['fuente', 'Fuente de alimentación', 'fuente de alimentaci[oó]n|la fuente convierte|fuentes? conmutadas?|cambiar una fuente|la fuente vieja|fuente nueva', 'Power_Supply_ATX-450PNF.jpg', 'rayo', 'Convierte la corriente alterna de 220 V en continua de 12, 5 y 3,3 V.', 'Es el corazón: bombea energía a todas las piezas.'],
+    ['atx24', 'Conector de 24 pines', '24 pines|atx de 24', '24-pin_ATX_power_plug_from_a_Seasonic_PSU_20131105.jpg', 'rayo', 'El conector principal que alimenta a la placa madre.', 'Es el cordón umbilical de la placa.'],
+    ['eps', 'Conector EPS (CPU)', '\\beps\\b|8 pines', 'ATX_Power_connectors_24pin_8pin_4pin_PSU.jpg', 'rayo', 'Conector de 8 pines (4+4) que alimenta al procesador.', 'Es la comida especial del procesador.'],
+    ['hpwr', 'Conector 12V-2x6', '12vhpwr|12v-2x6', 'Nvidia_12VHPWR_adapter.jpg', 'rayo', 'Conector de 16 pines para las placas de video potentes (hasta 600 W).', 'Es la manguera grande para la placa de video.'],
+    ['ochenta', '80 PLUS', '80 plus', '80_Plus_Gold.svg', 'medalla', 'Certificación de eficiencia: cuanto más alta, menos energía se pierde en calor.', 'Es como la etiqueta de consumo de una heladera.'],
+    ['modular', 'Fuente modular', 'modular', 'Full_modular_ATX_power_supply_unit.jpg', 'rayo', 'Fuente en la que los cables se enchufan y se sacan según lo que necesites.', 'Es como una zapatilla eléctrica con cables a elección.'],
+    ['gpu', 'Placa de video (GPU)', 'placa de video|\\bgpu\\b', '2023_MSI_GeForce_RTX_2080_Gaming_X_Trio_(1).jpg', 'monitor', 'Placa con un procesador gráfico de miles de núcleos que dibuja la imagen.', 'Es un equipo de miles de dibujantes trabajando a la vez.'],
+    ['pcie', 'PCI Express', 'pci express|pcie', 'PCI_und_PCIe_Slots.jpg', 'bus', 'Bus serie por carriles (x1, x4, x16) para placas de video y discos NVMe.', 'Es una autopista: más carriles, más datos a la vez.'],
+    ['pci', 'PCI', '\\bpci\\b(?! express)', 'Pci-slots.jpg', 'bus', 'Ranuras blancas de 1992 para placas de sonido, red o módem.', 'Es la ruta vieja que reemplazó la autopista PCIe.'],
+    ['agp', 'AGP', '\\bagp\\b', 'AGP_and_PCI_slots_at_ECS_P4VMM2_motherboard.JPG', 'bus', 'Ranura marrón de 1997 solo para la placa de video.', 'Fue un carril exclusivo para el video.'],
+    ['isa', 'ISA', '\\bisa\\b', 'IBM_PC_Motherboard_(1981).jpg', 'bus', 'Ranuras negras y largas de las primeras PC (1981).', 'Es el camino de tierra de las primeras PC.'],
+    ['usb', 'USB', '\\busb\\b', null, 'pendrive', 'Puerto universal para conectar periféricos: teclado, mouse, pendrive, impresora.', 'Es el enchufe que sirve para casi todo.'],
+    ['bus', 'Bus', '\\bbus(es)?\\b', null, 'bus', 'Conjunto de pistas por donde viajan datos, direcciones y señales de control.', 'Son las calles de la placa madre.'],
+    ['cooler', 'Cooler', 'cooler|ventilador', null, 'cooler', 'Ventilador que enfría el procesador u otras piezas (refrigeración activa).', 'Es el abanico de la PC.'],
+    ['disipador', 'Disipador', 'disipador|heatpipe', null, 'disipador', 'Pieza de aluminio o cobre con aletas que saca el calor sin moverse (pasiva).', 'Es como el radiador de un auto.'],
+    ['pasta', 'Pasta térmica', 'pasta t[eé]rmica', null, 'pasta', 'Pasta que rellena las imperfecciones entre procesador y disipador para conducir el calor.', 'Es como la manteca que llena los huequitos del pan.'],
+    ['liquida', 'Refrigeración líquida', 'refrigeraci[oó]n l[ií]quida|\\bbomba\\b', null, 'liquida', 'Un líquido lleva el calor del procesador a un radiador con ventiladores.', 'Es como el sistema de agua del motor de un auto.'],
+    ['pila', 'Pila CMOS', '\\bpila\\b|cr2032|\\bcmos\\b', null, 'pila', 'Pila de litio redonda que mantiene la hora y la configuración del BIOS.', 'Es el reloj despertador que nunca se apaga.'],
+    ['bios', 'BIOS / UEFI', '\\bbios\\b|uefi|firmware', null, 'bios', 'Primer programa que se ejecuta al encender: revisa el hardware (POST) y busca el sistema.', 'Es el portero que revisa todo antes de abrir la puerta.'],
+    ['chipset', 'Chipset', 'chipset|puente (sur|norte)', null, 'chip', 'Chip de la placa que coordina la comunicación con discos, USB, audio y red.', 'Es el policía de tránsito de la placa.'],
+    ['alu', 'ALU', '\\balu\\b|aritm[eé]tico', null, 'alu', 'La unidad del procesador que hace las cuentas y las comparaciones.', 'Es la calculadora interna del procesador.'],
+    ['uc', 'Unidad de control', 'unidad de control', null, 'flujo', 'Parte del procesador que lee las instrucciones y dirige a las demás partes.', 'Es el director de la orquesta.'],
+    ['registros', 'Registros', 'registros?\\b', null, 'chip', 'Cajitas de memoria ultrarrápida dentro del procesador.', 'Son los dedos donde el procesador cuenta.'],
+    ['reloj', 'Reloj del procesador', 'reloj', null, 'reloj', 'Marca el ritmo: cada tic es un paso del procesador (GHz = miles de millones por segundo).', 'Es el metrónomo que marca el ritmo de la música.'],
+    ['bits', 'Bit y byte', '\\bbits?\\b|\\bbytes?\\b', null, 'bits', 'El bit vale 0 o 1; 8 bits forman 1 byte, que alcanza para una letra.', 'El bit es una lamparita: prendida (1) o apagada (0).'],
+    ['binario', 'Sistema binario', 'binario', null, 'bits', 'Sistema de numeración con solo 0 y 1, el idioma interno de la PC.', 'Es un idioma con solo dos letras.'],
+    ['capacitor', 'Capacitor', 'capacitor', null, 'capacitor', 'Almacena energía y la entrega rápido; en la fuente filtra la tensión.', 'Es como un tanque de agua que evita los cortes.'],
+    ['transformador', 'Transformador', 'transformador', null, 'transformador', 'Dos bobinados que suben o bajan la tensión.', 'Es como una caja de cambios para la electricidad.'],
+    ['fusible', 'Fusible', 'fusible', null, 'fusible', 'Se corta si hay un cortocircuito o demasiada corriente, para proteger el resto.', 'Es el fusible del tablero de tu casa: se sacrifica para cuidar todo.'],
+    ['diodo', 'Diodo (rectificador)', 'diodo|rectificador|rectificaci[oó]n', null, 'diodo', 'Deja pasar la corriente en un solo sentido: convierte alterna en continua.', 'Es como un molinete de colectivo: se pasa para un solo lado.'],
+    ['transistor', 'Transistor', 'transistor', null, 'transistor', 'Semiconductor que controla una corriente grande con una señal chica; es la base de los chips.', 'Es una canilla electrónica que abre y cierra millones de veces por segundo.'],
+    ['resistencia', 'Resistencia', 'resistencia', null, 'resistencia', 'Componente que limita la corriente; su valor en ohms se lee con bandas de colores.', 'Es como una manguera finita: deja pasar menos agua.'],
+    ['ci', 'Circuito integrado', 'circuito integrado|\\bchip\\b', null, 'chip', 'Una pastilla con miles o millones de componentes microscópicos.', 'Es una ciudad entera en una uña.'],
+    ['multimetro', 'Multímetro (tester)', 'mult[ií]metro|tester', null, 'multimetro', 'Instrumento que mide tensión, corriente, resistencia y continuidad.', 'Es el termómetro del electricista.'],
+    ['alterna', 'Corriente alterna (CA)', 'corriente alterna|\\bca\\b', null, 'alterna', 'Cambia de sentido 50 veces por segundo; es la del enchufe (220 V).', 'Es como una ola que va y viene.'],
+    ['continua', 'Corriente continua (CC)', 'corriente continua|\\bcc\\b', null, 'continua', 'Va siempre en el mismo sentido y con valor constante; la usan los circuitos de la PC.', 'Es como un río que corre siempre para el mismo lado.'],
+    ['conduccion', 'Conducción', 'conducci[oó]n', null, 'conduccion', 'El calor pasa por contacto a través de un material.', 'Como cuando agarrás una cuchara metida en la sopa caliente.'],
+    ['conveccion', 'Convección', 'convecci[oó]n', null, 'conveccion', 'Un fluido (aire o agua) se mueve y se lleva el calor.', 'Como el aire caliente que sube de una estufa.'],
+    ['radiacion', 'Radiación', 'radiaci[oó]n', null, 'radiacion', 'El calor viaja por ondas, sin tocar.', 'Como el calor del sol en la cara.'],
+    ['so', 'Sistema operativo', 'sistema operativo|windows|linux', null, 'ventana', 'Programa principal que arranca la PC, maneja el hardware y permite usar los demás programas.', 'Es el director de la escuela: organiza todo para que funcione.'],
+    ['ventana', 'Ventana', 'ventana', null, 'ventana', 'Recuadro donde se muestra un programa o una carpeta, con barra de título y botones.', 'Es una ventana real: te deja mirar adentro de un programa.'],
+    ['carpeta', 'Carpeta', 'carpeta', null, 'carpeta', 'Agrupa y ordena archivos.', 'Es como la carpeta de la escuela con sus separadores.'],
+    ['archivo', 'Archivo', 'archivo', null, 'archivo', 'Información guardada con un nombre y una extensión que indica su tipo.', 'Es una hoja guardada dentro de una carpeta.'],
+    ['papelera', 'Papelera de reciclaje', 'papelera', null, 'papelera', 'Guarda lo que borrás por si te arrepentís; al vaciarla se borra de verdad.', 'Es el tacho de basura antes de que pase el basurero.'],
+    ['explorador', 'Explorador de archivos', 'explorador', null, 'lupa', 'Programa para ver, copiar, mover y organizar archivos y carpetas.', 'Es el mapa de tu computadora.'],
+    ['paint', 'Paint', '\\bpaint\\b', null, 'pincel', 'Programa de dibujo de Windows.', 'Es la hoja y los lápices de colores de la PC.'],
+    ['word', 'Word', '\\bword\\b', null, 'word', 'Procesador de texto para escribir y dar formato a documentos (.docx).', 'Es un cuaderno que corrige la ortografía.'],
+    ['ppt', 'PowerPoint', 'powerpoint|diapositiva', null, 'ppt', 'Programa para hacer presentaciones con diapositivas (.pptx).', 'Es un afiche que se va pasando de a una lámina.'],
+    ['contrasena', 'Contraseña', 'contrase[ñn]a', null, 'candado', 'Clave secreta y personal para entrar a una cuenta.', 'Es la llave de tu casa: no se presta.'],
+    ['virus', 'Virus y malware', 'virus|malware|antivirus', null, 'virus', 'Programas que dañan la PC o roban información.', 'Es como un resfrío para la computadora: se contagia.'],
+    ['phishing', 'Phishing', 'phishing|enga[ñn]o', null, 'anzuelo', 'Mensajes falsos que imitan a un banco o un juego para robar datos.', 'Es un anzuelo: parece comida, pero es una trampa.'],
+    ['backup', 'Copia de seguridad', 'copia de seguridad|backup|la nube', null, 'nube', 'Guardar los archivos en otro lugar por si se pierden.', 'Es como tener una llave de repuesto.'],
+    ['valvula', 'Válvula de vacío', 'v[aá]lvula|eniac', null, 'valvula', 'Tubo de vidrio que funcionaba como interruptor en las primeras computadoras.', 'Es como una lamparita que hacía cuentas.'],
+    ['ibmpc', 'IBM PC (1981)', 'ibm pc|ibm 5150', 'Ibm_5150_inthebox_edit.jpg', 'torre', 'La computadora personal de IBM que dio origen a las PC compatibles.', 'Es la abuela de tu computadora.'],
+    ['ford', 'Ford modelo T y línea de montaje', 'ford|modelo t\\b|l[ií]nea de montaje', null, 'linea', 'Desde 1913 el auto avanza por la línea y cada operario repite una tarea.', 'Es como una cadena de manos pasando ladrillos.'],
+    ['taylor', 'Taylorismo', 'taylor', null, 'crono', 'Organización científica del trabajo: tiempos y movimientos cronometrados.', 'Es como un entrenador con cronómetro.'],
+    ['kanban', 'Kanban', 'kanban', null, 'kanban', 'Tarjetas que avisan qué hay que reponer, sin acumular stock.', 'Es la lista del súper que se anota cuando algo se termina.'],
+    ['jit', 'Justo a tiempo', 'justo a tiempo|just in time', null, 'reloj', 'Producir y recibir materiales solo cuando se necesitan.', 'Es como cocinar recién cuando llegan los invitados.'],
+    ['kaizen', 'Kaizen', 'kaizen', null, 'escalera', 'Mejora continua con pequeñas ideas de todos los trabajadores.', 'Es subir la escalera de a un escalón por día.'],
+    ['robot', 'Robot industrial', 'robot|unimate', null, 'robot', 'Brazo programable que suelda, pinta o arma piezas.', 'Es un operario de metal que no se cansa.'],
+    ['cnc', 'Máquina CNC', '\\bcnc\\b', null, 'cnc', 'Máquina de control numérico que mecaniza con precisión y se reprograma.', 'Es un torno que sigue una receta escrita en la computadora.'],
+    ['fijos', 'Costos fijos', 'costos? fijos?', null, 'casa', 'Gastos que se pagan igual aunque se trabaje más o menos: alquiler, sueldo básico.', 'Es como la cuota del club: la pagás aunque no vayas.'],
+    ['variables', 'Costos variables', 'costos? variables?', null, 'plata', 'Gastos que crecen con cada trabajo: repuestos, aceite, insumos.', 'Es como la nafta: cuanto más viajás, más gastás.'],
+    ['equilibrio', 'Punto de equilibrio', 'punto de equilibrio', null, 'balanza', 'Cantidad de trabajos desde la cual el taller deja de perder y empieza a ganar.', 'Es la balanza cuando los ingresos pesan igual que los gastos.'],
+    ['iso', 'Normas de calidad (ISO e IATF)', '\\biso\\b|iatf', null, 'medalla', 'Normas que fijan cómo gestionar la calidad; IATF 16949 es la del sector automotor.', 'Es el reglamento que todos los equipos tienen que cumplir.'],
+    ['checklist', 'Lista de verificación', 'lista de verificaci[oó]n|checklist|diagrama de flujo', null, 'checklist', 'Lista de controles para no olvidar ningún paso del trabajo.', 'Es como la lista de lo que tenés que llevar a un viaje.'],
+    ['guantes', 'Guantes', 'guantes', null, 'guantes', 'EPP que protege las manos de cortes, quemaduras y químicos.', 'Son la armadura de las manos.'],
+    ['ocular', 'Protección ocular', 'protecci[oó]n ocular|anteojos|m[aá]scara', null, 'anteojos', 'EPP para los ojos: anteojos de seguridad o máscara de soldar.', 'Es un escudo para los ojos.'],
+    ['calzado', 'Calzado de seguridad', 'calzado', null, 'botas', 'Botines con puntera reforzada que protegen los pies de golpes.', 'Es un casco para los pies.'],
+    ['auditiva', 'Protección auditiva', 'protecci[oó]n auditiva', null, 'orejeras', 'Orejeras o tapones contra el ruido fuerte de compresores y herramientas.', 'Es bajarle el volumen al taller.'],
+    ['respirador', 'Respirador', 'respirador', null, 'respirador', 'Máscara que filtra polvo, pintura y vapores.', 'Es un filtro para los pulmones.'],
+    ['aceite', 'Aceite usado', 'aceite', null, 'bidon', 'Residuo peligroso: se guarda en bidones cerrados y se entrega a empresas habilitadas.', 'Una gota en el agua es como una mancha que no se va.'],
+    ['bateria', 'Batería', 'bater[ií]a', null, 'bateria', 'Acumulador de plomo y ácido: residuo peligroso que se recicla o se devuelve.', 'Es un tanque de energía que contamina si se tira.'],
+    ['nfu', 'Neumáticos fuera de uso', 'neum[aá]tico|\\bnfu\\b|cubierta', null, 'neumatico', 'Cubiertas viejas que se llevan a centros de acopio para reciclarlas.', 'No son basura común: se les busca una nueva vida.'],
+    ['vtv', 'VTV', '\\bvtv\\b', null, 'vtv', 'Verificación Técnica Vehicular: control periódico de seguridad del auto.', 'Es el control médico del auto.'],
+    ['elevador', 'Elevador', 'elevador', null, 'elevador', 'Equipo que levanta el auto para trabajar debajo con seguridad.', 'Es un ascensor para autos.'],
+    ['torquimetro', 'Torquímetro', 'torqu[ií]metro|torque', null, 'torquimetro', 'Llave que aprieta los tornillos con la fuerza exacta.', 'Es una llave que sabe cuánta fuerza hacer.'],
+    ['ley', 'Ley 19.587', '19\\.587|351/79', null, 'checklist', 'Ley de Higiene y Seguridad en el Trabajo y su Decreto 351/79.', 'Es el reglamento que cuida la salud de quien trabaja.'],
+    ['primario', 'Proceso primario', 'primari[oa]s?|miner[ií]a|mineral|petr[oó]leo', null, 'pico', 'Obtiene la materia prima de la naturaleza: minería, petróleo.', 'Es buscar los ingredientes antes de cocinar.'],
+    ['secundario', 'Proceso secundario', 'secundari[oa]s?', null, 'fabrica', 'Transforma la materia prima en productos o repara: fabricar, pintar, reparar.', 'Es cocinar con los ingredientes.'],
+    ['taller', 'Taller mecánico', 'taller', null, 'taller', 'Pyme de servicios que recibe, diagnostica y repara vehículos.', 'Es el hospital de los autos.']
+  ];
+  var GLO = GLO_RAW.map(function (r) { return { id: r[0], n: r[1], re: new RegExp(r[2], 'i'), ph: r[3], ic: r[4], d: r[5], a: r[6] }; });
+  var GLOI = {}; GLO.forEach(function (g) { GLOI[g.id] = g; });
+  function gloFind(text, max) {
+    var t = (text || '').replace(/<[^>]+>/g, ' '), hits = [];
+    GLO.forEach(function (g) { var m = g.re.exec(t); if (m) hits.push([m.index, g]); });
+    hits.sort(function (a, b) { return a[0] - b[0]; });
+    return hits.slice(0, max || 99).map(function (h) { return h[1]; });
+  }
+  function gloOne(text) { var r = gloFind(text, 1); return r[0] || null; }
+  function vzImg(g, big) {
+    var P = window.PHOTO;
+    if (g.ph && P) return '<figure class="ph vz-ph' + (big ? ' big' : '') + '"><button type="button" class="ph-open main" data-lb="' + g.ph + '" data-t="' + g.n + '" aria-label="Ver foto de ' + g.n + ' en grande"><img loading="lazy" decoding="async" data-f="' + g.ph + '" src="' + P.url(g.ph) + '" alt="Foto real: ' + g.n + '"></button><div class="ph-fb"><div class="vz-ic' + (big ? ' big' : '') + '">' + (ICO[g.ic] || ICO.chip) + '</div></div></figure>';
+    return '<div class="vz-ic' + (big ? ' big' : '') + '" role="img" aria-label="Dibujo: ' + g.n + '">' + (ICO[g.ic] || ICO.chip) + '</div>';
+  }
+  function vzCredit(g) { var P = window.PHOTO, c = g.ph && P && P.c[g.ph]; return c ? '<small class="vz-cr">Foto: <a href="' + c[2] + '" target="_blank" rel="noopener">' + c[0] + ' · ' + c[1] + '</a></small>' : ''; }
+  function vzCard(g) { return '<div class="vz-card">' + vzImg(g) + '<div class="vz-txt"><b>' + g.n + '</b><span>' + g.d + '</span><em>' + g.a + '</em>' + vzCredit(g) + '</div></div>'; }
+  function vzPic(g, hide) { var P = window.PHOTO; return '<span class="vz-pic">' + (g.ph && P ? '<img loading="lazy" decoding="async" src="' + P.url(g.ph) + '" alt="' + (hide ? 'Imagen para adivinar' : g.n) + '" onerror="this.nextSibling.hidden=false;this.remove()"><span class="vz-alt" hidden>' + (ICO[g.ic] || ICO.chip) + '</span>' : (ICO[g.ic] || ICO.chip)) + '</span>'; }
+  function vzMini(g) { return '<span class="vz-mini">' + vzPic(g) + '</span>'; }
+
+  /* ---------- Antes de leer, comparación inicial e ideas clave en lectura fácil ---------- */
+  var CLAVE = {
+    'c1-intro': { q: '¿Para qué usás una computadora o un celular? ¿Qué partes creés que tiene una computadora por dentro?', a: 'una computadora trabaja como una cocina: los ingredientes entran (entrada), se cocinan (proceso), se sirve el plato (salida) y lo que sobra se guarda en la heladera (almacenamiento).',
+      k: ['La informática estudia cómo guardar, procesar y enviar información con computadoras.', 'El <b>hardware</b> se puede tocar. El <b>software</b> son los programas.', 'Los datos <b>entran</b>, se <b>procesan</b>, <b>salen</b> y se <b>guardan</b>.', 'Los periféricos pueden ser de entrada, de salida, de entrada y salida o de almacenamiento.'] },
+    'gen-comp': { q: '¿Cómo te imaginás que eran las primeras computadoras? ¿Más grandes o más chicas que las de hoy?', a: 'pensá en los teléfonos de tus abuelos y en tu celular: lo mismo pasó con las computadoras, que pasaron de ocupar una habitación a entrar en un bolsillo.',
+      k: ['Antes se calculaba con el ábaco y con máquinas de engranajes.', 'La ENIAC (1946) usaba válvulas y ocupaba una habitación.', 'El transistor hizo las computadoras más chicas y rápidas.', 'Con el microprocesador (1971) llegaron las computadoras personales.'] },
+    'c1-win': { q: '¿Qué hacés cuando prendés la computadora? ¿Cómo encontrás un archivo que guardaste?', a: 'Windows es como el edificio de la escuela: las carpetas son las aulas, los archivos son las hojas y el Explorador es el plano para encontrar todo.',
+      k: ['Windows es el sistema operativo: el programa principal de la PC.', 'Cada programa se abre en una <b>ventana</b> con botones para minimizar, maximizar y cerrar.', 'Los archivos se guardan dentro de <b>carpetas</b>.', 'Lo que borrás va a la <b>papelera</b> hasta que la vacíes.', 'Ctrl + C copia y Ctrl + V pega.'] },
+    'c1-word': { q: '¿Alguna vez hiciste un trabajo práctico en la computadora? ¿Qué te costó más?', a: 'Word es como un cuaderno mágico: podés borrar sin dejar marca, cambiar la letra y pegar fotos.',
+      k: ['Word sirve para escribir y dar formato a documentos.', 'En <b>Inicio</b> están la letra, la negrita y la alineación.', 'En <b>Insertar</b> están las imágenes y las tablas.', 'F7 revisa la ortografía.', 'Hay que guardar seguido.'] },
+    'ofi-hist': { q: '¿Cómo se hacían los trabajos de la escuela antes de que hubiera computadoras?', a: 'una máquina de escribir es como escribir con lapicera sin goma: si te equivocabas, empezabas la hoja de nuevo.',
+      k: ['Antes se escribía a mano o con máquina de escribir.', 'Los procesadores de texto permitieron corregir antes de imprimir.', 'Word salió en 1983 y PowerPoint en 1987.', 'Hoy se puede escribir en la nube entre varios.'] },
+    'c1-ppt': { q: '¿Qué hace que una exposición sea fácil de entender? ¿Te acordás de alguna buena?', a: 'una presentación es como un afiche que se va mostrando de a partes, para acompañar lo que decís.',
+      k: ['PowerPoint sirve para hacer presentaciones.', 'Cada hoja se llama <b>diapositiva</b>.', 'La <b>transición</b> es entre diapositivas y la <b>animación</b> es de un objeto.', 'Pocas palabras, letra grande e imágenes.', 'F5 empieza la presentación.'] },
+    'seg-read': { q: '¿Te llegó alguna vez un mensaje raro o un link sospechoso? ¿Qué hiciste?', a: 'tu contraseña es como la llave de tu casa: no se presta y conviene que sea difícil de copiar.',
+      k: ['En la sala se cuida la compu: sin comida y apagando bien.', 'Las contraseñas son largas y no se comparten.', 'No toques links raros: pueden ser engaños.', 'Guardá tus trabajos en dos lugares.', 'Si molestan a alguien, no lo reenvíes y avisá a un adulto.'] },
+    'c4-org': { q: '¿Qué pasa adentro de la computadora desde que tocás una tecla hasta que la letra aparece en la pantalla?', a: 'la computadora funciona como un restaurante: la entrada toma el pedido, la CPU cocina, la memoria es la mesada y el bus es el mozo que lleva y trae todo.',
+      k: ['La computadora tiene CPU, memoria y entrada/salida.', 'Se comunican por caminos llamados <b>bus</b>.', 'Todo se guarda en binario: 0 y 1.', 'Hay dispositivos de entrada, salida, comunicación, almacenamiento y cómputo.', 'La RAM se borra al apagar; la ROM no.'] },
+    'calor-read': { q: '¿Notaste que la notebook o el celular se calientan? ¿Por qué creés que pasa?', a: 'la PC se enfría como vos en verano: con un ventilador (activo), a la sombra de un techo de chapa con aletas (pasivo) o con agua.',
+      k: ['Toda la electrónica se calienta cuando pasa corriente.', 'El procesador, la placa de video y la fuente son los que más calor dan.', 'La refrigeración <b>activa</b> usa ventiladores; la <b>pasiva</b>, disipadores.', 'El calor viaja por conducción, convección y radiación.'] },
+    'cpu-read': { q: '¿Qué creés que hace el procesador? ¿Por qué se lo llama «el cerebro»?', a: 'el procesador es como un cocinero que sigue una receta: lee un paso (instrucción), busca los ingredientes (datos), cocina (ALU) y pasa al paso siguiente, al ritmo del reloj.',
+      k: ['El procesador ejecuta las instrucciones de los programas.', 'Va en el <b>socket</b> de la placa: PGA, LGA o BGA.', 'La ALU hace las cuentas y la unidad de control dirige.', 'Cada instrucción tiene qué hacer y con qué datos.', 'Von Neumann usa una sola memoria; Harvard, dos.'] },
+    'fuente-read': { q: '¿Por qué creés que la PC no se enchufa directo a la placa madre? ¿Qué hace esa caja con ventilador de atrás?', a: 'la fuente es como una planta potabilizadora: recibe agua de río (alterna de 220 V) y la entrega limpia y tranquila (continua de 12, 5 y 3,3 V).',
+      k: ['La fuente convierte corriente alterna en continua.', 'Tiene 4 etapas: transformar, rectificar, filtrar y regular.', 'La potencia se mide en watts: P = V × I.', 'La certificación 80 PLUS indica cuánta energía aprovecha.', 'El multímetro mide tensión, corriente y continuidad.'] },
+    'gab-read': { q: '¿Cómo son los gabinetes que conocés? ¿Por qué algunos son enormes y otros chiquitos?', a: 'el gabinete es como una casa: hay monoambientes (barebone), departamentos (minitorre), casas comunes (semitorre) y mansiones (gran torre).',
+      k: ['El gabinete protege las piezas de la PC.', 'Hay barebone, minitorre, semitorre y gran torre.', 'La placa madre tiene formatos: AT, ATX, Micro-ATX y Mini-ITX.', 'ATX es el formato estándar desde 1995.'] },
+    'buses-read': { q: '¿Cómo viajan los datos del disco a la memoria y al procesador?', a: 'los buses son las calles y rutas de la placa: hay caminos de tierra viejos (ISA), rutas (PCI) y autopistas con muchos carriles (PCI Express).',
+      k: ['Un bus es un camino para los datos.', 'Hay bus de datos, de direcciones y de control.', 'PCI Express es el bus de la placa de video y los discos NVMe.', 'SATA conecta discos; USB, los periféricos.'] },
+    'almac-read': { q: '¿Dónde guardás tus fotos y tus trabajos? ¿Qué pasaría si se rompe ese lugar?', a: 'el HDD es como un tocadiscos con una púa que lee; el SSD es como un pendrive gigante, sin nada que se mueva.',
+      k: ['El HDD tiene platos que giran; el SSD es electrónico y más rápido.', 'M.2 es la forma; NVMe es el camino rápido por PCIe.', 'El BIOS o UEFI arranca la PC y busca el disco.', 'UEFI usa particiones GPT y Secure Boot.'] },
+    'gpu-read': { q: '¿Por qué los juegos y los programas de video necesitan una placa de video potente?', a: 'el procesador es un genio que hace una cuenta difícil por vez; la placa de video es un aula llena de chicos que hacen miles de cuentas fáciles al mismo tiempo.',
+      k: ['La placa de video dibuja la imagen con su GPU.', 'Tiene su propia memoria: la VRAM.', 'Va en la ranura PCI Express x16.', 'La placa de sonido convierte el sonido digital en analógico.'] },
+    'au-e1-read': { q: '¿Cómo te imaginás que se fabricaba un auto hace 100 años? ¿Y hoy?', a: 'hacer un auto artesanal es como cocinar una torta entera vos solo; la línea de montaje es como una cadena de amigos donde cada uno hace una parte.',
+      k: ['Primero los autos se hacían a mano, uno por uno.', 'Ford creó la línea de montaje en 1913.', 'Taylor midió tiempos y movimientos.', 'Toyota produce solo lo que se pide, justo a tiempo.', 'Hoy se usan robots y máquinas CNC.'] },
+    'au-e2-read': { q: 'Si tuvieras un taller, ¿qué gastos tendrías todos los meses? ¿Cómo sabrías si ganás o perdés?', a: 'el punto de equilibrio es como una balanza: de un lado lo que gastás y del otro lo que cobrás.',
+      k: ['El precio depende de la oferta y la demanda.', 'Los costos fijos se pagan siempre; los variables, con cada trabajo.', 'Punto de equilibrio = costos fijos ÷ (precio − costo variable).', 'Las normas ISO e IATF 16949 cuidan la calidad.'] },
+    'au-u3-read': { q: '¿Qué talleres, gomerías o lubricentros conocés en tu barrio? ¿Qué riesgos ves en esos trabajos?', a: 'el taller funciona como un hospital: recibe al paciente (el auto), lo diagnostica, presupuesta, lo opera, controla que esté bien y le da el alta.',
+      k: ['En San Juan hay muchas pymes del automotor.', 'El taller recibe, diagnostica, presupuesta, repara, controla y entrega.', 'La Ley 19.587 cuida la seguridad en el trabajo.', 'Usá EPP: guantes, anteojos, calzado y protección auditiva.', 'El aceite usado y las baterías no van a la basura.'] }
+  };
+
+  /* ---------- Guía docente por trimestre ---------- */
+  var GUIA = {
+    c1: [
+      { pg: ['¿Qué componentes reconocen dentro de un gabinete?', '¿Qué pasa con los datos desde que tocamos una tecla hasta que vemos el resultado?', '¿Cómo ordenamos nuestros archivos para encontrarlos rápido?'],
+        ap: 'Gabinete real abierto sobre la isla central (o la foto de la placa madre de la app). Rutina <b>Veo, pienso, me pregunto</b> y lluvia de ideas: ¿qué partes reconocen?',
+        de: 'Exploración y desarmado en subgrupos con registro fotográfico con el celular; luego los juegos «¿Hardware o software?», «Clasificá los periféricos» y «Las partes de Windows» en parejas. Pausa activa a mitad del bloque con una pregunta relámpago.',
+        ci: 'Cada estudiante nombra una pieza y su función. Metacognición: ¿qué costó más reconocer y por qué?',
+        ev: ['Fotos propias de cada componente con su nombre.', 'Carpeta organizada en el Explorador con nombres claros.'], cr: ['Nombra cada componente y explica su función', 'Clasifica periféricos y explica por qué', 'Organiza archivos y carpetas en Windows'] },
+      { pg: ['¿Cómo documentamos por escrito lo que hicimos en el taller?', '¿Qué hace que una exposición sea clara para quien escucha?'],
+        ap: 'Desafío: «Tenemos que contar por escrito lo que desarmamos». ¿Qué herramientas de Word nos sirven? Se anotan las propuestas.',
+        de: 'Informe en Word con las fotos propias, una tabla de componentes y la ortografía revisada; después, presentación en PowerPoint. Juegos «¿En qué pestaña está?» y «Armá un trabajo práctico».',
+        ci: 'Exposición breve por grupo con devolución entre pares usando los criterios compartidos.',
+        ev: ['Informe en Word con portada, tabla e imágenes.', 'Presentación de 5 a 6 diapositivas expuesta al grupo.'], cr: ['Da formato claro al texto (títulos, alineación, ortografía)', 'Inserta y acomoda imágenes y tablas', 'Expone con diapositivas de pocas palabras'] },
+      { pg: ['¿Cómo nos cuidamos en la compu y en internet?', '¿Qué diferencia hay entre fabricar una computadora y organizar cómo se usa?'],
+        ap: 'Un mensaje de phishing de ejemplo proyectado: ¿qué ven de sospechoso?',
+        de: 'Lectura de seguridad y ética, juegos de tecnologías duras y blandas y repaso armando la PC completa en el juego modo Básico.',
+        ci: 'Acuerdos de convivencia del laboratorio escritos por el grupo.',
+        ev: ['Afiche o diapositiva con 5 consejos de seguridad.', 'Armado completo de una PC en la app con la evaluación aprobada.'], cr: ['Reconoce riesgos y sabe cómo actuar', 'Respeta las normas de la sala', 'Integra lo aprendido en el año'] }],
+    c4: [
+      { pg: ['¿Qué pasa dentro de la computadora cuando procesa un dato?', '¿Por qué se calienta una computadora y cómo la enfriamos?'],
+        ap: 'Rutina <b>3, 2, 1 puente</b> sobre «cómo funciona una computadora» (se retoma al final del trimestre).',
+        de: 'Lectura de organización y estructura con el diagrama entrada-CPU-memoria-salida; juego del sistema binario; prácticas con coolers y disipadores reales y los juegos de calor.',
+        ci: 'Completar el puente: ¿cómo cambió lo que pensaban?',
+        ev: ['Esquema propio de la computadora con sus buses.', 'Informe del práctico de calor con fotos de disipadores y coolers.'], cr: ['Explica el recorrido de un dato', 'Convierte números entre decimal y binario', 'Distingue refrigeración activa y pasiva y las formas de transmitir calor'] },
+      { pg: ['¿Cómo leemos el valor de una resistencia?', '¿Qué se conecta en cada lugar de la placa madre?'],
+        ap: 'Placa madre real o la foto de la app: rutina <b>Veo, pienso, me pregunto</b> sobre sus conectores.',
+        de: 'Resistencias con el código de colores y el multímetro; armado de la placa madre en la app (armar y nombrar); juego «¿Dónde se conecta?»; montaje real siguiendo «Instalar una placa madre».',
+        ci: 'Cada grupo explica un conector de la placa al resto.',
+        ev: ['Medición de resistencias reales con el tester y comparación con su tolerancia.', 'Placa madre identificada con etiquetas y fotos.'], cr: ['Lee resistencias por colores y las mide', 'Identifica socket, ranuras, conectores y chipset', 'Monta la placa siguiendo una secuencia segura'] },
+      { pg: ['¿Cómo hace el procesador para seguir las instrucciones de un programa?', '¿Por qué algunos procesadores se cambian y otros vienen soldados?'],
+        ap: 'Procesadores reales (o fotos de la historia) de distintas épocas: ¿qué diferencias ven en sus pines?',
+        de: '«Procesador por dentro» (armar, nombrar y ver cómo funciona), ciclo de una instrucción, encapsulados y Von Neumann o Harvard.',
+        ci: 'Dramatizar el ciclo de instrucción: cada estudiante es una parte del procesador.',
+        ev: ['Línea de tiempo de procesadores con fotos.', 'Evaluación integradora del juego.'], cr: ['Explica el ciclo de instrucción', 'Reconoce encapsulados PGA, LGA y BGA', 'Compara arquitecturas'] }],
+    c5: [
+      { pg: ['¿Cómo llega la energía del enchufe a cada pieza de la PC?', '¿Qué fuente elegirías para una PC y por qué?'],
+        ap: 'Fuente real abierta (sin tensión) o «Fuente por dentro» de la app: ¿qué componentes reconocen?',
+        de: 'Etapas de la fuente, conectores, componentes electrónicos, medición con multímetro y reemplazo de una fuente en el taller.',
+        ci: 'Etiqueta de una fuente real leída entre todos: potencia, salidas y 80 PLUS.',
+        ev: ['Medición de tensiones de una fuente con el tester.', 'Reemplazo de fuente registrado con fotos paso a paso.'], cr: ['Explica las etapas de la fuente', 'Conecta cada cable a su destino', 'Mide con el multímetro de forma segura'] },
+      { pg: ['¿Qué memoria y qué procesador son compatibles con esta placa?', '¿Cómo amplío la memoria de una PC?'],
+        ap: 'Tres módulos de RAM de distintas generaciones: ¿en qué se diferencian? (muesca, pines).',
+        de: 'Memorias, placa madre y procesador con los juegos de armado y de historia; ampliación de RAM real siguiendo la secuencia.',
+        ci: 'Cada grupo arma la lista de compatibilidad de una PC (socket, RAM, chipset).',
+        ev: ['Ficha de compatibilidad de una PC real.', 'Ampliación de RAM verificada en el BIOS/UEFI.'], cr: ['Distingue DDR3, DDR4 y DDR5', 'Verifica compatibilidad de procesador, placa y memoria', 'Instala memoria con seguridad'] },
+      { pg: ['¿Qué disco conviene para cada uso?', '¿Qué pasa desde que apretamos el botón hasta ver el escritorio?'],
+        ap: 'HDD abierto y SSD M.2 en la mano: ¿por qué uno es mucho más rápido?',
+        de: 'Almacenamiento, BIOS/UEFI y arranque; placas de video y sonido; reparación de fallas en «Reparar PC».',
+        ci: 'Diagnóstico grupal de una falla real usando la secuencia de arranque.',
+        ev: ['Instalación de un disco y configuración del arranque.', 'Evaluación integradora del juego y carpeta impresa.'], cr: ['Compara HDD, SSD SATA y NVMe', 'Configura el BIOS/UEFI', 'Diagnostica fallas siguiendo un orden lógico'] }],
+    au: [
+      { pg: ['¿Cómo cambió la forma de fabricar autos en los últimos 100 años?', '¿Qué ganaron y qué perdieron los trabajadores con cada modelo?'],
+        ap: 'Foto o video de una línea de montaje antigua y una actual: rutina <b>Veo, pienso, me pregunto</b>.',
+        de: 'Lectura del eje, juegos de artesanal o en serie, Fordismo-Taylorismo-Toyotismo y la línea de tiempo. Simulación en el aula: armar un objeto simple de forma artesanal y luego en línea.',
+        ci: 'Comparar los tiempos de la simulación y relacionarlos con Ford.',
+        ev: ['Cuadro comparativo de los modelos de producción.', 'Registro de la simulación con tiempos y conclusiones.'], cr: ['Explica cada modelo de producción', 'Relaciona los cambios con la sociedad', 'Ubica los hechos en una línea de tiempo'] },
+      { pg: ['¿Cuántos trabajos necesita un taller para no perder plata?', '¿Cómo nos aseguramos de que un trabajo está bien hecho?'],
+        ap: 'Situación real: el presupuesto de un service. ¿Qué gastos tiene el taller?',
+        de: 'Costos fijos y variables, calculadora del punto de equilibrio con datos de talleres de la zona y listas de verificación para el control de calidad.',
+        ci: 'Cada grupo presenta el punto de equilibrio de su taller imaginario.',
+        ev: ['Planilla de costos y punto de equilibrio de un taller.', 'Lista de verificación diseñada por el grupo.'], cr: ['Distingue costos fijos y variables', 'Calcula e interpreta el punto de equilibrio', 'Diseña controles de calidad'] },
+      { pg: ['¿Qué riesgos hay en un taller y cómo los prevenimos?', '¿Qué hacemos con los residuos para no contaminar?'],
+        ap: 'Recorrida por el taller de la escuela: ¿qué riesgos ven? Se anotan.',
+        de: 'Proceso del taller, EPP, residuos peligrosos y procesos primarios y secundarios. Visita o entrevista a un taller, gomería o lubricentro de la zona.',
+        ci: 'Mapa de riesgos del taller de la escuela.',
+        ev: ['Mapa de riesgos con el EPP que corresponde.', 'Informe de la visita o la entrevista.'], cr: ['Describe el proceso del taller', 'Elige el EPP correcto para cada tarea', 'Gestiona los residuos según la norma'] }]
+  };
+
 
   /* ---------- Cursos: estructura según los programas, por trimestre ---------- */
   function L(go, t, d, ex) { var o = { go: go, t: t, d: d }; if (ex) for (var k in ex) o[k] = ex[k]; return o; }
@@ -7970,6 +8365,7 @@ body.lb-on { overflow: hidden; }
           { t: 'Unidad 3 · Procesos productivos regionales', temas: 'Pymes de San Juan · el taller como proceso · habilitación y VTV · Ley 19.587 · EPP · residuos peligrosos · procesos primarios y secundarios',
             items: ['au-u3-read', 'au-taller', 'au-epp', 'au-residuos', 'au-prim-sec', 'au-u3-quiz', 'au-amb-quiz'] }] }] }
   };
+  function shuf0(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   /* evaluación de cada trimestre: preguntas mezcladas de todos sus cuestionarios */
   (function () {
     for (var k in CURSOS) CURSOS[k].tri.forEach(function (T, ti) {
@@ -7978,6 +8374,24 @@ body.lb-on { overflow: hidden; }
       var id = 'ev-' + k + '-' + (ti + 1);
       ACT[id] = { k: 'mc', ev: 1, n: Math.min(12, pool.length), t: 'Evaluación del ' + T.t, d: Math.min(12, pool.length) + ' preguntas al azar de todo el trimestre. Para aprobar: 60 o más.', q: pool };
       T.ev = id;
+      /* palabras del trimestre con imagen: tarjetas, memotest y «¿Qué es esto?» */
+      var txt = '';
+      T.ejes.forEach(function (e) { e.items.forEach(function (it) { var A = typeof it === 'string' && ACT[it]; if (!A) return;
+        if (A.k === 'read') txt += ' ' + A.html; else if (A.k === 'sort') A.items.forEach(function (x) { txt += ' ' + x[0]; }); }); });
+      var terms = gloFind(txt, 40).map(function (g) { return g.id; }).slice(0, 18);
+      T.extra = [];
+      if (terms.length >= 6) {
+        var c1 = 'tc-' + k + '-' + (ti + 1), m1 = 'mm-' + k + '-' + (ti + 1), q1 = 'iq-' + k + '-' + (ti + 1);
+        ACT[c1] = { k: 'cards', terms: terms, t: 'Tarjetas para estudiar con imágenes', d: terms.length + ' tarjetas del trimestre: mirá la imagen, pensá qué es y dala vuelta.' };
+        ACT[m1] = { k: 'memo', terms: terms, t: 'Memotest: imagen y nombre', d: 'Encontrá los pares: cada imagen con su nombre.' };
+        ACT[q1] = { k: 'mc', iq: 1, n: Math.min(8, terms.length), t: '¿Qué es esto? Evaluación con imágenes', d: 'Mirá la imagen y elegí el nombre correcto.',
+          q: terms.map(function (tid) { var gl = GLOI[tid], others = shuf0(terms.filter(function (x) { return x !== tid; })).slice(0, 3).map(function (x) { return GLOI[x].n; });
+            return ['<span class="cu-qimg">' + vzPic(gl, 1) + '</span>¿Qué es esto?', [gl.n].concat(others), gl.d + ' ' + gl.a]; }) };
+        T.extra.push(c1, m1, q1);
+      }
+      var gid = 'gd-' + k + '-' + (ti + 1);
+      ACT[gid] = { k: 'guide', cur: k, ti: ti, g: (GUIA[k] || [])[ti], t: 'Guía docente del ' + T.t, d: 'Preguntas generadoras, secuencia de clase, evidencias, criterios y DUA.' };
+      T.guide = gid;
     });
   })();
   var CU_ORDER = ['c1', 'c4', 'c5', 'au'];
@@ -7991,11 +8405,11 @@ body.lb-on { overflow: hidden; }
     function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} }
     function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
     function stars(n) { var s = n >= 90 ? 3 : n >= 70 ? 2 : n >= 50 ? 1 : 0; return '★★★'.slice(0, s) + '☆☆☆'.slice(0, 3 - s); }
-    var KIND = { read: 'Lectura', mc: 'Preguntas', sort: 'Juego', order: 'Juego', label: 'Juego', widget: 'Herramienta y juego' };
+    var KIND = { read: 'Lectura', mc: 'Preguntas', sort: 'Juego', order: 'Juego', label: 'Juego', widget: 'Herramienta y juego', cards: 'Tarjetas con imágenes', memo: 'Juego con imágenes', guide: 'Para el docente' };
     var view = null, from = null;
 
     function linkCat(it) { return it.hcat ? 'h' : (it.go === 'evaluaciones' || it.go === 'integradora') ? 'e' : 'j'; }
-    function actCat(a) { return a.k === 'read' ? 'h' : a.k === 'mc' ? 'e' : 'j'; }
+    function actCat(a) { return a.k === 'read' ? 'h' : a.k === 'mc' ? 'e' : a.k === 'guide' ? 'd' : 'j'; }
     function itemTile(it, et) {
       var eje = et ? '<small class="cu-ejet">' + et + '</small>' : '';
       if (typeof it === 'string') {
@@ -8020,18 +8434,20 @@ body.lb-on { overflow: hidden; }
         });
       });
       cols.e.unshift([T.ev, '']);
+      (T.extra || []).forEach(function (x) { cols[actCat(ACT[x])].push([x, 'Todo el trimestre']); });
+      cols.d = T.guide ? [[T.guide, '']] : [];
       return cols;
     }
     function triIds(T) { var c = triCols(T), r = []; ['h', 'j', 'e'].forEach(function (k) { c[k].forEach(function (x) { if (typeof x[0] === 'string') r.push(x[0]); }); }); return r; }
     function countIds(ids) { var d = 0; ids.forEach(function (i) { if (S.best[i] != null) d++; }); return [d, ids.length]; }
     function countOf(c) { var ids = []; c.tri.forEach(function (T) { triIds(T).forEach(function (i) { if (ids.indexOf(i) < 0) ids.push(i); }); }); return countIds(ids); }
     function curTri() { S.tri = S.tri || {}; var t = S.tri[S.cur] || 0; return Math.min(t, CURSOS[S.cur].tri.length - 1); }
-    var COLS = [['h', 'Historia y explicaciones', 'Leé primero: la teoría del programa y la historia de cada tema.'], ['j', 'Juegos', 'Practicá lo que leíste: juegos nuevos y juegos de la app.'], ['e', 'Evaluaciones', 'Cuestionarios de cada tema y la evaluación del trimestre.']];
+    var COLS = [['h', 'Historia y explicaciones', 'Leé primero: cada lectura se puede escuchar, ver con imágenes y resumir en ideas clave.'], ['j', 'Juegos', 'Practicá lo que leíste: juegos nuevos, tarjetas y memotest con imágenes, y juegos de la app.'], ['e', 'Evaluaciones', 'Cuestionarios de cada tema, evaluación con imágenes y la evaluación del trimestre.'], ['d', 'Para el docente', 'Secuencia sugerida, preguntas generadoras, evidencias y criterios.']];
     function renderHome() {
-      view = null;
+      speakStop(); view = null;
       var c = CURSOS[S.cur], cnt = countOf(c), ti = curTri(), T = c.tri[ti], cols = triCols(T), tc = countIds(triIds(T));
       root.innerHTML = '<nav class="cu-switch" aria-label="Cursos">' + CU_ORDER.map(function (k) { return '<button type="button" data-cur="' + k + '" class="' + (k === S.cur ? 'on' : '') + '" style="--cc:' + CURSOS[k].col + '">' + CURSOS[k].tag + '</button>'; }).join('') + '</nav>' +
-        '<header class="cu-head panel" style="--cc:' + c.col + '"><span class="label">' + c.esc + '</span><h2>' + c.name + '</h2><p class="cu-sub">' + c.sub + ' · Prof. Luis David Milla</p><p>' + c.intro + '</p>' +
+        '<header class="cu-head panel" style="--cc:' + c.col + '"><span class="label">' + c.esc + '</span><h2>' + c.name + '</h2><p class="cu-sub">' + c.sub + ' · Prof. Luis David Milla</p><p>' + c.intro + '</p><div class="btns cu-hbtn"><button type="button" class="btn cu-folio-btn">📁 Mi carpeta (portafolio)</button></div>' +
           '<div class="cu-prog"><i style="width:' + Math.round(cnt[1] ? cnt[0] * 100 / cnt[1] : 0) + '%"></i></div><p class="cu-sub">' + cnt[0] + ' de ' + cnt[1] + ' actividades hechas en el año</p></header>' +
         '<nav class="cu-tri" role="tablist" aria-label="Trimestres" style="--cc:' + c.col + '">' + c.tri.map(function (X, i) { var n = countIds(triIds(X)), evb = S.best[X.ev];
           return '<button type="button" role="tab" aria-selected="' + (i === ti) + '" class="' + (i === ti ? 'on' : '') + '" data-tri="' + i + '"><strong>' + X.t + '</strong><span>' + n[0] + ' de ' + n[1] + ' hechas' + (evb != null ? ' · Evaluación: ' + evb : '') + '</span></button>'; }).join('') + '</nav>' +
@@ -8046,32 +8462,39 @@ body.lb-on { overflow: hidden; }
     }
     function scrollTop() { try { root.scrollIntoView({ block: 'start' }); } catch (_) {} }
     function openAct(id) {
+      speakStop();
       var a = ACT[id]; if (!a) return renderHome();
       view = id;
       var nx = findNext(id);
       root.innerHTML = '<div class="cu-bar"><button type="button" class="btn cu-back-btn">← Volver a ' + CURSOS[S.cur].tag + '</button><span class="cu-crumb">' + KIND[a.k] + '</span></div>' +
         '<article class="cu-act panel"><h2>' + a.t + '</h2><p class="cu-sub">' + a.d + '</p><div class="cu-body"></div></article>';
       var body = root.querySelector('.cu-body');
-      if (a.k === 'read') {
-        body.innerHTML = '<div class="cu-read">' + a.html + '</div><div class="btns cu-end">' + (nx ? '<button type="button" class="btn primary" data-act="' + nx + '">Siguiente: ' + ACT[nx].t + ' →</button>' : '') + '<button type="button" class="btn cu-back-btn">Volver al curso</button></div>';
-        if (S.best[id] == null) { S.best[id] = 100; save(); }
-      } else if (a.k === 'mc') runMC(body, a, id);
+      if (a.k === 'read') renderRead(body, a, id, nx);
+      else if (a.k === 'cards') runCards(body, a, id);
+      else if (a.k === 'memo') runMemo(body, a, id);
+      else if (a.k === 'guide') runGuide(body, a, id);
+      else if (a.k === 'mc') runMC(body, a, id);
       else if (a.k === 'sort') runSort(body, a, id);
       else if (a.k === 'order') runOrder(body, a, id);
       else if (a.k === 'label') runLabel(body, a, id);
       else if (a.k === 'widget') (WID[a.w] || function () {})(body, a, id);
       scrollTop();
     }
-    function finish(body, id, score, extra) {
+    function finish(body, id, score, extra, rev) {
       var prev = S.best[id];
       if (prev == null || score > prev) { S.best[id] = score; save(); }
       if (score >= 60) sfx.win();
       var nx = findNext(id);
       var res = document.createElement('div'); res.className = 'cu-result';
       res.innerHTML = '<div class="cu-score"><b>' + score + '</b><span>/100</span></div><p class="cu-stars">' + stars(score) + '</p><p>' + (score >= 90 ? '¡Excelente!' : score >= 70 ? '¡Muy bien!' : score >= 50 ? 'Aprobado. Podés mejorar repitiendo.' : 'Repasá la lectura y volvé a intentarlo.') + (extra ? ' ' + extra : '') + '</p>' +
-        '<p class="cu-sub">Tu mejor nota: ' + S.best[id] + '</p><div class="btns"><button type="button" class="btn primary cu-again">Jugar de nuevo</button>' + (nx ? '<button type="button" class="btn" data-act="' + nx + '">Siguiente actividad →</button>' : '') + '<button type="button" class="btn cu-back-btn">Volver al curso</button></div>';
+        '<p class="cu-sub">Tu mejor nota: ' + S.best[id] + '</p>' +
+        (rev && rev.length ? '<section class="cu-rev"><h3>🔎 Repasá lo que te costó</h3><ul>' + rev.map(function (r) { return '<li>' + (r[2] ? vzMini(r[2]) : '') + '<div><b>' + r[0] + '</b><br>→ ' + r[1] + (r[2] ? '<br><em class="vz-an">' + r[2].d + '</em>' : '') + '</div></li>'; }).join('') + '</ul></section>' : '') +
+        '<section class="cu-auto"><h3>¿Cómo te fue?</h3><div class="btns">' + ['a', 'b', 'c'].map(function (k) { return '<button type="button" class="btn cu-auto-b' + (R(id).auto === k ? ' on' : '') + '" data-auto="' + k + '">' + AUTO[k] + '</button>'; }).join('') + '</div>' +
+          ta(id, 'cost', '¿Qué te costó más? ¿Qué vas a hacer para mejorar?') + '<small class="cu-saved" hidden>Guardado en tu carpeta ✓</small></section>' +
+        '<div class="btns"><button type="button" class="btn primary cu-again">Jugar de nuevo</button>' + (nx ? '<button type="button" class="btn" data-act="' + nx + '">Siguiente actividad →</button>' : '') + '<button type="button" class="btn cu-back-btn">Volver al curso</button></div>';
       body.innerHTML = ''; body.appendChild(res);
       res.querySelector('.cu-again').onclick = function () { openAct(id); };
+      res.querySelectorAll('.cu-auto-b').forEach(function (b) { b.onclick = function () { R(id).auto = b.dataset.auto; save(); res.querySelectorAll('.cu-auto-b').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
       scrollTop();
     }
     function penal(n, err) { return Math.max(0, Math.round(100 * (n - err * 0.5) / n)); }
@@ -8080,22 +8503,74 @@ body.lb-on { overflow: hidden; }
       var g = body.querySelector('.cu-game'); htAttach(g, key); return g;
     }
 
-    /* opción múltiple */
+    /* ---- leer en voz alta (DUA: otra forma de recibir la información) ---- */
+    var TTS = window.speechSynthesis || null;
+    function speakStop() { try { if (TTS) TTS.cancel(); } catch (_) {} document.querySelectorAll('.cu-say.on').forEach(function (b) { b.classList.remove('on'); b.textContent = b.dataset.l; }); }
+    function speak(text, btn) {
+      if (!TTS) { alertNo(btn); return; }
+      if (btn && btn.classList.contains('on')) { speakStop(); return; }
+      speakStop();
+      var parts = text.replace(/\s+/g, ' ').match(/[^.!?:]+[.!?:]*/g) || [text], vs = TTS.getVoices(), v = null;
+      vs.forEach(function (x) { if (!v && /^es[-_](AR|419|US|MX)/i.test(x.lang)) v = x; }); vs.forEach(function (x) { if (!v && /^es/i.test(x.lang)) v = x; });
+      if (btn) { btn.classList.add('on'); btn.textContent = '⏹ Detener'; }
+      parts.forEach(function (p, i) { var u = new SpeechSynthesisUtterance(p.trim()); u.lang = v ? v.lang : 'es-AR'; if (v) u.voice = v; u.rate = 0.95; if (i === parts.length - 1) u.onend = function () { if (btn) { btn.classList.remove('on'); btn.textContent = btn.dataset.l; } }; TTS.speak(u); });
+    }
+    function alertNo(btn) { if (btn) { btn.textContent = 'Tu navegador no puede leer en voz alta'; btn.disabled = true; } }
+    function sayBtn(l) { return '<button type="button" class="btn cu-say" data-l="' + (l || '🔊 Escuchar') + '">' + (l || '🔊 Escuchar') + '</button>'; }
+    function plain(html) { var d = document.createElement('div'); d.innerHTML = html; d.querySelectorAll('svg').forEach(function (x) { x.remove(); }); return d.textContent; }
+
+    /* ---- carpeta (portafolio): reflexiones y autoevaluaciones ---- */
+    function R(id) { S.refl = S.refl || {}; return S.refl[id] = S.refl[id] || {}; }
+    function ta(id, key, ph, rows) { var v = (S.refl && S.refl[id] && S.refl[id][key]) || ''; return '<textarea class="cu-ta" data-rid="' + id + '" data-rk="' + key + '" rows="' + (rows || 2) + '" placeholder="' + ph + '">' + v.replace(/</g, '&lt;') + '</textarea>'; }
+    root.addEventListener('input', function (e) { var t = e.target.closest('.cu-ta'); if (t) { R(t.dataset.rid)[t.dataset.rk] = t.value; save(); var s = t.parentNode.querySelector('.cu-saved'); if (s) { s.hidden = false; clearTimeout(s._t); s._t = setTimeout(function () { s.hidden = true; }, 1500); } } });
+
+    /* ---- lectura con varias formas de entrar al tema ---- */
+    function renderRead(body, a, id, nx) {
+      var C = CLAVE[id] || {}, terms = gloFind(a.html, 18);
+      body.innerHTML =
+        '<div class="cu-tools" role="toolbar" aria-label="Formas de leer">' + sayBtn() +
+          '<button type="button" class="btn cu-big' + (S.big ? ' on' : '') + '" aria-pressed="' + !!S.big + '">Aa Letra más grande</button>' +
+          (C.k ? '<button type="button" class="btn" data-jump="cu-clave">📌 Ideas clave</button>' : '') +
+          (terms.length ? '<button type="button" class="btn" data-jump="cu-vis">🖼️ Con imágenes</button>' : '') +
+          '<button type="button" class="btn" data-jump="cu-post">✍️ ¿Qué aprendí?</button></div>' +
+        '<section class="cu-pre"><h3>🧠 Antes de leer</h3><p>' + (C.q || '¿Qué sabés sobre este tema? Escribí tres ideas, dos preguntas y algo con qué compararlo.') + '</p>' + ta(id, 'prev', 'Lo que ya sé…') + '<small class="cu-saved" hidden>Guardado en tu carpeta ✓</small></section>' +
+        (C.a ? '<p class="cu-analog"><b>Para empezar, una comparación:</b> ' + C.a + '</p>' : '') +
+        '<div class="cu-read' + (S.big ? ' big' : '') + '">' + a.html + '</div>' +
+        (C.k ? '<section class="cu-clave" id="cu-clave"><h3>📌 Ideas clave <small>(lectura fácil)</small></h3><ul>' + C.k.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' + sayBtn('🔊 Escuchar las ideas clave') + '</section>' : '') +
+        (terms.length ? '<section class="cu-vis" id="cu-vis"><h3>🖼️ Las piezas y palabras de esta lectura</h3><p class="cu-sub">Tocá una foto para verla en grande.</p><div class="vz-grid">' + terms.map(vzCard).join('') + '</div></section>' : '') +
+        '<section class="cu-post" id="cu-post"><h3>✍️ ¿Qué aprendí? <small>(se guarda en tu carpeta)</small></h3><div class="cu-two"><label>Antes pensaba…' + ta(id, 'antes', 'Antes pensaba que…') + '</label><label>Ahora pienso…' + ta(id, 'ahora', 'Ahora pienso que…') + '</label></div>' +
+          '<label>Un titular para esta lectura (como en un diario)' + ta(id, 'titular', 'Ej.: «La fuente, el corazón que reparte energía»', 1) + '</label><small class="cu-saved" hidden>Guardado ✓</small></section>' +
+        '<div class="btns cu-end">' + (nx ? '<button type="button" class="btn primary" data-act="' + nx + '">Siguiente: ' + ACT[nx].t + ' →</button>' : '') + '<button type="button" class="btn cu-back-btn">Volver al curso</button></div>';
+      body.querySelector('.cu-tools .cu-say').onclick = function () { speak(plain(a.html), this); };
+      var ks = body.querySelector('.cu-clave .cu-say'); if (ks) ks.onclick = function () { speak(C.k.map(function (x) { return plain(x); }).join('. '), this); };
+      body.querySelector('.cu-big').onclick = function () { S.big = !S.big; save(); this.classList.toggle('on', S.big); this.setAttribute('aria-pressed', S.big); body.querySelector('.cu-read').classList.toggle('big', S.big); };
+      body.querySelectorAll('[data-jump]').forEach(function (b) { b.onclick = function () { var t = document.getElementById(b.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
+      if (S.best[id] == null) { S.best[id] = 100; save(); }
+    }
+
+    /* ---- opción múltiple, con pista, imagen y voz ---- */
     function runMC(body, a, id) {
-      var g = game(body, a.ev ? 'mini-ev' : 'mini-mc'), qs = shuf(a.q).slice(0, a.n || a.q.length), i = 0, ok = 0;
+      var g = game(body, a.ev ? 'mini-ev' : 'mini-mc'), qs = shuf(a.q).slice(0, a.n || a.q.length), i = 0, ok = 0, rev = [];
       function q() {
-        var Q = qs[i], opts = shuf(Q[1].map(function (t, j) { return [t, j === 0]; }));
-        g.innerHTML = '<p class="cu-count">Pregunta ' + (i + 1) + ' de ' + qs.length + ' · ' + ok + ' bien</p><h3 class="cu-q">' + Q[0] + '</h3><div class="cu-opts">' +
-          opts.map(function (o, j) { return '<button type="button" class="cu-opt" data-ok="' + (o[1] ? 1 : 0) + '">' + o[0] + '</button>'; }).join('') + '</div><div class="cu-fb" hidden></div>';
+        var Q = qs[i], opts = shuf(Q[1].map(function (t, j) { return [t, j === 0]; })), used = false;
+        g.innerHTML = '<p class="cu-count">Pregunta ' + (i + 1) + ' de ' + qs.length + ' · ' + Math.round(ok * 10) / 10 + ' bien</p><h3 class="cu-q">' + Q[0] + '</h3><div class="cu-opts">' +
+          opts.map(function (o) { return '<button type="button" class="cu-opt" data-ok="' + (o[1] ? 1 : 0) + '">' + o[0] + '</button>'; }).join('') + '</div>' +
+          '<div class="cu-help">' + (opts.length > 2 ? '<button type="button" class="btn cu-hint-btn">💡 Pista (saca 2 opciones; vale medio punto)</button>' : '') + sayBtn('🔊 Leer la pregunta') + '</div><div class="cu-fb" hidden></div>';
+        g.querySelector('.cu-help .cu-say').onclick = function () { speak(plain(Q[0]) + '. Opciones: ' + opts.map(function (o) { return plain(o[0]); }).join('. '), this); };
+        var hb = g.querySelector('.cu-hint-btn');
+        if (hb) hb.onclick = function () { used = true; hb.disabled = true; var wrong = shuf([].slice.call(g.querySelectorAll('.cu-opt[data-ok="0"]'))).slice(0, Math.min(2, opts.length - 2)); wrong.forEach(function (w) { w.disabled = true; w.classList.add('off'); }); };
         g.querySelectorAll('.cu-opt').forEach(function (b) {
           b.onclick = function () {
-            if (g.querySelector('.cu-opt[disabled]')) return;
-            var right = b.dataset.ok === '1';
+            if (g.querySelector('.cu-fb:not([hidden])')) return;
+            speakStop();
+            var right = b.dataset.ok === '1', gl = gloOne(plain(Q[1][0]) + ' ' + plain(Q[0]));
             g.querySelectorAll('.cu-opt').forEach(function (x) { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('ok'); });
-            if (right) ok++; else { b.classList.add('bad'); sfx.error(); }
+            if (hb) hb.disabled = true;
+            if (right) ok += used ? 0.5 : 1; else { b.classList.add('bad'); sfx.error(); rev.push([plain(Q[0]), plain(Q[1][0]), gl]); }
             var fb = g.querySelector('.cu-fb'); fb.hidden = false; fb.className = 'cu-fb ' + (right ? 'ok' : 'bad');
-            fb.innerHTML = '<b>' + (right ? '¡Correcto!' : 'No es así.') + '</b> ' + Q[2] + '<div class="btns"><button type="button" class="btn primary cu-next">' + (i < qs.length - 1 ? 'Siguiente pregunta →' : 'Ver mi nota') + '</button></div>';
-            fb.querySelector('.cu-next').onclick = function () { i++; if (i < qs.length) q(); else finish(body, id, Math.round(ok * 100 / qs.length), ok + ' de ' + qs.length + ' respuestas correctas.'); };
+            fb.innerHTML = (gl ? vzMini(gl) : '') + '<div><b>' + (right ? (used ? '¡Bien, con ayuda!' : '¡Correcto!') : 'No es así. La respuesta es: ' + Q[1][0] + '.') + '</b> ' + Q[2] + (gl ? '<br><em class="vz-an">' + gl.n + ': ' + gl.a + '</em>' : '') +
+              '<div class="btns"><button type="button" class="btn primary cu-next">' + (i < qs.length - 1 ? 'Siguiente pregunta →' : 'Ver mi nota') + '</button></div></div>';
+            fb.querySelector('.cu-next').onclick = function () { speakStop(); i++; if (i < qs.length) q(); else finish(body, id, Math.round(ok * 100 / qs.length), Math.round(ok * 10) / 10 + ' de ' + qs.length + ' respuestas correctas.', rev); };
             try { fb.querySelector('.cu-next').focus({ preventScroll: true }); } catch (_) {}
           };
         });
@@ -8103,45 +8578,138 @@ body.lb-on { overflow: hidden; }
       q();
     }
 
-    /* clasificar */
+    /* ---- clasificar, con imagen de cada tarjeta y devolución al equivocarse ---- */
     function runSort(body, a, id) {
-      var g = game(body, 'mini-sort'), items = shuf(a.items), i = 0, err = 0, placed = a.b.map(function () { return []; });
+      var g = game(body, 'mini-sort'), items = shuf(a.items), i = 0, err = 0, placed = a.b.map(function () { return []; }), rev = [];
       function draw() {
-        var it = items[i];
+        var it = items[i], gl = gloOne(it[0]), miss = 0;
         g.innerHTML = '<p class="cu-count">Tarjeta ' + (i + 1) + ' de ' + items.length + ' · Errores: ' + err + '</p>' +
-          '<div class="cu-card" aria-live="polite">' + it[0] + '</div><p class="cu-hint">¿Dónde va? Tocá el grupo correcto:</p>' +
+          '<div class="cu-card' + (gl ? ' has-img' : '') + '" aria-live="polite">' + (gl ? vzMini(gl) : '') + '<span>' + it[0] + '</span></div><div class="cu-help">' + sayBtn('🔊 Leer la tarjeta') + '</div><p class="cu-hint">¿Dónde va? Tocá el grupo correcto:</p><div class="cu-fb bad" hidden></div>' +
           '<div class="cu-buckets' + (a.b.length > 4 ? ' many' : '') + '">' + a.b.map(function (b, j) { return '<button type="button" class="cu-bucket" data-j="' + j + '"><strong>' + b + '</strong><span class="cu-chips">' + placed[j].map(function (p) { return '<i>' + p + '</i>'; }).join('') + '</span></button>'; }).join('') + '</div>';
+        g.querySelector('.cu-help .cu-say').onclick = function () { speak(plain(it[0]), this); };
         g.querySelectorAll('.cu-bucket').forEach(function (b) {
           b.onclick = function () {
             var j = +b.dataset.j;
-            if (j === it[1]) { placed[j].push(it[0]); i++; if (i < items.length) draw(); else finish(body, id, penal(items.length, err), 'Errores: ' + err + '.'); }
-            else { err++; sfx.error(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); g.querySelector('.cu-count').textContent = 'Tarjeta ' + (i + 1) + ' de ' + items.length + ' · Errores: ' + err; var c = g.querySelector('.cu-card'); c.classList.add('bad'); setTimeout(function () { c.classList.remove('bad'); }, 500); }
+            if (j === it[1]) { placed[j].push(it[0]); i++; if (i < items.length) draw(); else finish(body, id, penal(items.length, err), 'Errores: ' + err + '.', rev); }
+            else {
+              err++; miss++; sfx.error(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+              if (miss === 1) rev.push([it[0], a.b[it[1]], gl]);
+              g.querySelector('.cu-count').textContent = 'Tarjeta ' + (i + 1) + ' de ' + items.length + ' · Errores: ' + err;
+              var fb = g.querySelector('.cu-fb'); fb.hidden = false;
+              fb.innerHTML = '<div><b>«' + plain(it[0]) + '» no va en «' + a.b[j] + '».</b> ' + (gl ? gl.n + ': ' + gl.d + ' ' : '') + (miss >= 2 ? 'Pista: mirá el grupo que se ilumina.' : 'Pensalo de nuevo.') + '</div>';
+              if (miss >= 2) g.querySelector('.cu-bucket[data-j="' + it[1] + '"]').classList.add('hint');
+            }
           };
         });
       }
       draw();
     }
 
-    /* ordenar */
+    /* ---- ordenar, con andamiaje si te trabás ---- */
     function runOrder(body, a, id) {
-      var g = game(body, 'mini-order'), r = 0, err = 0, tot = 0;
+      var g = game(body, 'mini-order'), r = 0, err = 0, tot = 0, rev = [];
       a.rounds.forEach(function (x) { tot += x.s.length; });
       function round() {
-        var R = a.rounds[r], done = 0, sh = shuf(R.s.map(function (t, k) { return [t, k]; }));
-        g.innerHTML = '<p class="cu-count">' + (a.rounds.length > 1 ? 'Parte ' + (r + 1) + ' de ' + a.rounds.length + ' · ' : '') + 'Errores: ' + err + '</p><h3 class="cu-q">' + R.t + '</h3>' +
-          '<ol class="cu-ord">' + R.s.map(function (_, k) { return '<li class="empty"><b>' + (k + 1) + '</b><span>…</span></li>'; }).join('') + '</ol><p class="cu-hint">Tocá los pasos en el orden correcto:</p>' +
-          '<div class="cu-pool">' + sh.map(function (s) { return '<button type="button" class="cu-step" data-k="' + s[1] + '">' + s[0] + '</button>'; }).join('') + '</div>';
+        var R0 = a.rounds[r], done = 0, miss = 0, sh = shuf(R0.s.map(function (t, k) { return [t, k]; }));
+        g.innerHTML = '<p class="cu-count">' + (a.rounds.length > 1 ? 'Parte ' + (r + 1) + ' de ' + a.rounds.length + ' · ' : '') + 'Errores: ' + err + '</p><h3 class="cu-q">' + R0.t + '</h3>' +
+          '<ol class="cu-ord">' + R0.s.map(function (_, k) { return '<li class="empty"><b>' + (k + 1) + '</b><span>…</span></li>'; }).join('') + '</ol><p class="cu-hint">Tocá los pasos en el orden correcto:</p><div class="cu-fb bad" hidden></div>' +
+          '<div class="cu-pool">' + sh.map(function (s) { var gl = gloOne(s[0]); return '<button type="button" class="cu-step' + (gl ? ' has-img' : '') + '" data-k="' + s[1] + '">' + (gl ? vzMini(gl) : '') + '<span>' + s[0] + '</span></button>'; }).join('') + '</div>';
         g.querySelectorAll('.cu-step').forEach(function (b) {
           b.onclick = function () {
+            var fb = g.querySelector('.cu-fb');
             if (+b.dataset.k === done) {
-              var li = g.querySelectorAll('.cu-ord li')[done]; li.classList.remove('empty'); li.querySelector('span').textContent = b.textContent; b.remove(); done++;
-              if (done === R.s.length) { r++; setTimeout(function () { if (r < a.rounds.length) round(); else finish(body, id, penal(tot, err), 'Errores: ' + err + '.'); }, 600); }
-            } else { err++; sfx.error(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); g.querySelector('.cu-count').textContent = (a.rounds.length > 1 ? 'Parte ' + (r + 1) + ' de ' + a.rounds.length + ' · ' : '') + 'Errores: ' + err; }
+              var li = g.querySelectorAll('.cu-ord li')[done]; li.classList.remove('empty'); li.querySelector('span').textContent = b.textContent; b.remove(); done++; miss = 0; fb.hidden = true;
+              g.querySelectorAll('.cu-step.hint').forEach(function (h) { h.classList.remove('hint'); });
+              if (done === R0.s.length) { r++; setTimeout(function () { if (r < a.rounds.length) round(); else finish(body, id, penal(tot, err), 'Errores: ' + err + '.', rev); }, 600); }
+            } else {
+              err++; miss++; sfx.error(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+              if (miss === 1) rev.push(['Paso ' + (done + 1) + ' de «' + R0.t + '»', R0.s[done], null]);
+              g.querySelector('.cu-count').textContent = (a.rounds.length > 1 ? 'Parte ' + (r + 1) + ' de ' + a.rounds.length + ' · ' : '') + 'Errores: ' + err;
+              fb.hidden = false; fb.innerHTML = '<div><b>Todavía no va ese paso.</b> ' + (done ? 'Ya hiciste: «' + R0.s[done - 1] + '». ¿Qué pasa justo después?' : '¿Qué se hace primero de todo?') + (miss >= 2 ? ' Pista: mirá el paso que se ilumina.' : '') + '</div>';
+              if (miss >= 2) { var h = g.querySelector('.cu-step[data-k="' + done + '"]'); if (h) h.classList.add('hint'); }
+            }
           };
         });
       }
       round();
     }
+
+    /* ---- tarjetas para estudiar (imagen → nombre) ---- */
+    function runCards(body, a, id) {
+      var g = game(body, 'mini-cards'), deck = shuf(a.terms), first = {}, know = 0, n = deck.length, seen = 0;
+      function draw() {
+        if (!deck.length) return finish(body, id, Math.round(know * 100 / n), 'Supiste ' + know + ' de ' + n + ' a la primera.');
+        var gl = GLOI[deck[0]];
+        g.innerHTML = '<p class="cu-count">Quedan ' + deck.length + ' tarjetas · a la primera: ' + know + '</p><div class="cu-flip" tabindex="0" role="button" aria-label="Dar vuelta la tarjeta"><div class="cu-face front">' + vzImg(gl, true) + '<p>¿Qué es? Pensá la respuesta y tocá para dar vuelta.</p></div>' +
+          '<div class="cu-face back" hidden><b class="cu-fn">' + gl.n + '</b><p>' + gl.d + '</p><p class="vz-an">' + gl.a + '</p>' + vzCredit(gl) + '</div></div>' +
+          '<div class="btns cu-fbtn" hidden><button type="button" class="btn primary cu-yes">✅ La sabía</button><button type="button" class="btn cu-no">🔁 Repasarla después</button>' + sayBtn() + '</div>';
+        var f = g.querySelector('.cu-flip');
+        function flip() { if (!f.querySelector('.back').hidden) return; f.querySelector('.front p').hidden = true; f.querySelector('.back').hidden = false; f.classList.add('flipped'); g.querySelector('.cu-fbtn').hidden = false; }
+        f.onclick = function (e) { if (!e.target.closest('.ph-open')) flip(); }; f.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
+        g.querySelector('.cu-say').onclick = function () { speak(gl.n + '. ' + gl.d + ' ' + gl.a, this); };
+        g.querySelector('.cu-yes').onclick = function () { speakStop(); if (!first[gl.id]) know++; first[gl.id] = 1; deck.shift(); draw(); };
+        g.querySelector('.cu-no').onclick = function () { speakStop(); first[gl.id] = 1; deck.push(deck.shift()); draw(); };
+      }
+      draw();
+    }
+
+    /* ---- memotest: encontrá la imagen con su nombre ---- */
+    function runMemo(body, a, id) {
+      var g = game(body, 'mini-memo'), ts = shuf(a.terms).slice(0, 6), cards = [], open = [], pairs = 0, tries = 0, lock = false;
+      ts.forEach(function (t) { cards.push({ t: t, s: 'i' }); cards.push({ t: t, s: 'n' }); });
+      cards = shuf(cards);
+      g.innerHTML = '<p class="cu-count">Pares: 0 de ' + ts.length + ' · Intentos: 0</p><div class="cu-memo">' + cards.map(function (c, k) { var gl = GLOI[c.t]; return '<button type="button" class="cu-mc" data-k="' + k + '" aria-label="Carta ' + (k + 1) + '"><span class="cu-mback">?</span><span class="cu-mfront">' + (c.s === 'i' ? vzPic(gl, 1) : '<b>' + gl.n + '</b>') + '</span></button>'; }).join('') + '</div><div class="cu-fb ok" hidden></div>';
+      g.querySelectorAll('.cu-mc').forEach(function (b) {
+        b.onclick = function () {
+          if (lock || b.classList.contains('up')) return;
+          b.classList.add('up'); open.push(b);
+          if (open.length < 2) return;
+          tries++; var c1 = cards[+open[0].dataset.k], c2 = cards[+open[1].dataset.k];
+          if (c1.t === c2.t) {
+            pairs++; open.forEach(function (x) { x.classList.add('done'); }); open = [];
+            var gl = GLOI[c1.t], fb = g.querySelector('.cu-fb'); fb.hidden = false; fb.innerHTML = '<div><b>¡Par! ' + gl.n + ':</b> ' + gl.d + '</div>';
+            if (pairs === ts.length) setTimeout(function () { finish(body, id, Math.max(0, Math.min(100, 100 - (tries - ts.length) * 6)), 'Encontraste los ' + ts.length + ' pares en ' + tries + ' intentos.'); }, 900);
+          } else { lock = true; setTimeout(function () { open.forEach(function (x) { x.classList.remove('up'); }); open = []; lock = false; }, 1000); }
+          g.querySelector('.cu-count').textContent = 'Pares: ' + pairs + ' de ' + ts.length + ' · Intentos: ' + tries;
+        };
+      });
+    }
+
+    /* ---- guía para el docente del trimestre ---- */
+    function runGuide(body, a, id) {
+      var G = a.g || {}, T = CURSOS[a.cur].tri[a.ti];
+      body.innerHTML = '<div class="cu-read cu-guide">' +
+        '<p>Propuesta para organizar las clases del <b>' + T.t + '</b> con la app, siguiendo una secuencia de <b>apertura, desarrollo y cierre</b>. Es una sugerencia: adaptala al grupo.</p>' +
+        '<h3>Preguntas generadoras</h3><ul>' + (G.pg || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+        '<h3>Secuencia sugerida</h3><div class="cu-time">' +
+          '<div><b>Apertura · saberes previos</b><span>' + (G.ap || 'Mostrar una pieza real o una foto de la app y usar la rutina <b>Veo, pienso, me pregunto</b>. Anotar en el pizarrón las hipótesis del grupo para retomarlas al cierre.') + ' Cada lectura de la app empieza con «Antes de leer», que recupera lo que ya saben.</span></div>' +
+          '<div><b>Desarrollo · varias formas de aprender</b><span>' + (G.de || 'Lectura (también con audio, letra grande, ideas clave en lectura fácil e imágenes), manipulación real de piezas y juegos de la app en parejas.') + ' Proponer <b>tutoría entre pares</b>: quien ya sabe acompaña sin resolver por el otro, y se rotan los roles.</span></div>' +
+          '<div><b>Cierre · metacognición</b><span>' + (G.ci || 'Retomar las hipótesis de la apertura.') + ' Completar «Antes pensaba / Ahora pienso» y el titular de la lectura; cada juego termina con una autoevaluación que queda en <b>Mi carpeta</b>.</span></div></div>' +
+        '<h3>Evidencias de aprendizaje (evaluación auténtica)</h3><ul>' + (G.ev || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '<li>La <b>Evaluación del trimestre</b> de la app y la carpeta impresa como portafolio.</li></ul>' +
+        '<h3>Criterios compartidos con los estudiantes</h3><table class="res-table"><tr><th>Criterio</th><th>Logrado</th><th>En proceso</th><th>Necesita apoyo</th></tr>' + (G.cr || []).map(function (c) { return '<tr><td>' + c + '</td><td>Lo hace solo y lo explica</td><td>Lo hace con alguna ayuda</td><td>Todavía necesita la guía del docente o de un compañero</td></tr>'; }).join('') + '</table>' +
+        '<h3>Más de un camino para el mismo objetivo (DUA)</h3><ul><li><b>Para recibir la información:</b> texto, audio, imágenes reales, comparaciones, ideas clave en lectura fácil y la pieza real en la mano.</li><li><b>Para mostrar lo que aprendieron:</b> juegos, preguntas, explicación oral, fotos del armado con el celular, informe en Word o exposición en PowerPoint.</li><li><b>Para engancharse:</b> desafíos con nota y estrellas, trabajo en parejas, elegir el orden de las actividades y volver a intentar sin castigo.</li></ul>' +
+        '<p class="res-note">Ideas de: Ausubel (saberes previos y organizadores), Bruner (de lo concreto a la imagen y al símbolo), Vygotsky (andamiaje y zona de desarrollo próximo), Anijovich (retroalimentación formativa y criterios compartidos), Perkins (rutinas de pensamiento) y el Diseño Universal para el Aprendizaje.</p></div>' +
+        '<div class="btns cu-end"><button type="button" class="btn" onclick="window.print()">🖨️ Imprimir la guía</button><button type="button" class="btn cu-back-btn">Volver al curso</button></div>';
+    }
+
+    /* ---- mi carpeta (portafolio) ---- */
+    function openFolio() {
+      speakStop(); view = 'folio';
+      var c = CURSOS[S.cur];
+      root.innerHTML = '<div class="cu-bar"><button type="button" class="btn cu-back-btn">← Volver a ' + c.tag + '</button><span class="cu-crumb">Mi carpeta</span></div>' +
+        '<article class="cu-act panel cu-folio"><h2>📁 Mi carpeta · ' + c.name + '</h2><p class="cu-sub">Tus notas, tus reflexiones y tus autoevaluaciones de cada trimestre. Escribí tu nombre e imprimila para entregarla como portafolio.</p>' +
+        '<label class="cu-name">Nombre y apellido ' + ta('folio-' + S.cur, 'nombre', 'Tu nombre', 1) + '</label>' +
+        c.tri.map(function (T) {
+          var ids = triIds(T), rows = ids.map(function (i) { var a = ACT[i], r = (S.refl || {})[i] || {}, b = S.best[i];
+            var txt = [r.prev ? '<b>Lo que sabía:</b> ' + esc(r.prev) : '', r.antes ? '<b>Antes pensaba:</b> ' + esc(r.antes) : '', r.ahora ? '<b>Ahora pienso:</b> ' + esc(r.ahora) : '', r.titular ? '<b>Titular:</b> ' + esc(r.titular) : '', r.auto ? '<b>Cómo me fue:</b> ' + AUTO[r.auto] : '', r.cost ? '<b>Lo que me costó:</b> ' + esc(r.cost) : ''].filter(Boolean).join('<br>');
+            return '<tr><td>' + a.t + '</td><td>' + (b == null ? '—' : a.k === 'read' ? 'Leída ✓' : b) + '</td><td>' + (txt || '<span class="cu-sub">—</span>') + '</td></tr>'; }).join('');
+          return '<h3>' + T.t + '</h3><table class="res-table cu-ftab"><tr><th>Actividad</th><th>Nota</th><th>Mis reflexiones</th></tr>' + rows + '</table>';
+        }).join('') +
+        '<div class="btns cu-end"><button type="button" class="btn primary" onclick="window.print()">🖨️ Imprimir mi carpeta</button><button type="button" class="btn cu-back-btn">Volver al curso</button></div></article>';
+      scrollTop();
+    }
+    function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    var AUTO = { a: '😀 Me salió fácil', b: '🙂 Con un poco de ayuda', c: '😕 Me costó' };
 
     /* nombrar partes (Windows) */
     var WIN_PARTS = [
@@ -8283,6 +8851,7 @@ body.lb-on { overflow: hidden; }
     root.addEventListener('click', function (e) {
       var c = e.target.closest('[data-cur]'), ac = e.target.closest('[data-act]'), bk = e.target.closest('.cu-back-btn'), lk = e.target.closest('[data-go]');
       if (c) { S.cur = c.dataset.cur; save(); renderHome(); return; }
+      if (e.target.closest('.cu-folio-btn')) { openFolio(); return; }
       var tb = e.target.closest('[data-tri]'); if (tb) { S.tri = S.tri || {}; S.tri[S.cur] = +tb.dataset.tri; save(); renderHome(); try { root.querySelector('.cu-tri').scrollIntoView({ block: 'start' }); } catch (_) {} return; }
       if (bk) { renderHome(); scrollTop(); return; }
       if (ac) { openAct(ac.dataset.act); return; }
