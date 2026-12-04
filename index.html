@@ -1395,7 +1395,7 @@ body.lb-on { overflow: hidden; }
 /* ===== Accesibilidad ===== */
 .a11y-skip { position: fixed; left: 12px; top: -60px; z-index: 9800; background: var(--ink); color: var(--surface); padding: 10px 16px; border-radius: 8px; font-weight: 700; }
 .a11y-skip:focus { top: 12px; }
-.a11y-fab { position: fixed; left: 16px; bottom: 16px; z-index: 9100; display: flex; gap: 8px; }
+.a11y-fab { position: fixed; left: 16px; bottom: 16px; z-index: 9450; display: flex; gap: 8px; }
 .a11y-fab button { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font: 700 14px var(--font-body); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.22); }
 .a11y-fab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .a11y-fab .a11y-open { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
@@ -1468,6 +1468,50 @@ html.a11y-big .btns { gap: 12px; }
 html.a11y-calm *, html.a11y-calm *::before, html.a11y-calm *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 /* sin reloj */
 html.a11y-noclock :is(.stat:has(.js-time), .stat:has(.w-time), .ch-stats span:has(.ch-time)) { display: none !important; }
+/* ===== Seguimiento: ingreso y panel docente ===== */
+body.sg-lock { overflow: hidden; }
+.sg-ov { position: fixed; inset: 0; z-index: 9400; background: var(--bg); overflow-y: auto; display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px 90px; box-sizing: border-box; }
+.sg-ov[hidden], .sg-page[hidden], .sg-menu[hidden], .sg-chip[hidden] { display: none !important; }
+.sg-box { width: min(420px, 100%); background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 22px 20px; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+.sg-brand { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; } .sg-brand svg { width: 40px; height: 40px; } .sg-brand h2 { margin: 0; font: 700 26px var(--font-display); }
+.sg-tabs { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+.sg-tabs button { min-height: 46px; border: 0; background: var(--surface); color: var(--ink); font: 700 15px var(--font-body); cursor: pointer; }
+.sg-tabs button[aria-selected="true"] { background: var(--ink); color: var(--surface); }
+.sg-f { display: grid; gap: 12px; } .sg-f[hidden] { display: none; }
+.sg-f label { display: grid; gap: 4px; font-weight: 700; } .sg-f label small { font-weight: 400; color: var(--muted); }
+.sg-f input, .sg-gf input, .sg-gf select { font: 17px var(--font-body); padding: 11px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); min-height: 48px; box-sizing: border-box; width: 100%; }
+.sg-f input:focus { border-color: var(--accent); outline: 3px solid var(--accent-soft); }
+.sg-pw { display: flex; gap: 6px; } .sg-eye { flex: 0 0 48px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; font-size: 18px; }
+.sg-go { min-height: 50px; font-size: 17px; justify-content: center; }
+.sg-help { font-size: 13.5px; color: var(--muted); margin: 0; }
+.sg-err { background: #fde8e6; color: #8f1d12; border-left: 4px solid var(--err); padding: 10px 12px; border-radius: 8px; margin: 12px 0 0; font-weight: 600; } .sg-err[hidden] { display: none; }
+.sg-alt { display: grid; gap: 8px; margin-top: 16px; text-align: center; } .sg-alt > span { color: var(--muted); font-size: 13px; } .sg-alt[hidden] { display: none; }
+.sg-google { justify-content: center; min-height: 48px; gap: 10px; } .sg-google svg { width: 20px; height: 20px; }
+.sg-alt small { color: var(--muted); }
+.sg-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font: 700 14px var(--font-body); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.22); max-width: 160px; }
+.sg-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sg-menu { position: fixed; z-index: 9550; width: 250px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.25); padding: 8px; display: grid; gap: 4px; }
+.sg-menu p { margin: 4px 6px 8px; font-size: 14px; } .sg-menu button { text-align: left; min-height: 44px; padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: 600 15px var(--font-body); cursor: pointer; } .sg-menu button:hover, .sg-menu button:focus-visible { background: var(--accent-soft); }
+.sg-page { position: fixed; inset: 0; z-index: 9300; background: var(--bg); overflow-y: auto; padding: 16px 16px 90px; box-sizing: border-box; }
+.sg-in { max-width: 1200px; margin: 0 auto; }
+.sg-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; } .sg-bar h2 { margin: 0; font: 700 24px var(--font-display); }
+.sg-new { padding: 14px; margin: 12px 0; } .sg-new h3 { margin: 0 0 8px; }
+.sg-gf { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 10px; align-items: end; } .sg-gf label { display: grid; gap: 4px; font-weight: 700; }
+.sg-gf .btn { min-height: 48px; justify-content: center; }
+.sg-g { cursor: default; } .sg-g .btns { margin-top: 8px; gap: 6px; }
+.sg-code { font: 700 15px var(--font-mono); background: var(--accent-soft); padding: 2px 6px; border-radius: 6px; letter-spacing: .04em; user-select: all; }
+.sg-on { color: var(--ok); }
+.sg-yr { padding: 12px 14px; margin-top: 16px; } .sg-yr summary { cursor: pointer; font-weight: 700; }
+.sg-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 10px; margin: 12px 0; }
+.sg-sum div { background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; } .sg-sum b { font: 700 24px var(--font-display); } .sg-sum span { color: var(--muted); font-size: 13px; }
+.sg-tools { align-items: center; gap: 8px; } .sg-flt { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; margin-right: auto; } .sg-flt input { width: 20px; height: 20px; }
+.sg-tw { overflow-x: auto; margin-top: 10px; } .sg-t { min-width: 760px; width: 100%; } .sg-t td, .sg-t th { vertical-align: middle; } .sg-t tr.sg-warn td { background: rgba(194,65,45,.07); }
+.sg-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: middle; } .sg-dot.g { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.25); } .sg-dot.y { background: #eab308; } .sg-dot.r { background: #dc2626; }
+.sg-bar2 { display: inline-block; width: 70px; height: 8px; border-radius: 9px; background: var(--line); overflow: hidden; vertical-align: middle; } .sg-bar2 i { display: block; height: 100%; background: var(--ok); }
+.sg-tri { padding: 8px 12px; margin: 8px 0; } .sg-tri summary { cursor: pointer; padding: 4px 0; } .sg-acts { width: 100%; } @media (max-width: 640px) { .sg-acts tr { display: grid; grid-template-columns: 1fr auto; } .sg-acts th:nth-child(3) { display: none; } .sg-acts td:nth-child(3) { grid-column: 1 / -1; padding-top: 0; } .sg-acts td:nth-child(3):empty { display: none; } } .sg-acts tr.sg-pend td { color: var(--muted); }
+.sg-log { list-style: none; padding: 0; } .sg-log li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+@media print { .sg-ov, .sg-chip, .sg-menu { display: none !important; } .sg-page { position: static; overflow: visible; } }
+@media (max-width: 640px) { .sg-chip { padding: 8px 11px; max-width: 110px; } }
 </style>
 
 
@@ -8883,7 +8927,8 @@ html.a11y-noclock :is(.stat:has(.js-time), .stat:has(.w-time), .ch-stats span:ha
     var KEY = 'arma-tu-pc-cursos', S = { cur: 'c1', best: {} };
     try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw && raw.best) S = raw; } catch (_) {}
     if (!CURSOS[S.cur]) S.cur = 'c1';
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} if (window.cuOnSave) try { window.cuOnSave(S); } catch (_) {} }
+    function ev(o) { if (window.cuOnEvent) try { window.cuOnEvent(o); } catch (_) {} }
     function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
     function stars(n) { var s = n >= 90 ? 3 : n >= 70 ? 2 : n >= 50 ? 1 : 0; return '★★★'.slice(0, s) + '☆☆☆'.slice(0, 3 - s); }
     var KIND = { read: 'Lectura', mc: 'Preguntas', sort: 'Juego', order: 'Juego', label: 'Juego', widget: 'Herramienta y juego', cards: 'Tarjetas con imágenes', memo: 'Juego con imágenes', guide: 'Para el docente', tp: 'Práctica fuera de la app' };
@@ -8966,6 +9011,7 @@ html.a11y-noclock :is(.stat:has(.js-time), .stat:has(.w-time), .ch-stats span:ha
     function finish(body, id, score, extra, rev) {
       var prev = S.best[id];
       if (prev == null || score > prev) { S.best[id] = score; save(); }
+      ev({ t: 'act', id: id, n: score });
       if (score >= 60) sfx.win();
       var nx = findNext(id);
       var res = document.createElement('div'); res.className = 'cu-result';
@@ -9028,7 +9074,7 @@ html.a11y-noclock :is(.stat:has(.js-time), .stat:has(.w-time), .ch-stats span:ha
       var ks = body.querySelector('.cu-clave .cu-say'); if (ks) ks.onclick = function () { speak(C.k.map(function (x) { return plain(x); }).join('. '), this); };
       body.querySelector('.cu-big').onclick = function () { S.big = !S.big; save(); this.classList.toggle('on', S.big); this.setAttribute('aria-pressed', S.big); body.querySelector('.cu-read').classList.toggle('big', S.big); };
       body.querySelectorAll('[data-jump]').forEach(function (b) { b.onclick = function () { var t = document.getElementById(b.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
-      if (S.best[id] == null) { S.best[id] = 100; save(); }
+      if (S.best[id] == null) { S.best[id] = 100; save(); ev({ t: 'read', id: id }); }
     }
 
     /* ---- opción múltiple, con pista, imagen y voz ---- */
@@ -9213,7 +9259,7 @@ html.a11y-noclock :is(.stat:has(.js-time), .stat:has(.w-time), .ch-stats span:ha
       body.querySelectorAll('[data-cr]').forEach(function (c) { c.onchange = function () { r.crit[+c.dataset.cr] = c.checked; save(); }; });
       body.querySelector('.tp-done').onclick = function () {
         var d = cnt(), m = body.querySelector('.tp-msg'), b = this;
-        S.best[id] = 100; save(); sfx.win(); b.textContent = '✓ Entregado';
+        S.best[id] = 100; save(); ev({ t: 'tp', id: id, link: r.link || '' }); sfx.win(); b.textContent = '✓ Entregado';
         m.hidden = false;
         m.innerHTML = '🎉 <b>¡Entregado!</b> Quedó registrado en <b>Mi carpeta</b>. Compartí el enlace o el archivo con el docente.' + (d < a.steps.length ? ' Ojo: te ' + (a.steps.length - d === 1 ? 'falta tildar 1 paso' : 'faltan tildar ' + (a.steps.length - d) + ' pasos') + '; revisalos antes de entregar.' : '') + (r.link ? '' : ' Todavía no pegaste el enlace de tu trabajo.');
       };
@@ -9415,6 +9461,15 @@ html.a11y-noclock :is(.stat:has(.js-time), .stat:has(.w-time), .ch-stats span:ha
     }
     window.cuSync = function (name) { if (name === 'curso') from = null; syncBack(name); };
     window.cuClearFrom = function () { from = null; backBtn.hidden = true; };
+    window.cuState = {
+      get: function () { return S; },
+      replace: function (o) { S = { cur: o && CURSOS[o.cur] ? o.cur : S.cur, best: (o && o.best) || {}, tri: (o && o.tri) || {}, refl: (o && o.refl) || {}, big: S.big }; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} if (!view) renderHome(); },
+      setCur: function (k) { if (CURSOS[k]) { S.cur = k; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} if (!view) renderHome(); } },
+      meta: function (k) { return (CURSOS[k] || { tri: [] }).tri.map(function (T) { return { t: T.t, ids: triIds(T), ev: T.ev, prac: T.prac || [] }; }); },
+      act: function (id) { return ACT[id]; },
+      label: function () { var a = view && ACT[view]; return CURSOS[S.cur].tag + (a ? ' · ' + a.t : view === 'folio' ? ' · Mi carpeta' : view === 'prog' ? ' · Programa' : view === 'tools' ? ' · Caja de herramientas' : ' · ' + CURSOS[S.cur].tri[curTri()].t); },
+      home: function () { renderHome(); }
+    };
     window.cursoOpen = function (k) { if (CURSOS[k]) { S.cur = k; save(); } renderHome(); };
     window.cursoCards = function () {
       return '<div class="w-tiles cu-wcards">' + CU_ORDER.map(function (k) { var c = CURSOS[k], n = countOf(c);
@@ -9963,6 +10018,312 @@ html.a11y-noclock :is(.stat:has(.js-time), .stat:has(.w-time), .ch-stats span:ha
     addSay(); apply();
     /* al cambiar de pantalla se corta la lectura */
     window.addEventListener('hashchange', function () { if (readBtn.classList.contains('on')) hush(); });
+  })();
+  /* ---------- Seguimiento de alumnos (Firebase: cuentas + base de datos) ---------- */
+  /* CONFIGURACIÓN: pegá acá los datos de tu proyecto de Firebase y tu correo de Google de docente. */
+  var SEG_CONFIG = { apiKey: "AIzaSyCii488k6P-Cesyam2wPOrbjDMxR-Q6WwE", authDomain: "arma-tu-pc-f96ef.firebaseapp.com", projectId: "arma-tu-pc-f96ef", storageBucket: "arma-tu-pc-f96ef.firebasestorage.app", messagingSenderId: "192044963458", appId: "1:192044963458:web:685cf1fcf6dcde6ee1069b" }; /* ej.: { apiKey: "...", authDomain: "....firebaseapp.com", projectId: "...", appId: "..." } */
+  var SEG_DOCENTE = 'ldm9999@gmail.com'; /* ej.: 'tucorreo@gmail.com' (el que usás para entrar como docente) */
+  var SEG_SIN_CUENTA = false; /* true = deja usar la app sin iniciar sesión */
+  (function () {
+    var CFG = window.SEG_CONFIG_OVERRIDE || SEG_CONFIG, PROF = String(window.SEG_DOCENTE_OVERRIDE || SEG_DOCENTE).toLowerCase();
+    if (!CFG || !CFG.apiKey) return;
+    var DOM = 'usuarios.armatupc.ar', V = '10.14.1', OWNER = 'arma-tu-pc-cursos-dueño';
+    var fb = null, auth = null, db = null, me = null, prof = false, alu = null, uiShown = false;
+    var CN = { c1: '1.º año', c4: '4.º año', c5: '5.º año', au: '5.º Automotores' };
+    function el(h) { var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; }
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+    function now() { return fb.firestore.FieldValue.serverTimestamp(); }
+    function tdate(t) { return t && t.toDate ? t.toDate() : t instanceof Date ? t : null; }
+    function ago(t) { var d = tdate(t); if (!d) return 'nunca'; var m = Math.round((Date.now() - d) / 60000);
+      return m < 2 ? 'ahora' : m < 60 ? 'hace ' + m + ' min' : m < 1440 ? 'hace ' + Math.round(m / 60) + ' h' : 'hace ' + Math.round(m / 1440) + ' días'; }
+    function light(t) { var d = tdate(t); if (!d) return 'r'; var m = (Date.now() - d) / 60000; return m < 6 ? 'g' : m < 7 * 1440 ? 'y' : 'r'; }
+    function msg(e) { var c = (e && e.code) || '';
+      return /invalid-credential|wrong-password|user-not-found|invalid-email|invalid-login/.test(c) ? 'Usuario o contraseña incorrectos.'
+        : /email-already-in-use/.test(c) ? 'Ese usuario ya existe. Elegí otro (por ejemplo, agregale tu número de lista).'
+        : /weak-password/.test(c) ? 'La contraseña tiene que tener al menos 6 caracteres.'
+        : /network/.test(c) ? 'No hay conexión a internet. Probá de nuevo en un momento.'
+        : /too-many-requests/.test(c) ? 'Demasiados intentos. Esperá unos minutos y probá de nuevo.'
+        : /popup-closed|cancelled-popup/.test(c) ? 'Se cerró la ventana de Google antes de terminar.'
+        : /popup-blocked/.test(c) ? 'El navegador bloqueó la ventana de Google. Permití ventanas emergentes para este sitio.'
+        : /unauthorized-domain/.test(c) ? 'Este sitio todavía no está autorizado en Firebase (Authentication → Configuración → Dominios autorizados).'
+        : /operation-not-allowed/.test(c) ? 'Este modo de ingreso no está activado en Firebase (Authentication → Método de acceso).'
+        : /permission-denied/.test(c) ? 'No tenés permiso para esto. Revisá el código del curso o las reglas de Firestore.'
+        : 'No se pudo completar (' + (c || (e && e.message) || 'error') + ').'; }
+    function uname(u) { return String(u || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9._-]/g, ''); }
+
+    /* ---- cargar Firebase ---- */
+    function load(src) { return new Promise(function (ok, ko) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
+    var base = 'https://cdn.jsdelivr.net/npm/firebase@' + V + '/firebase-';
+    load(base + 'app-compat.js').then(function () { return Promise.all([load(base + 'auth-compat.js'), load(base + 'firestore-compat.js')]); })
+      .then(start, function () { offline('No se pudo conectar con el servidor del seguimiento. Podés usar la app igual: tu avance queda guardado en este dispositivo.'); });
+
+    /* ---- pantalla de ingreso ---- */
+    var ov = el('<div class="sg-ov" hidden><div class="sg-box" role="dialog" aria-modal="true" aria-labelledby="sg-t">' +
+      '<div class="sg-brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="4" fill="var(--accent)"/><rect x="14" y="14" width="12" height="12" rx="2" fill="var(--surface)"/></svg><h2 id="sg-t">Armá tu PC</h2></div>' +
+      '<div class="sg-tabs" role="tablist"><button type="button" role="tab" data-sgt="in" aria-selected="true">Ingresar</button><button type="button" role="tab" data-sgt="up" aria-selected="false">Crear mi cuenta</button></div>' +
+      '<form class="sg-f" data-f="in" novalidate><label>Usuario<input name="u" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>' +
+        '<label>Contraseña<span class="sg-pw"><input name="p" type="password" autocomplete="current-password" required><button type="button" class="sg-eye" aria-label="Mostrar la contraseña">👁</button></span></label>' +
+        '<button class="btn primary sg-go">Entrar</button><p class="sg-help">¿Te olvidaste la contraseña? Avisale a tu docente: te ayuda a crear una cuenta nueva sin perder lo que hiciste.</p></form>' +
+      '<form class="sg-f" data-f="up" novalidate hidden><label>Código del curso <small>(te lo da tu docente)</small><input name="c" autocapitalize="characters" spellcheck="false" required placeholder="Ej.: 4A-27-KQX"></label>' +
+        '<label>Nombre y apellido<input name="n" autocomplete="name" required></label>' +
+        '<label>Usuario <small>(letras y números, sin espacios; ej.: juan.perez)</small><input name="u" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>' +
+        '<label>Contraseña <small>(6 o más caracteres)</small><span class="sg-pw"><input name="p" type="password" autocomplete="new-password" required><button type="button" class="sg-eye" aria-label="Mostrar la contraseña">👁</button></span></label>' +
+        '<p class="sg-help">Solo se guarda tu nombre, tu curso y tu avance en la app. Lo ves vos y tu docente.</p><button class="btn primary sg-go">Crear mi cuenta</button></form>' +
+      '<form class="sg-f" data-f="code" novalidate hidden><p>Para terminar, escribí el <b>código de tu curso</b> y tu nombre.</p><label>Código del curso<input name="c" autocapitalize="characters" spellcheck="false" required></label><label>Nombre y apellido<input name="n" required></label><button class="btn primary sg-go">Listo</button><button type="button" class="btn sg-out">Salir</button></form>' +
+      '<p class="sg-err" role="alert" hidden></p>' +
+      '<div class="sg-alt"><span>o también</span><button type="button" class="btn sg-google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.4-.2-2.1H12v4h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-7.9z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.2a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.1-3.1A11 11 0 0 0 2.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Entrar con Google</button>' +
+        '<small>Docentes: entrá con Google.</small>' + (SEG_SIN_CUENTA ? '<button type="button" class="btn sg-skip">Usar sin cuenta</button>' : '') + '</div></div></div>');
+    document.body.appendChild(ov);
+    var errP = ov.querySelector('.sg-err');
+    function err(t) { errP.textContent = t || ''; errP.hidden = !t; }
+    function busy(f, on) { f.querySelectorAll('button, input').forEach(function (x) { x.disabled = on; }); }
+    function tab(t) { ov.querySelectorAll('[data-sgt]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.sgt === t)); });
+      ov.querySelectorAll('.sg-f').forEach(function (f) { f.hidden = f.dataset.f !== t; }); ov.querySelector('.sg-tabs').hidden = t === 'code'; ov.querySelector('.sg-alt').hidden = t === 'code'; err('');
+      var i = ov.querySelector('.sg-f[data-f="' + t + '"] input'); if (i) setTimeout(function () { try { i.focus(); } catch (_) {} }, 50); }
+    function showLogin(t) { ov.hidden = false; document.body.classList.add('sg-lock'); tab(t || 'in'); }
+    function hideLogin() { ov.hidden = true; document.body.classList.remove('sg-lock'); }
+    ov.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-sgt]'); if (t) tab(t.dataset.sgt);
+      var ey = e.target.closest('.sg-eye'); if (ey) { var i = ey.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password'; ey.setAttribute('aria-label', i.type === 'password' ? 'Mostrar la contraseña' : 'Ocultar la contraseña'); }
+      if (e.target.closest('.sg-google')) { err(''); auth.signInWithPopup(new fb.auth.GoogleAuthProvider()).catch(function (x) { err(msg(x)); }); }
+      if (e.target.closest('.sg-skip')) hideLogin();
+      if (e.target.closest('.sg-out')) auth.signOut();
+    });
+    ov.addEventListener('submit', function (e) {
+      e.preventDefault(); var f = e.target, d = {}; [].forEach.call(f.elements, function (x) { if (x.name) d[x.name] = x.value.trim(); }); err('');
+      if (f.dataset.f === 'in') {
+        var u = uname(d.u); if (!u || !d.p) return err('Escribí tu usuario y tu contraseña.');
+        busy(f, true); auth.signInWithEmailAndPassword(u.indexOf('@') > 0 ? u : u + '@' + DOM, f.elements.p.value).catch(function (x) { err(msg(x)); }).then(function () { busy(f, false); });
+      } else if (f.dataset.f === 'up') {
+        var u2 = uname(d.u), code = d.c.toUpperCase().replace(/\s/g, '');
+        if (!code || !d.n || !u2 || !f.elements.p.value) return err('Completá todos los datos.');
+        if (u2.length < 3) return err('El usuario tiene que tener al menos 3 letras o números.');
+        if (f.elements.p.value.length < 6) return err('La contraseña tiene que tener al menos 6 caracteres.');
+        busy(f, true);
+        grupo(code).then(function (g) { pendingReg = { code: code, g: g, n: d.n, u: u2 };
+          return auth.createUserWithEmailAndPassword(u2 + '@' + DOM, f.elements.p.value); })
+          .catch(function (x) { pendingReg = null; err(x && x.mine ? x.mine : msg(x)); }).then(function () { busy(f, false); });
+      } else if (f.dataset.f === 'code') {
+        var c2 = d.c.toUpperCase().replace(/\s/g, ''); if (!c2 || !d.n) return err('Completá el código y tu nombre.');
+        busy(f, true);
+        grupo(c2).then(function (g) { return inscribir(me, c2, g, d.n, (me.email || '').split('@')[0]); })
+          .catch(function (x) { err(x && x.mine ? x.mine : msg(x)); }).then(function () { busy(f, false); });
+      }
+    });
+    var pendingReg = null;
+    function grupo(code) {
+      return db.collection('grupos').doc(code).get().then(function (s) {
+        if (!s.exists) throw { mine: 'Ese código de curso no existe. Revisalo con tu docente.' };
+        if (!s.data().abierto) throw { mine: 'La inscripción de ese curso está cerrada. Avisale a tu docente.' };
+        return s.data(); }, function () { throw { mine: 'No se pudo revisar el código. Revisá la conexión.' }; });
+    }
+    function inscribir(u, code, g, nombre, usuario) {
+      var d = { nombre: nombre, usuario: usuario, grupo: code, cur: g.cur, div: g.div || '', anio: g.anio || '', creado: now(), ultimo: now(), viendo: 'Recién inscripto', best: {}, refl: {}, tri: {} };
+      return db.collection('alumnos').doc(u.uid).set(d).then(function () { return u.updateProfile ? u.updateProfile({ displayName: nombre }).catch(function () {}) : 0; })
+        .then(function () { return enter(u); });
+    }
+
+    /* ---- usuario en la barra flotante ---- */
+    var chip = el('<button type="button" class="sg-chip" aria-haspopup="menu" hidden><b aria-hidden="true">👤</b><span></span></button>');
+    var menu = el('<div class="sg-menu" role="menu" hidden></div>');
+    function mountChip() { var f = document.querySelector('.a11y-fab'); (f || document.body).appendChild(chip); document.body.appendChild(menu); }
+    mountChip();
+    chip.onclick = function () { menu.hidden = !menu.hidden; if (!menu.hidden) { var r = chip.getBoundingClientRect(); menu.style.left = Math.max(8, Math.min(r.left, innerWidth - 260)) + 'px'; menu.style.bottom = (innerHeight - r.top + 8) + 'px'; } };
+    document.addEventListener('click', function (e) { if (!menu.hidden && !e.target.closest('.sg-menu, .sg-chip')) menu.hidden = true; });
+    function paintChip() {
+      chip.hidden = !me; if (!me) return;
+      var name = prof ? 'Docente' : (alu && alu.nombre) || me.displayName || 'Mi cuenta';
+      chip.querySelector('span').textContent = name.split(' ')[0];
+      chip.title = (prof ? 'Docente: ' : '') + name + (alu ? ' · ' + CN[alu.cur] + ' ' + alu.div : '');
+      menu.innerHTML = '<p class="sg-who"><b>' + esc(name) + '</b>' + (alu ? '<br>' + esc(CN[alu.cur] + ' ' + alu.div + ' · usuario: ' + alu.usuario) : prof ? '<br>' + esc(me.email) : '') + '</p>' +
+        (prof ? '<button type="button" role="menuitem" data-m="panel">📊 Seguimiento de alumnos</button>' : '') +
+        (alu ? '<button type="button" role="menuitem" data-m="yo">📈 Mi avance</button>' : '') +
+        '<button type="button" role="menuitem" data-m="out">🚪 Cerrar sesión</button>';
+    }
+    menu.addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (!b) return; menu.hidden = true;
+      if (b.dataset.m === 'out') { flush(); auth.signOut(); }
+      if (b.dataset.m === 'panel') openPanel();
+      if (b.dataset.m === 'yo') openSelf(); });
+
+    /* ---- sincronizar el avance del alumno ---- */
+    var dirty = false, tSave = null, lastAct = Date.now(), lastSeen = 0, cu = window.cuState;
+    ['pointerdown', 'keydown', 'scroll'].forEach(function (t) { document.addEventListener(t, function () { lastAct = Date.now(); }, { passive: true, capture: true }); });
+    function viendo() { var h = (location.hash || '').slice(1), tb = document.querySelector('.wrap .tab[aria-selected="true"]:not([hidden])');
+      if (!document.getElementById('welcome').hidden) return 'Pantalla de inicio';
+      if (h === 'curso' || !h) return cu ? cu.label() : 'Mi curso';
+      var g = document.querySelector('.nav-main [aria-current="true"]'); return (g ? g.textContent.trim() + ' · ' : '') + (tb ? tb.textContent.replace(/\s+/g, ' ').trim() : h); }
+    function push(extra) {
+      if (!me || prof || !alu) return Promise.resolve();
+      var S = cu.get(), d = { best: S.best || {}, refl: S.refl || {}, tri: S.tri || {}, ultimo: now(), viendo: viendo() };
+      for (var k in extra || {}) d[k] = extra[k];
+      dirty = false; lastSeen = Date.now();
+      return db.collection('alumnos').doc(me.uid).update(d).catch(function () { dirty = true; });
+    }
+    function flush() { if (dirty) { clearTimeout(tSave); push(); } }
+    window.cuOnSave = function () { if (!alu) return; dirty = true; clearTimeout(tSave); tSave = setTimeout(push, 4000); };
+    window.cuOnEvent = function (o) {
+      if (!alu) return; var a = cu.act(o.id) || {};
+      db.collection('alumnos').doc(me.uid).collection('log').add({ t: o.t, id: o.id, tit: a.t || o.id, n: o.n == null ? null : o.n, link: o.link || null, f: now() }).catch(function () {});
+      clearTimeout(tSave); tSave = setTimeout(push, 800);
+    };
+    setInterval(function () { if (alu && document.visibilityState === 'visible' && Date.now() - lastAct < 180000 && Date.now() - lastSeen > 150000) push(); }, 30000);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); else if (alu && Date.now() - lastSeen > 60000) push(); });
+    window.addEventListener('pagehide', flush);
+    window.addEventListener('hashchange', function () { if (alu && Date.now() - lastSeen > 20000) setTimeout(push, 1500); });
+
+    function enter(u) {
+      return db.collection('alumnos').doc(u.uid).get().then(function (s) {
+        if (!s.exists) { if (pendingReg) { var p = pendingReg; pendingReg = null; return inscribir(u, p.code, p.g, p.n, p.u); } alu = null; paintChip(); showLogin('code'); return; }
+        alu = s.data();
+        var owner = null; try { owner = localStorage.getItem(OWNER); } catch (_) {}
+        if (cu) {
+          if (owner === u.uid) { var L = cu.get(), R = alu.best || {}, B = {}, k; for (k in L.best || {}) B[k] = L.best[k]; for (k in R) if (B[k] == null || R[k] > B[k]) B[k] = R[k];
+            var F = {}; for (k in alu.refl || {}) F[k] = alu.refl[k]; for (k in L.refl || {}) F[k] = Object.assign({}, F[k] || {}, L.refl[k]);
+            cu.replace({ cur: alu.cur, best: B, refl: F, tri: L.tri || alu.tri });
+          } else cu.replace({ cur: alu.cur, best: alu.best, refl: alu.refl, tri: alu.tri });
+        }
+        try { localStorage.setItem(OWNER, u.uid); } catch (_) {}
+        hideLogin(); paintChip(); push();
+        if (window.a11ySay && window.A11Y && A11Y.tap) a11ySay('Hola, ' + alu.nombre.split(' ')[0] + '.');
+      }).catch(function (x) { err(msg(x)); showLogin('in'); });
+    }
+    function start() {
+      fb = window.firebase; try { fb.initializeApp(CFG); } catch (_) {}
+      auth = fb.auth(); db = fb.firestore();
+      try { auth.setPersistence(fb.auth.Auth.Persistence.LOCAL); } catch (_) {}
+      auth.onAuthStateChanged(function (u) {
+        me = u; alu = null; prof = !!(u && PROF && (u.email || '').toLowerCase() === PROF);
+        if (!u) { closePage(); paintChip();
+          var owner = null; try { owner = localStorage.getItem(OWNER); } catch (_) {}
+          if (owner && cu) { cu.replace({}); try { localStorage.removeItem(OWNER); } catch (_) {} }
+          if (!SEG_SIN_CUENTA || !uiShown) showLogin('in'); uiShown = true; return; }
+        uiShown = true;
+        if (prof) { hideLogin(); paintChip(); return; }
+        enter(u);
+      });
+    }
+    function offline(t) { hideLogin(); if (window.a11ySay) {} var x = el('<div class="a11y-toast" role="status">' + esc(t) + '</div>'); document.body.appendChild(x); setTimeout(function () { x.remove(); }, 6000); }
+
+    /* ---- cálculo del avance ---- */
+    function stats(a) {
+      var M = cu.meta(a.cur), b = a.best || {}, all = 0, done = 0, evs = [], tps = 0, tpn = 0, per = [];
+      M.forEach(function (T) { var d = 0; T.ids.forEach(function (i) { if (b[i] != null) d++; }); all += T.ids.length; done += d;
+        if (b[T.ev] != null) evs.push(b[T.ev]); T.prac.forEach(function (p) { tpn++; if (b[p] != null) tps++; });
+        per.push([d, T.ids.length, b[T.ev]]); });
+      var sc = []; for (var k in b) { var A = cu.act(k); if (A && A.k !== 'read' && A.k !== 'tp' && A.k !== 'guide') sc.push(b[k]); }
+      return { pct: all ? Math.round(done * 100 / all) : 0, done: done, all: all, per: per, ev: evs.length ? Math.round(evs.reduce(function (x, y) { return x + y; }, 0) / evs.length) : null,
+        prom: sc.length ? Math.round(sc.reduce(function (x, y) { return x + y; }, 0) / sc.length) : null, tps: tps, tpn: tpn };
+    }
+
+    /* ---- página de seguimiento (docente) y «mi avance» (alumno) ---- */
+    var page = el('<div class="sg-page" hidden><div class="sg-in"></div></div>'); document.body.appendChild(page);
+    var pin = page.querySelector('.sg-in'), unsub = null, G = {}, curG = null, rows = {};
+    function closePage() { page.hidden = true; document.body.classList.remove('sg-lock'); if (unsub) { unsub(); unsub = null; } }
+    function openPage(h) { pin.dataset.back = ''; pin.innerHTML = h; page.hidden = false; document.body.classList.add('sg-lock'); page.scrollTop = 0; var f = pin.querySelector('h2'); if (f) { f.tabIndex = -1; f.focus(); } }
+    page.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePage(); });
+    function head(t, back) { return '<div class="sg-bar"><button type="button" class="btn sg-x">' + (back ? '← ' + back : '✕ Cerrar') + '</button><h2>' + t + '</h2></div>'; }
+    function openPanel() {
+      if (!prof) return;
+      openPage(head('📊 Seguimiento de alumnos') + '<p class="cu-sub">Creá un grupo por curso y división, pasales el código a tus alumnos y mirá su avance en vivo.</p>' +
+        '<section class="panel sg-new"><h3>➕ Nuevo grupo</h3><form class="sg-gf"><label>Materia<select name="cur">' + Object.keys(CN).map(function (k) { return '<option value="' + k + '">' + CN[k] + '</option>'; }).join('') + '</select></label>' +
+        '<label>División<input name="div" placeholder="Ej.: A, 1.ª, 2.ª" required></label><label>Año<input name="anio" type="number" value="' + new Date().getFullYear() + '" min="2024" max="2100" required></label><button class="btn primary">Crear grupo</button></form></section>' +
+        '<h3>Tus grupos</h3><div class="sg-groups"><p class="cu-sub">Cargando…</p></div>' +
+        '<details class="panel sg-yr"><summary>🔄 Cambio de año (ciclo lectivo nuevo)</summary><ol><li>Abrí cada grupo del año que termina y tocá <b>Descargar planilla</b> para guardar las notas.</li><li>Tocá <b>Borrar grupo y alumnos</b>: se borra todo su avance de la base de datos.</li><li>Creá los grupos nuevos y pasá los códigos nuevos.</li></ol><p class="cu-sub">Las cuentas viejas de los alumnos no molestan; si querés, las borrás desde la consola de Firebase (Authentication → Usuarios).</p></details>');
+      loadGroups();
+      pin.querySelector('.sg-gf').onsubmit = function (e) {
+        e.preventDefault(); var f = e.target, cur = f.cur.value, div = f.div.value.trim(), anio = +f.anio.value; if (!div) return;
+        var L = 'ABCDEFGHJKLMNPQRSTUVWXYZ', rnd = ''; for (var i = 0; i < 3; i++) rnd += L[Math.floor(Math.random() * L.length)];
+        var code = ({ c1: '1', c4: '4', c5: '5', au: 'AU' }[cur]) + uname(div).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3) + '-' + String(anio).slice(2) + '-' + rnd;
+        db.collection('grupos').doc(code).set({ cur: cur, div: div, anio: anio, abierto: true, creado: now() }).then(function () { f.div.value = ''; loadGroups(); }, function (x) { alert(msg(x)); });
+      };
+    }
+    function loadGroups() {
+      db.collection('grupos').get().then(function (q) {
+        G = {}; q.forEach(function (d) { G[d.id] = d.data(); });
+        var ks = Object.keys(G).sort(function (a, b) { return (G[b].anio - G[a].anio) || a.localeCompare(b); }), box = pin.querySelector('.sg-groups'); if (!box) return;
+        box.innerHTML = ks.length ? '<div class="w-tiles">' + ks.map(function (k) { var g = G[k];
+          return '<div class="w-tile sg-g"><em>' + g.anio + '</em><strong>' + CN[g.cur] + ' ' + esc(g.div) + '</strong><span>Código: <code class="sg-code">' + k + '</code><br>Inscripción: ' + (g.abierto ? '<b class="sg-on">abierta</b>' : '<b>cerrada</b>') + '</span>' +
+            '<div class="btns"><button type="button" class="btn primary" data-g="' + k + '">Ver alumnos →</button><button type="button" class="btn" data-ab="' + k + '">' + (g.abierto ? 'Cerrar inscripción' : 'Abrir inscripción') + '</button></div></div>'; }).join('') + '</div>'
+          : '<p class="cu-sub">Todavía no hay grupos. Creá el primero arriba.</p>';
+      }, function (x) { var box = pin.querySelector('.sg-groups'); if (box) box.innerHTML = '<p class="sg-err">' + esc(msg(x)) + '</p>'; });
+    }
+    function openGroup(code) {
+      var g = G[code]; curG = code; rows = {};
+      openPage(head(CN[g.cur] + ' ' + esc(g.div) + ' · ' + g.anio, 'Grupos') +
+        '<p class="cu-sub">Código para inscribirse: <code class="sg-code">' + code + '</code> · Se actualiza solo, en vivo.</p>' +
+        '<div class="sg-sum"></div><div class="btns sg-tools"><label class="sg-flt"><input type="checkbox" class="sg-need"> Mostrar solo quienes necesitan ayuda</label><button type="button" class="btn sg-csv">⬇️ Descargar planilla (Excel)</button><button type="button" class="btn sg-del">🗑️ Borrar grupo y alumnos</button></div>' +
+        '<div class="sg-tw"><table class="res-table sg-t"><thead><tr><th></th><th>Alumno</th><th>Última vez</th><th>Está en…</th><th>Avance</th>' + cu.meta(g.cur).map(function (T, i) { return '<th>T' + (i + 1) + '</th>'; }).join('') + '<th>Evaluaciones</th><th>Prácticos</th><th></th></tr></thead><tbody><tr><td colspan="12">Cargando…</td></tr></tbody></table></div>' +
+        '<p class="cu-sub sg-legend"><b class="sg-dot g"></b> trabajando ahora · <b class="sg-dot y"></b> entró en los últimos 7 días · <b class="sg-dot r"></b> hace más de 7 días o nunca</p>');
+      if (unsub) unsub();
+      unsub = db.collection('alumnos').where('grupo', '==', code).onSnapshot(function (q) { rows = {}; q.forEach(function (d) { rows[d.id] = d.data(); }); paintGroup(); }, function (x) { pin.querySelector('tbody').innerHTML = '<tr><td colspan="12">' + esc(msg(x)) + '</td></tr>'; });
+      clearInterval(openGroup.t); openGroup.t = setInterval(function () { if (!page.hidden && curG && pin.querySelector('.sg-t')) paintGroup(); else clearInterval(openGroup.t); }, 60000);
+    }
+    function need(a, s) { return light(a.ultimo) === 'r' || (s.ev != null && s.ev < 60) || (s.prom != null && s.prom < 50); }
+    function paintGroup() {
+      var tb = pin.querySelector('.sg-t tbody'); if (!tb) return;
+      var ids = Object.keys(rows).sort(function (x, y) { return String(rows[x].nombre).localeCompare(rows[y].nombre); }), only = pin.querySelector('.sg-need').checked, n = { g: 0, y: 0, r: 0 }, tp = 0, tpn = 0, pc = 0;
+      var html = ids.map(function (id) { var a = rows[id], s = stats(a), l = light(a.ultimo); n[l]++; tp += s.tps; tpn += s.tpn; pc += s.pct;
+        if (only && !need(a, s)) return '';
+        return '<tr' + (need(a, s) ? ' class="sg-warn"' : '') + '><td><b class="sg-dot ' + l + '" title="' + { g: 'Trabajando ahora', y: 'Entró en los últimos 7 días', r: 'Hace más de 7 días o nunca' }[l] + '"></b></td><td><b>' + esc(a.nombre) + '</b><br><small>' + esc(a.usuario) + '</small></td><td>' + ago(a.ultimo) + '</td><td><small>' + (l === 'g' ? esc(a.viendo || '') : '—') + '</small></td>' +
+          '<td><span class="sg-bar2"><i style="width:' + s.pct + '%"></i></span> ' + s.pct + ' %</td>' + s.per.map(function (p) { return '<td>' + p[0] + '/' + p[1] + (p[2] != null ? '<br><small>Ev. ' + p[2] + '</small>' : '') + '</td>'; }).join('') +
+          '<td>' + (s.ev == null ? '—' : s.ev) + '</td><td>' + s.tps + '/' + s.tpn + '</td><td><button type="button" class="btn" data-al="' + id + '">Ver</button></td></tr>'; }).join('');
+      tb.innerHTML = html || '<tr><td colspan="12">' + (ids.length ? 'Nadie necesita ayuda ahora. 🎉' : 'Todavía no se inscribió nadie. Pasales el código <b>' + curG + '</b>.') + '</td></tr>';
+      pin.querySelector('.sg-sum').innerHTML = '<div><b>' + ids.length + '</b><span>alumnos</span></div><div><b>' + n.g + '</b><span>trabajando ahora</span></div><div><b>' + n.r + '</b><span>sin entrar hace +7 días</span></div><div><b>' + (ids.length ? Math.round(pc / ids.length) : 0) + ' %</b><span>avance promedio</span></div><div><b>' + tp + '/' + tpn + '</b><span>prácticos entregados</span></div>';
+    }
+    function csv() {
+      var g = G[curG], M = cu.meta(g.cur), H = ['Alumno', 'Usuario', 'Última vez', 'Avance %'].concat(M.map(function (T, i) { return 'T' + (i + 1) + ' hechas'; }), M.map(function (T, i) { return 'Evaluación T' + (i + 1); }), ['Promedio juegos', 'Prácticos entregados']);
+      var L = [H].concat(Object.keys(rows).sort(function (x, y) { return String(rows[x].nombre).localeCompare(rows[y].nombre); }).map(function (id) { var a = rows[id], s = stats(a), d = tdate(a.ultimo);
+        return [a.nombre, a.usuario, d ? d.toLocaleString('es-AR') : 'nunca', s.pct].concat(s.per.map(function (p) { return p[0] + ' de ' + p[1]; }), s.per.map(function (p) { return p[2] == null ? '' : p[2]; }), [s.prom == null ? '' : s.prom, s.tps + ' de ' + s.tpn]); }));
+      var txt = '﻿' + L.map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); return /[;"\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(';'); }).join('\r\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' })); a.download = 'seguimiento-' + curG + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+    }
+    function delGroup() {
+      var c = prompt('Esto borra el grupo ' + curG + ' y todo el avance de sus ' + Object.keys(rows).length + ' alumnos. No se puede deshacer.\nDescargá antes la planilla.\n\nPara confirmar, escribí el código del grupo:');
+      if (!c || c.trim().toUpperCase() !== curG) return;
+      if (unsub) { unsub(); unsub = null; }
+      var ids = Object.keys(rows);
+      Promise.all(ids.map(function (id) { return delAlu(id); })).then(function () { return db.collection('grupos').doc(curG).delete(); })
+        .then(function () { curG = null; openPanel(); }, function (x) { alert(msg(x)); });
+    }
+    function delAlu(id) {
+      var ref = db.collection('alumnos').doc(id);
+      return ref.collection('log').get().then(function (q) { var b = db.batch(), n = 0; q.forEach(function (d) { if (n++ < 450) b.delete(d.ref); }); return b.commit(); }).then(function () { return ref.delete(); });
+    }
+    /* detalle de un alumno */
+    function detail(a, id, logs, self) {
+      var M = cu.meta(a.cur), b = a.best || {}, r = a.refl || {}, s = stats(a);
+      return '<div class="sg-sum"><div><b>' + s.pct + ' %</b><span>avance del año</span></div><div><b>' + (s.ev == null ? '—' : s.ev) + '</b><span>promedio de evaluaciones</span></div><div><b>' + (s.prom == null ? '—' : s.prom) + '</b><span>promedio de juegos</span></div><div><b>' + s.tps + '/' + s.tpn + '</b><span>prácticos entregados</span></div><div><b>' + ago(a.ultimo) + '</b><span>última vez</span></div></div>' +
+        M.map(function (T) { var n = 0; T.ids.forEach(function (i) { if (b[i] != null) n++; });
+          return '<details class="panel sg-tri"' + (n ? ' open' : '') + '><summary><b>' + T.t + '</b> · ' + n + ' de ' + T.ids.length + ' hechas' + (b[T.ev] != null ? ' · Evaluación: ' + b[T.ev] : '') + '</summary><table class="res-table sg-acts"><tr><th>Actividad</th><th>Estado</th><th>Entrega o reflexión</th></tr>' +
+            T.ids.map(function (i) { var A = cu.act(i) || { t: i }, R = r[i] || {}, st = b[i] == null ? (A.k === 'tp' && R.steps && R.steps.filter(Boolean).length ? 'En proceso' : '—') : A.k === 'read' ? 'Leída ✓' : A.k === 'tp' ? 'Entregado ✓' : b[i];
+              var ex = [R.link ? '<a href="' + esc(/^https?:\/\//.test(R.link) ? R.link : '#') + '" target="_blank" rel="noopener">' + esc(R.link) + '</a>' : '', R.entrega ? esc(R.entrega) : '', R.cost ? '<i>Le costó:</i> ' + esc(R.cost) : '', R.ahora ? '<i>Ahora piensa:</i> ' + esc(R.ahora) : ''].filter(Boolean).join('<br>');
+              return '<tr class="' + (b[i] == null ? 'sg-pend' : '') + '"><td>' + (A.k === 'tp' ? '🛠️ ' : A.k === 'read' ? '📖 ' : A.ev ? '📝 ' : '🎮 ') + esc(A.t) + '</td><td>' + st + '</td><td><small>' + (ex || '') + '</small></td></tr>'; }).join('') + '</table></details>'; }).join('') +
+        '<h3>Últimos movimientos</h3>' + (logs.length ? '<ul class="sg-log">' + logs.map(function (l) { var d = tdate(l.f);
+          return '<li><small>' + (d ? d.toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '') + '</small> ' + ({ act: '🎮 Terminó', read: '📖 Leyó', tp: '🛠️ Entregó' }[l.t] || '•') + ' <b>' + esc(l.tit) + '</b>' + (l.n != null ? ' · nota ' + l.n : '') + '</li>'; }).join('') + '</ul>' : '<p class="cu-sub">Todavía no hay movimientos.</p>') +
+        (self ? '' : '<div class="btns cu-end"><button type="button" class="btn sg-delal" data-id="' + id + '">🗑️ Borrar este alumno</button></div>');
+    }
+    function logsOf(id) { return db.collection('alumnos').doc(id).collection('log').orderBy('f', 'desc').limit(40).get().then(function (q) { var L = []; q.forEach(function (d) { L.push(d.data()); }); return L; }, function () { return []; }); }
+    function openAlumno(id) {
+      var a = rows[id]; if (!a) return; var keep = unsub; unsub = null;
+      logsOf(id).then(function (L) { unsub = keep; openPage(head(esc(a.nombre) + ' <small>· ' + esc(a.usuario) + '</small>', 'Volver al grupo') + detail(a, id, L)); pin.dataset.back = 'g'; });
+    }
+    function openSelf() {
+      if (!alu) return;
+      var S = cu.get(), a = Object.assign({}, alu, { best: S.best, refl: S.refl });
+      logsOf(me.uid).then(function (L) { openPage(head('📈 Mi avance · ' + esc(alu.nombre)) + '<p class="cu-sub">Esto es lo mismo que ve tu docente. Te sirve para saber qué te falta.</p>' + detail(a, me.uid, L, true)); pin.dataset.back = ''; });
+    }
+    pin.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t.closest('.sg-x')) { if (pin.dataset.back === 'g' && curG) { pin.dataset.back = ''; openGroup(curG); } else if (curG && pin.querySelector('.sg-t')) { curG = null; openPanel(); } else closePage(); return; }
+      var g = t.closest('[data-g]'); if (g) { openGroup(g.dataset.g); return; }
+      var ab = t.closest('[data-ab]'); if (ab) { var k = ab.dataset.ab; db.collection('grupos').doc(k).update({ abierto: !G[k].abierto }).then(loadGroups, function (x) { alert(msg(x)); }); return; }
+      var al = t.closest('[data-al]'); if (al) { openAlumno(al.dataset.al); return; }
+      if (t.closest('.sg-csv')) { csv(); return; }
+      if (t.closest('.sg-del')) { delGroup(); return; }
+      var da = t.closest('.sg-delal'); if (da) { var a = rows[da.dataset.id]; if (a && confirm('¿Borrar a ' + a.nombre + ' y todo su avance? No se puede deshacer.')) delAlu(da.dataset.id).then(function () { pin.dataset.back = ''; openGroup(curG); }, function (x) { alert(msg(x)); }); }
+    });
+    pin.addEventListener('change', function (e) { if (e.target.closest('.sg-need')) paintGroup(); });
+    window.segDebug = { stats: stats };
   })();
 })();
 </script>
