@@ -1278,6 +1278,34 @@ body.lb-on { overflow: hidden; }
 .cu-col { margin-top: 18px; }
 .cu-col .cu-ejeh h3::before { margin-right: 6px; }
 .cu-col-h .cu-ejeh h3::before { content: "📖"; } .cu-col-j .cu-ejeh h3::before { content: "🎮"; } .cu-col-e .cu-ejeh h3::before { content: "📝"; }
+.cu-col-p .cu-ejeh h3::before { content: "🛠️"; }
+.cu-tile.k-tp { border-left: 4px solid #0f766e; }
+.cu-tp h3 { margin-top: 18px; }
+.tp-badge { background: var(--accent-soft); border-left: 4px solid var(--cc, var(--accent)); padding: 8px 12px; border-radius: 8px; }
+.tp-tools { display: grid; gap: 8px; }
+.tp-tool { border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); }
+.tp-tool summary { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; list-style: none; }
+.tp-tool summary::-webkit-details-marker { display: none; }
+.tp-ic { flex: 0 0 40px; width: 40px; height: 40px; color: var(--cc, var(--accent-text)); } .tp-ic svg { width: 100%; height: 100%; }
+.tp-tn { flex: 1; min-width: 0; display: grid; gap: 2px; } .tp-tn small { color: var(--muted); font-size: 13.5px; line-height: 1.35; }
+.tp-more { font: 600 12.5px var(--font-body); font-style: normal; color: var(--accent-text); white-space: nowrap; } .tp-more::after { content: " ▾"; }
+.tp-tool[open] .tp-more::after { content: " ▴"; } .tp-tool[open] summary { border-bottom: 1px solid var(--line); }
+.tp-how { padding: 4px 14px 12px; } .tp-how ol { padding-left: 20px; margin: 8px 0 12px; } .tp-how li { margin: 4px 0; }
+.tp-ia { background: var(--surface-2, var(--accent-soft)); border: 1.5px dashed var(--line); border-radius: 10px; padding: 10px 12px; }
+.tp-steps, .tp-crit { padding-left: 0; list-style: none; counter-reset: tps; }
+.tp-steps li, .tp-crit li { margin: 6px 0; }
+.tp-steps label, .tp-crit label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 8px; cursor: pointer; background: var(--surface); }
+.tp-steps li { counter-increment: tps; } .tp-steps label span::before { content: counter(tps) ". "; font-weight: 700; }
+.tp-steps input, .tp-crit input { width: 20px; height: 20px; flex: 0 0 20px; margin-top: 2px; accent-color: var(--accent-strong); }
+.tp-steps input:checked + span, .tp-crit input:checked + span { color: var(--muted); }
+.tp-steps input:checked + span { text-decoration: line-through; }
+.tp-prod { font-weight: 600; }
+.tp-ent { border: 2px solid var(--cc, var(--accent)); border-radius: 12px; padding: 4px 14px 12px; margin-top: 18px; } .tp-ent > div { margin-top: 8px; }
+.tp-msg { background: var(--accent-soft); padding: 10px 12px; border-radius: 8px; }
+.tp-how a.btn { display: inline-flex; align-items: center; text-decoration: none; border: 1.5px solid var(--accent-strong); color: var(--accent-text); font-weight: 600; padding: 8px 14px; border-radius: 10px; }
+@media (max-width: 640px) { .tp-tool summary { flex-wrap: wrap; } .tp-ic { flex-basis: 32px; width: 32px; height: 32px; } .tp-tn { flex-basis: calc(100% - 42px); } .tp-more { margin-left: 42px; } }
+.tp-used { margin: -2px 0 6px 12px; font-size: 12.5px; color: var(--muted); }
+@media print { .tp-tool .tp-how { display: block !important; } .tp-more, .tp-tool a.btn { display: none !important; } }
 .cu-ejet { font: 600 11.5px var(--font-body); color: var(--cc, var(--accent)); }
 .cu-tile.k-ev { border: 2px solid var(--cc, var(--accent)); background: var(--accent-soft); }
 @media (max-width: 640px) { .cu-tri button { padding: 9px 8px; } .cu-tri button strong { font-size: 14px; } .cu-tri button span { font-size: 11px; } .cu-trib { padding: 10px; } }
@@ -8461,6 +8489,181 @@ body.lb-on { overflow: hidden; }
       (P.art ? '<h3>Articulación</h3><p>' + P.art + '</p>' : '') +
       (P.bib.length ? '<h3>Bibliografía</h3><ul class="cu-bib">' + P.bib.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + '</section>';
   }
+  /* ---------- Prácticas fuera de la plataforma: herramientas y trabajos ---------- */
+  var TOOLS = {
+    word: { n: 'Word o Google Docs', ic: 'word', url: 'https://docs.google.com', what: 'Procesador de texto para informes, tablas y folletos. También sirve LibreOffice Writer (gratis).',
+      how: ['Abrí un documento en blanco (en Google Docs: docs.google.com → «En blanco»).', 'Escribí el título y aplicale un estilo «Título 1» para que quede ordenado.', 'Insertar → Tabla para ordenar datos; Insertar → Imagen para tus fotos.', 'Revisá la ortografía (F7 en Word) y guardá o compartí el enlace.'] },
+    ppt: { n: 'PowerPoint o Google Slides', ic: 'ppt', url: 'https://slides.google.com', what: 'Para presentaciones con diapositivas. También sirve LibreOffice Impress.',
+      how: ['Elegí un tema (diseño) sencillo y con buen contraste.', 'Una idea por diapositiva: título + pocas palabras + una imagen (regla 6 × 6).', 'Agregá transiciones suaves; evitá muchas animaciones.', 'Ensayá con F5 (o «Presentar») y cronometrá tu exposición.'] },
+    canva: { n: 'Canva', ic: 'pincel', url: 'https://www.canva.com', what: 'Diseño de afiches, infografías, líneas de tiempo y presentaciones con plantillas. Tiene versión gratuita para educación.',
+      how: ['Entrá con la cuenta de la escuela y buscá una plantilla («infografía», «línea de tiempo», «afiche»).', 'Cambiá textos y colores; arrastrá elementos e imágenes desde el panel izquierdo.', 'Mantené la letra grande y pocos colores.', 'Descargá en PDF o PNG, o compartí el enlace.'] },
+    gamma: { n: 'Gamma (presentaciones con IA)', ic: 'ppt', url: 'https://gamma.app', what: 'Genera un borrador de presentación a partir de un texto o un tema usando inteligencia artificial.',
+      how: ['Elegí «Crear nuevo» → «Generar» y escribí el tema con detalles (curso, cantidad de diapositivas, nivel).', 'Revisá el esquema antes de generar: sacá o agregá puntos.', 'Cuando esté hecha, controlá cada dato con tus apuntes o fuentes confiables y corregí.', 'Exportá a PowerPoint o PDF para terminarla y exponer.'] },
+    ia: { n: 'Asistente de IA (Gemini, Copilot, ChatGPT o Claude)', ic: 'alu', url: 'https://gemini.google.com', what: 'Sirve para pedir ideas, explicaciones, ejemplos o un primer borrador. No reemplaza tu trabajo: hay que revisar todo lo que dice.',
+      how: ['Usalo con la cuenta y las reglas de la escuela, y con el permiso del docente.', 'Escribí un pedido claro: qué querés, para quién y en qué formato («explicame para 1.er año…»).', 'Pedile que te diga sus fuentes y verificá los datos en tus apuntes o en sitios confiables.', 'No escribas datos personales. Contá en tu trabajo qué parte hiciste con IA.'] },
+    genially: { n: 'Genially', ic: 'ppt', url: 'https://genially.com', what: 'Presentaciones e infografías interactivas: botones, ventanas que se abren, juegos tipo escape room.',
+      how: ['Creá una cuenta y elegí una plantilla («Línea de tiempo», «Juego», «Infografía»).', 'Editá textos e imágenes; con «Interactividad» hacés que un elemento muestre una ventana o lleve a otra página.', 'Probá todo en «Vista previa».', 'Compartí el enlace con el docente.'] },
+    wordwall: { n: 'Wordwall', ic: 'kanban', url: 'https://wordwall.net', what: 'Crea juegos interactivos en minutos: une parejas, ordenar por grupo, ruleta, sopa de letras, cuestionario.',
+      how: ['Tocá «Crear actividad» y elegí la plantilla (por ejemplo «Ordenar por grupo»).', 'Escribí los grupos y los elementos (o las preguntas con sus respuestas).', 'Tocá «Hecho» y probá el juego.', 'Compartilo con el enlace para que jueguen tus compañeros.'] },
+    kahoot: { n: 'Kahoot! o Quizizz', ic: 'checklist', url: 'https://kahoot.com', what: 'Trivias en vivo para jugar con todo el curso desde los celulares.',
+      how: ['Creá un kahoot nuevo y escribí cada pregunta con 4 opciones; marcá la correcta.', 'Poné tiempo (20 s) e imágenes si ayudan.', 'Guardalo y probalo vos primero.', 'El docente lo proyecta y el curso se une con el PIN.'] },
+    sites: { n: 'Google Sites', ic: 'ventana', url: 'https://sites.google.com', what: 'Para hacer una página web gratis, sin programar, con varias páginas, imágenes, videos y botones.',
+      how: ['Entrá con la cuenta de la escuela → «+» (sitio en blanco).', 'Escribí el título y elegí un tema. A la derecha: «Insertar» (textos, imágenes, videos) y «Páginas» (secciones).', 'Agregá botones que lleven a otras páginas o a tus trabajos de Drive.', 'Tocá «Publicar», elegí la dirección y compartí el enlace.'] },
+    scratch: { n: 'Scratch', ic: 'robot', url: 'https://scratch.mit.edu', what: 'Programación con bloques para hacer juegos, animaciones y cuestionarios interactivos.',
+      how: ['Entrá a «Crear». A la izquierda están los bloques por colores; arrastralos al centro.', 'Empezá con «al presionar bandera verde»; usá «preguntar y esperar» y «si… entonces» para un cuestionario.', 'Con «variables» llevás el puntaje.', 'Guardá el proyecto (Archivo → Guardar en tu computadora o «Compartir» con cuenta).'] },
+    tinkercad: { n: 'Tinkercad Circuits', ic: 'multimetro', url: 'https://www.tinkercad.com', what: 'Simulador de circuitos: pilas, resistencias, LED, motores y un multímetro virtual. No se quema nada.',
+      how: ['Entrá con la cuenta de la escuela → «Circuitos» → «Crear nuevo circuito».', 'Arrastrá componentes desde la derecha; uní sus extremos haciendo clic para crear cables.', 'Tocá un componente para cambiar su valor (por ejemplo los ohms de la resistencia).', 'Agregá el multímetro, elegí V o A y tocá «Iniciar simulación».'] },
+    sheets: { n: 'Excel o Google Sheets', ic: 'checklist', url: 'https://sheets.google.com', what: 'Planillas de cálculo para tablas, fórmulas y gráficos.',
+      how: ['Escribí los títulos en la fila 1 y los datos debajo.', 'Las fórmulas empiezan con =. Ejemplos: =SUMA(B2:B8), =B2*1,3, =B2/(C2-D2).', 'Seleccioná la tabla → Insertar → Gráfico.', 'Dale formato (negrita en títulos, bordes) y compartí el archivo.'] },
+    drawio: { n: 'diagrams.net (draw.io)', ic: 'flujo', url: 'https://app.diagrams.net', what: 'Diagramas de flujo, esquemas y mapas conceptuales con formas y flechas. Gratis y sin cuenta.',
+      how: ['Elegí guardar en el dispositivo o en Drive y empezá un diagrama en blanco.', 'Arrastrá formas desde la izquierda (rectángulo = paso, rombo = decisión).', 'Para unir, pasá el mouse por una forma y arrastrá la flecha azul hasta la otra.', 'Archivo → Exportar como → PNG o PDF.'] },
+    camara: { n: 'Celular: cámara y CapCut', ic: 'camara', url: 'https://www.capcut.com', what: 'Para registrar fotos del trabajo en el taller y armar videos cortos con cortes, textos y música.',
+      how: ['Sacá fotos con buena luz y de cerca; anotá qué muestra cada una.', 'En CapCut: «Nuevo proyecto» → elegí los clips o fotos en orden.', 'Agregá textos que expliquen cada paso y recortá lo que sobre.', 'Exportá en 720p o 1080p y subilo a la carpeta del curso.'] },
+    cpuz: { n: 'CPU-Z o el Administrador de tareas', ic: 'cpu', url: 'https://www.cpuid.com/softwares/cpu-z.html', what: 'Muestran qué procesador, placa madre y memoria tiene una PC, sin abrirla.',
+      how: ['En Windows: Ctrl + Shift + Esc → pestaña «Rendimiento» (CPU, memoria, disco, GPU).', 'CPU-Z (con permiso del docente para instalarlo): pestañas CPU, Mainboard, Memory y SPD.', 'Anotá modelo, núcleos, frecuencia, cantidad y tipo de RAM.', 'Sacá capturas con Windows + Shift + S.'] },
+    disk: { n: 'CrystalDiskMark', ic: 'hdd', url: 'https://crystalmark.info', what: 'Mide la velocidad de lectura y escritura de un disco.',
+      how: ['Con permiso del docente, instalalo o usá la versión portable.', 'Elegí el disco (C:, pendrive, disco externo) y tocá «All».', 'Anotá la lectura y escritura secuencial (SEQ1M) en MB/s.', 'Repetí con otro disco para comparar.'] },
+    pcpp: { n: 'PCPartPicker y tiendas', ic: 'plata', url: 'https://pcpartpicker.com', what: 'Arma una lista de piezas y avisa si son compatibles (socket, RAM, potencia).',
+      how: ['Tocá «System Builder» y agregá procesador, placa, RAM, disco, video y fuente.', 'Mirá los avisos de compatibilidad y la potencia estimada.', 'Buscá los precios en tiendas argentinas y pasalos a una planilla.', 'Compará dos opciones y justificá cuál conviene.'] },
+    forms: { n: 'Google Forms', ic: 'checklist', url: 'https://forms.google.com', what: 'Formularios para encuestas, entrevistas y listas de verificación que se completan desde el celular.',
+      how: ['Creá un formulario en blanco y escribí el título.', 'Agregá preguntas: casillas (para checklist), opción múltiple, respuesta corta.', 'Marcá como obligatorias las importantes.', 'Tocá «Enviar» → enlace, y mirá las respuestas en la pestaña «Respuestas».'] },
+    mymaps: { n: 'Google My Maps', ic: 'taller', url: 'https://www.google.com/maps/d', what: 'Mapas propios con marcadores, colores y descripciones.',
+      how: ['Creá un mapa nuevo y ponele título.', 'Buscá cada lugar y tocá «Agregar al mapa», o usá el marcador.', 'Escribí en cada marcador qué hace ese lugar y elegí un color por rubro.', 'Compartí el mapa con el enlace.'] },
+    padlet: { n: 'Padlet', ic: 'kanban', url: 'https://padlet.com', what: 'Muro colaborativo para que todo el curso suba ideas, fotos y enlaces.',
+      how: ['El docente crea el muro y comparte el enlace.', 'Tocá «+» para agregar una publicación con texto, foto o enlace.', 'Poné tu nombre y un título claro.', 'Comentá con respeto los aportes de tus compañeros.'] }
+  };
+  function TP(t, tools, d, steps, prod, crit, plus) { return { k: 'tp', t: t, tools: tools, d: d, steps: steps, prod: prod, crit: crit, plus: plus }; }
+  var TPS = {
+    c1: [
+      [TP('Fotoinforme: mi PC por dentro', ['camara', 'word'], 'Registrá con fotos las partes internas de una PC del laboratorio y armá un informe con su nombre y su función.',
+          ['Con el docente, abrí el gabinete (desenchufado) y sacá una foto de cada pieza: placa madre, procesador con su cooler, RAM, disco, fuente y cables.', 'En Word o Docs armá una tabla de 3 columnas: Foto · Nombre · Para qué sirve.', 'Agregá una portada con título, nombre, curso y escuela.', 'Revisá la ortografía y guardalo en tu pendrive y en Drive.'],
+          'Informe en Word con tabla de al menos 6 piezas y sus fotos.', ['Las fotos son propias y se ven bien', 'Cada pieza tiene nombre técnico correcto', 'Explica la función con sus palabras', 'Tiene portada y ortografía revisada'], 'Agregá una fila con un periférico que tengas en tu casa.'),
+       TP('Creá un juego de periféricos', ['wordwall'], 'Hacé un juego para que tus compañeros clasifiquen periféricos de entrada, salida, entrada/salida y almacenamiento.',
+          ['En Wordwall elegí la plantilla «Ordenar por grupo».', 'Creá 4 grupos: Entrada, Salida, Entrada y salida, Almacenamiento.', 'Cargá al menos 12 periféricos (3 por grupo); podés agregar imágenes.', 'Probalo y compartí el enlace en el muro del curso.'],
+          'Enlace de tu juego de Wordwall.', ['Los 4 grupos están bien armados', 'No hay errores de clasificación', 'Funciona y se puede jugar'], 'Hacé una segunda versión con la plantilla «Une parejas» (periférico ↔ para qué sirve).'),
+       TP('Línea de tiempo de la computación', ['canva', 'genially'], 'Diseñá una línea de tiempo con 8 hitos, del ábaco a hoy.',
+          ['Elegí 8 hitos (podés usar la lectura «Historia: las generaciones de computadoras»).', 'En Canva buscá la plantilla «línea de tiempo» (o en Genially, «Timeline» para que sea interactiva).', 'Cada hito: año, nombre, una imagen y una frase.', 'Descargala en PDF o compartí el enlace.'],
+          'Línea de tiempo en PDF o enlace.', ['Los años están en orden y son correctos', 'Cada hito tiene imagen y explicación breve', 'Se lee bien (tamaño y colores)'], 'En Genially agregá un botón en cada hito que muestre una curiosidad.'),
+       TP('Ordená tu carpeta digital', ['word'], 'Practicá Windows organizando tus trabajos como un profesional.',
+          ['Con el Explorador (Windows + E) creá la carpeta «Informática 2026» y adentro «1er trimestre», «2º trimestre» y «3er trimestre».', 'Guardá cada trabajo con un nombre claro: «TP1_Fotoinforme_Apellido.docx».', 'Hacé una copia de seguridad en el pendrive y en Drive.', 'Sacá una captura de la estructura (Windows + Shift + S) y pegala en un documento.'],
+          'Captura de tu estructura de carpetas.', ['Carpetas bien nombradas y ordenadas', 'Archivos con nombres claros', 'Tiene copia de seguridad'], 'Comprimí la carpeta del trimestre en un .zip y comparala en tamaño con la original.')],
+      [TP('Informe técnico en Word', ['word'], 'Documentá lo que trabajaste en el taller con un informe bien presentado.',
+          ['Portada con título, nombre, curso, escuela y fecha.', 'Índice con los títulos (Referencias → Tabla de contenido, si usás estilos).', 'Desarrollo con títulos, texto justificado, una tabla de componentes e imágenes propias con ajuste de texto.', 'Encabezado con el nombre de la escuela y número de página; revisá con F7.'],
+          'Archivo .docx o enlace de Docs.', ['Usa títulos, tablas e imágenes', 'Diseño de página prolijo (márgenes, número de página)', 'Sin errores de ortografía', 'Entregado a tiempo en el pendrive o en Drive'], 'Exportalo a PDF y compará cómo se ve.'),
+       TP('Presentación con IA y revisión humana', ['gamma', 'ia', 'ppt'], 'Usá IA para un primer borrador y después mejoralo vos con lo aprendido en PowerPoint.',
+          ['En Gamma pedí: «Presentación de 6 diapositivas para 1.er año sobre las partes de la computadora».', 'Revisá cada dato con tus apuntes; marcá en rojo lo que estaba mal y corregilo.', 'Exportala a PowerPoint: aplicá la regla 6 × 6, poné tus fotos del taller y una transición suave.', 'Exponé en 3 minutos y contá qué cambiaste del borrador de la IA.'],
+          'Presentación final y una diapositiva final «Qué corregí de la IA».', ['Los datos son correctos', 'Respeta la regla 6 × 6 e incluye imágenes propias', 'Explica qué hizo la IA y qué hizo el alumno', 'Exposición clara'], 'Compará con una presentación hecha sin IA: ¿qué fue más rápido?, ¿cuál quedó mejor?'),
+       TP('Afiche de normas del laboratorio', ['canva', 'word'], 'Diseñá un afiche con las normas de seguridad e higiene de la sala de informática.',
+          ['Escribí 6 normas cortas (por ejemplo, «No comer cerca de las PC»).', 'En Canva (o Word con formas y WordArt) elegí un formato A4 o A3.', 'Usá un ícono por norma y letra grande.', 'Imprimilo para la sala o compartilo.'],
+          'Afiche en PDF o impreso.', ['Normas claras y correctas', 'Se lee de lejos', 'Diseño ordenado'], 'Votación en el curso: el afiche ganador se imprime para el laboratorio.'),
+       TP('Trivia de Word y PowerPoint', ['kahoot'], 'Prepará una trivia para jugar con el curso.',
+          ['Escribí 10 preguntas sobre Word y PowerPoint (atajos, pestañas, transición o animación).', 'Cargalas en Kahoot o Quizizz con 4 opciones cada una.', 'Agregá imágenes o capturas en algunas.', 'Jugala con el curso cuando el docente lo indique.'],
+          'Enlace de tu trivia.', ['Preguntas correctas y claras', 'Opciones bien pensadas', 'Se puede jugar sin errores'], 'Agregá una pregunta con una captura de pantalla para identificar un botón.')],
+      [TP('Campaña de seguridad digital', ['camara', 'canva'], 'Creá un video corto o un afiche para que otros chicos se cuiden en internet.',
+          ['Elegí un tema: contraseñas, engaños (phishing), ciberacoso o copias de seguridad.', 'Escribí un guion de 30 a 60 segundos con 3 consejos.', 'Grabalo con el celular y editalo en CapCut con textos (o hacé un afiche en Canva).', 'Compartilo con el curso.'],
+          'Video corto o afiche.', ['Consejos correctos y útiles', 'Mensaje claro y respetuoso', 'Sin datos personales de nadie'], 'Presentalo en un acto o en las redes de la escuela, con permiso.'),
+       TP('Mi primer juego en Scratch', ['scratch'], 'Programá un cuestionario sobre hardware y software.',
+          ['Elegí un personaje y un fondo.', 'Usá «preguntar y esperar» para 5 preguntas (por ejemplo «¿El teclado es hardware o software?»).', 'Con «si respuesta = … entonces» sumá puntos en una variable.', 'Al final, que el personaje diga el puntaje.'],
+          'Archivo .sb3 o enlace del proyecto.', ['El juego funciona de principio a fin', 'Las preguntas y respuestas son correctas', 'Lleva el puntaje'], 'Agregá sonidos y un cronómetro.'),
+       TP('La página web del curso', ['sites'], 'Armá en grupo una página web con todo lo que aprendieron en el año.',
+          ['En Google Sites creá un sitio con 4 páginas: Hardware, Windows, Word y PowerPoint.', 'En cada página poné una explicación corta, fotos propias y el enlace a un trabajo.', 'Agregá un botón que lleve a esta app «Armá tu PC».', 'Publicalo y compartí el enlace.'],
+          'Enlace del sitio publicado.', ['Tiene las 4 secciones', 'Explicaciones propias y correctas', 'Fotos e imágenes con permiso', 'Funciona en el celular'], 'Agregá una página con el juego de Scratch o la trivia del curso.')]
+    ],
+    c4: [
+      [TP('Ficha técnica de una PC real', ['cpuz', 'word'], 'Investigá con programas qué tiene adentro una PC del laboratorio, sin abrirla.',
+          ['Abrí el Administrador de tareas (Ctrl + Shift + Esc) → «Rendimiento».', 'Con permiso, usá CPU-Z: procesador, placa madre, RAM (tipo y cantidad).', 'Completá una ficha en Word: procesador, núcleos, frecuencia, RAM, disco, placa de video.', 'Clasificá cada dato: ¿es CPU, memoria o entrada/salida?'],
+          'Ficha técnica con capturas.', ['Datos completos y correctos', 'Capturas legibles', 'Relaciona cada dato con la estructura de la computadora'], 'Compará con la PC de tu casa o con un celular (Ajustes → Acerca del teléfono).'),
+       TP('Mapa conceptual de la computadora', ['drawio', 'canva'], 'Organizá en un mapa conceptual CPU, memoria, entrada/salida, buses y tipos de dispositivos.',
+          ['Escribí la palabra central «Computadora».', 'Conectá: CPU, Memoria (RAM, ROM, caché), Entrada/Salida y Bus (datos, direcciones, control).', 'Agregá ejemplos de cada tipo de dispositivo.', 'Exportalo como imagen o PDF.'],
+          'Mapa conceptual en PNG o PDF.', ['Conceptos correctos', 'Conectores con palabras que unen («se comunica por…»)', 'Ordenado y legible'], 'Hacé la versión interactiva en Genially, con ventanas que se abren.'),
+       TP('Conversor binario en planilla', ['sheets'], 'Hacé una planilla que convierta números a binario y verificá a mano.',
+          ['En la columna A escribí números del 0 al 20.', 'En B usá =DEC2BIN(A2) (en Sheets también existe DEC2BIN) y arrastrá hacia abajo.', 'En C calculá a mano 3 números con la tabla 128-64-32-16-8-4-2-1 y comprobá.', 'Agregá un gráfico de cuántos «1» tiene cada número (opcional).'],
+          'Planilla con la conversión.', ['Fórmulas bien usadas', 'Verificación manual correcta', 'Planilla con formato claro'], 'Programá el mismo conversor en Scratch.'),
+       TP('Experimento: temperatura y refrigeración', ['sheets', 'cpuz'], 'Medí cómo cambia la temperatura del procesador en reposo y con carga.',
+          ['Con permiso, usá HWiNFO o Core Temp para ver la temperatura del procesador.', 'Anotá la temperatura en reposo, a 1, 3 y 5 minutos con un video o un juego abierto.', 'Cargá los datos en una planilla y hacé un gráfico de líneas.', 'Explicá el resultado usando conducción, convección y refrigeración activa o pasiva.'],
+          'Planilla con gráfico y conclusión.', ['Mediciones ordenadas', 'Gráfico correcto', 'Conclusión con los conceptos del práctico 3'], 'Repetí la prueba con el gabinete abierto o con el cooler limpio y compará.')],
+      [TP('Circuito con LED en Tinkercad', ['tinkercad'], 'Calculá la resistencia de un LED, armá el circuito en el simulador y medí con el multímetro virtual.',
+          ['Calculá R para un LED rojo (2 V, 20 mA) con una pila de 9 V: R = (9 − 2) ÷ 0,02.', 'En Tinkercad Circuits armá pila de 9 V + resistencia + LED.', 'Medí la tensión en el LED (multímetro en V, en paralelo) y la corriente (en A, en serie).', 'Cambiá la resistencia por una menor y anotá qué pasa.'],
+          'Captura del circuito y tabla de mediciones.', ['Cálculo de R correcto', 'Multímetro bien conectado (paralelo y serie)', 'Explica qué pasó al cambiar R'], 'Agregá un segundo LED en paralelo y medí la corriente total.'),
+       TP('Placa madre etiquetada', ['camara', 'canva'], 'Sacá una foto de una placa madre real y señalá sus partes.',
+          ['Fotografiá una placa del taller de frente y con buena luz.', 'En Canva (o Google Drawings) poné la foto y agregá flechas y etiquetas: socket, DIMM, chipset, PCIe, SATA, M.2, 24 pines, EPS, panel I/O, pila CMOS.', 'Agregá una referencia con colores por función (energía, datos, expansión).', 'Exportá en PNG.'],
+          'Imagen etiquetada.', ['Al menos 10 partes bien señaladas', 'Etiquetas legibles', 'Referencia de colores clara'], 'Compará con la placa madre de la sección Historia de la app.'),
+       TP('Video tutorial: instalar una placa madre', ['camara'], 'Grabá un tutorial de 1 a 2 minutos explicando el montaje.',
+          ['Escribí el guion con los pasos del juego «Instalar una placa madre».', 'Grabá cada paso en el taller (con supervisión): estática, procesador, cooler, RAM, separadores, cables.', 'Editá en CapCut con textos que expliquen cada paso.', 'Subilo a la carpeta del curso.'],
+          'Video de 1 a 2 minutos.', ['Pasos en orden correcto', 'Muestra normas de seguridad', 'Explicación clara'], 'Sumá subtítulos para que se entienda sin sonido.')],
+      [TP('Comparativa de procesadores', ['sheets'], 'Compará 5 procesadores de distintas épocas en una planilla con gráfico.',
+          ['Elegí 5 procesadores (8088, Pentium, Core 2 Duo, Ryzen 5 y uno actual).', 'Columnas: año, núcleos, frecuencia, encapsulado (PGA, LGA, BGA), transistores aproximados.', 'Hacé un gráfico de barras de frecuencia o de núcleos.', 'Escribí 3 conclusiones.'],
+          'Planilla con tabla y gráfico.', ['Datos verificados en fuentes confiables', 'Gráfico adecuado', 'Conclusiones con los conceptos de la guía 6'], 'Pedile a una IA los datos y comprobá cuáles estaban mal.'),
+       TP('Animación del ciclo de instrucción', ['scratch', 'ppt'], 'Mostrá con una animación cómo el procesador busca, decodifica y ejecuta una instrucción.',
+          ['Dibujá (o elegí) objetos: memoria, unidad de control, registros y ALU.', 'En PowerPoint usá animaciones de trayectoria, o en Scratch hacé que un «dato» viaje entre las partes.', 'Representá la suma 2 + 3 paso a paso.', 'Agregá un texto que explique cada paso.'],
+          'Archivo de PowerPoint o proyecto de Scratch.', ['Pasos correctos y en orden', 'Se entiende sin explicación oral', 'Usa los nombres técnicos'], 'Mostrá la diferencia entre Von Neumann y Harvard en la animación.'),
+       TP('Presentación con IA: historia de los procesadores', ['gamma', 'ia'], 'Generá un borrador con IA y corregilo con fuentes confiables.',
+          ['Pedile a Gamma una presentación de 8 diapositivas sobre la historia de los procesadores desde 1971.', 'Verificá cada año y cada dato (Historia de la app, sitios de Intel y AMD).', 'Agregá una diapositiva sobre PGA, LGA y BGA con fotos propias del taller.', 'Exponé y contá qué errores encontraste en la IA.'],
+          'Presentación corregida.', ['Datos verificados', 'Incluye los encapsulados', 'Reflexión sobre el uso de la IA'], 'Armá una trivia en Kahoot con lo que presentaste.')]
+    ],
+    c5: [
+      [TP('¿Qué fuente necesita esta PC?', ['sheets'], 'Calculá la potencia y elegí la fuente adecuada para una PC.',
+          ['Listá los componentes con su consumo: procesador, placa de video, placa madre (≈ 50 W), RAM (≈ 5 W c/u), discos y ventiladores.', 'Sumá con =SUMA() y agregá 30 % de margen: =total*1,3.', 'Calculá la corriente en el riel de 12 V: =(procesador+video)/12.', 'Elegí una fuente real (potencia, 80 PLUS, conectores) y justificá.'],
+          'Planilla con el cálculo y la elección.', ['Consumos razonables', 'Fórmulas correctas', 'Fuente elegida justificada (potencia, certificación y conectores)'], 'Compará el precio de una 80 PLUS Bronze y una Gold con la misma potencia.'),
+       TP('Medí tensión y corriente en Tinkercad', ['tinkercad'], 'Simulá una fuente con cargas y medí como en el taller.',
+          ['Armá una fuente (o pila) de 12 V con dos resistencias en serie.', 'Medí la tensión en cada resistencia (V, en paralelo).', 'Medí la corriente del circuito (A, en serie).', 'Comprobá con la ley de Ohm y anotá la diferencia.'],
+          'Capturas y tabla de mediciones.', ['Mediciones bien hechas', 'Cálculos con la ley de Ohm', 'Explica serie y paralelo'], 'Medí una fuente real con el multímetro (con el docente) y compará con la tolerancia ATX.'),
+       TP('Infografía de los conectores de la fuente', ['canva'], 'Diseñá una infografía con cada conector de la fuente y a dónde va.',
+          ['Incluí: 24 pines, EPS 8 pines (CPU), PCIe 6+2 o 12V-2x6, SATA y Molex.', 'Para cada uno: dibujo o foto, cantidad de pines, tensiones y destino.', 'Usá el mismo color para cada conector y su destino.', 'Exportá en PDF o PNG.'],
+          'Infografía.', ['Conectores completos y correctos', 'Colores coherentes', 'Diseño claro'], 'Hacé la versión interactiva en Genially.'),
+       TP('Mapa de conectores externos', ['camara', 'drawio'], 'Fotografiá el panel trasero de una placa y explicá cada puerto.',
+          ['Sacá una foto del panel trasero (I/O) de una placa real.', 'En draw.io o Canva señalá cada puerto: USB-A, USB-C, HDMI, DisplayPort, RJ-45, audio.', 'Indicá qué bus usa cada uno (USB, PCIe, etc.).', 'Exportá la imagen.'],
+          'Imagen del panel con referencias.', ['Todos los puertos identificados', 'Bus correcto para cada uno', 'Legible'], 'Debate en el curso: ¿qué puertos van a desaparecer en 5 años?')],
+      [TP('Presupuesto de una PC compatible', ['pcpp', 'sheets'], 'Armá dos PC (una económica y una para diseño o juegos) con piezas compatibles.',
+          ['En PCPartPicker armá cada PC y revisá que no haya avisos de incompatibilidad.', 'Buscá precios en tiendas argentinas y pasalos a una planilla.', 'Controlá socket, tipo de RAM, potencia y conectores de la fuente.', 'Escribí por qué elegiste cada pieza.'],
+          'Planilla con las dos PC, precios y justificación.', ['Piezas compatibles', 'Precios reales y fuentes', 'Justificación técnica'], 'Presentalo como si fuera para un cliente del servicio técnico.'),
+       TP('Cuadro comparativo de memorias', ['word'], 'Compará RAM y ROM y las generaciones DDR3, DDR4 y DDR5.',
+          ['Armá una tabla: tipo, pines, tensión, velocidad, año, volatilidad, uso.', 'Agregá fotos propias de módulos del taller (marcá la muesca).', 'Explicá por qué no se pueden intercambiar.', 'Revisá ortografía y formato.'],
+          'Documento con el cuadro.', ['Datos correctos', 'Fotos con la muesca señalada', 'Explicación clara'], 'Medí la RAM de una PC con CPU-Z (pestaña SPD).'),
+       TP('Juego de repaso para el curso', ['wordwall', 'kahoot'], 'Creá un juego sobre placa madre, memorias y procesadores.',
+          ['Elegí Wordwall («Une parejas» o «Cuestionario») o Kahoot.', 'Cargá 12 preguntas o parejas (socket ↔ procesador, DIMM ↔ RAM…).', 'Probalo vos primero.', 'Jugalo con el curso antes de la evaluación.'],
+          'Enlace del juego.', ['Contenidos correctos', 'Variedad de temas', 'Funciona'], 'Intercambiá juegos con otro grupo y jugá el suyo.')],
+      [TP('¿Qué disco es más rápido?', ['disk', 'sheets'], 'Medí la velocidad de distintos discos y compará.',
+          ['Con permiso, usá CrystalDiskMark en un HDD, un SSD SATA, un NVMe (si hay) y un pendrive.', 'Anotá lectura y escritura secuencial (MB/s).', 'Hacé un gráfico de barras en la planilla.', 'Explicá las diferencias con lo aprendido (SATA, NVMe, PCIe).'],
+          'Planilla con resultados y conclusiones.', ['Mediciones ordenadas', 'Gráfico correcto', 'Conclusiones técnicas'], 'Calculá cuánto tarda cada disco en copiar una película de 4 GB.'),
+       TP('Guía ilustrada del BIOS/UEFI', ['camara', 'word'], 'Armá una guía con fotos para cambiar el orden de arranque.',
+          ['Con el docente, entrá al BIOS/UEFI de una PC del taller (Supr o F2 al encender).', 'Sacá fotos de la pantalla en cada paso: orden de arranque, modo SATA, Secure Boot.', 'Armá la guía en Word con una foto y una explicación por paso.', 'Agregá una tabla BIOS vs UEFI.'],
+          'Guía en Word o PDF.', ['Pasos claros y en orden', 'Fotos legibles', 'Tabla comparativa correcta'], 'Hacé la misma guía en video con CapCut.'),
+       TP('Sitio web «Servicio técnico»', ['sites'], 'Proyecto integrador: armá en grupo la página de un servicio técnico ficticio.',
+          ['Secciones: Servicios (instalación de RAM, discos, fuentes, placas de video), Presupuestos, Tutoriales y Contacto.', 'Usá tus fotos, videos y guías del año.', 'Agregá una tabla de precios hecha en Sheets (insertada desde Drive).', 'Publicalo y presentalo al curso.'],
+          'Enlace del sitio.', ['Contenido técnico correcto', 'Incluye trabajos propios', 'Navegación clara', 'Funciona en el celular'], 'Agregá un formulario de Google Forms para pedir turnos.')]
+    ],
+    au: [
+      [TP('Simulación de línea de montaje', ['sheets', 'camara'], 'Comprobá en el aula la diferencia entre producción artesanal y en serie.',
+          ['En grupos, fabriquen 10 «autos» de papel: primero cada uno arma uno entero (artesanal).', 'Después repártanse las tareas en línea (cada uno hace un paso).', 'Midan el tiempo de cada forma con el celular y cárguenlo en una planilla.', 'Hagan un gráfico y relacionen el resultado con Ford y Taylor.'],
+          'Planilla con tiempos, gráfico y conclusiones.', ['Tiempos bien registrados', 'Gráfico correcto', 'Relaciona con Fordismo y Taylorismo'], 'Prueben un tercer modo «justo a tiempo»: producir solo cuando llega un pedido.'),
+       TP('Línea de tiempo de la industria automotriz', ['genially', 'canva'], 'Diseñá una línea de tiempo interactiva desde 1908 hasta hoy.',
+          ['Incluí: Ford T, línea de montaje, Taylor, Toyota, robots, IKA en Córdoba y la automatización actual.', 'En Genially agregá en cada hito una ventana con una imagen y una explicación.', 'Sumá un hito de la industria argentina o de San Juan.', 'Compartí el enlace.'],
+          'Enlace de la línea de tiempo.', ['Hitos correctos y en orden', 'Interactiva', 'Incluye Argentina'], 'Agregá una pregunta de repaso al final.'),
+       TP('Presentación con IA: Fordismo vs Toyotismo', ['gamma', 'ia'], 'Generá un borrador con IA y transformalo en un análisis propio.',
+          ['Pedile a Gamma 6 diapositivas comparando Fordismo y Toyotismo.', 'Verificá los datos con los apuntes del eje 1.', 'Agregá un ejemplo real de un taller o autopartista de San Juan.', 'Exponé y contá qué agregaste vos.'],
+          'Presentación corregida.', ['Comparación correcta', 'Ejemplo local', 'Reflexión sobre la IA'], 'Debate: ¿qué modelo se usa en los talleres de tu barrio?')],
+      [TP('Planilla de costos de un taller', ['sheets'], 'Calculá costos y punto de equilibrio de un taller real o imaginario.',
+          ['Listá costos fijos (alquiler, sueldos, servicios) y sumalos.', 'Elegí un servicio (cambio de aceite) con su precio y su costo variable.', 'Calculá el punto de equilibrio: =fijos/(precio-variable).', 'Hacé una tabla de ganancia o pérdida para 50, 100 y 150 servicios con un gráfico.'],
+          'Planilla con fórmulas y gráfico.', ['Costos bien clasificados', 'Fórmula correcta', 'Interpreta el resultado'], 'Simulá qué pasa si sube el alquiler un 20 %.'),
+       TP('Diagrama de flujo de un service', ['drawio'], 'Representá el proceso de un service con un diagrama de flujo.',
+          ['Inicio: llega el cliente → recepción → diagnóstico.', 'Usá rombos para las decisiones («¿Acepta el presupuesto?»).', 'Incluí control de calidad y entrega.', 'Exportalo en PNG o PDF.'],
+          'Diagrama de flujo.', ['Símbolos correctos', 'Pasos completos', 'Decisiones bien planteadas'], 'Marcá en rojo dónde se podría aplicar kaizen.'),
+       TP('Checklist digital de control de calidad', ['forms'], 'Hacé un formulario para controlar una reparación desde el celular.',
+          ['Elegí un trabajo (cambio de pastillas de freno, service).', 'En Google Forms creá preguntas de casillas para cada control (torque, pérdidas, prueba).', 'Agregá una pregunta para la firma del técnico y la fecha.', 'Probalo con un compañero y mirá las respuestas.'],
+          'Enlace del formulario y una respuesta de prueba.', ['Controles completos', 'Fácil de usar', 'Relacionado con ISO e IATF 16949'], 'Convertí las respuestas en una planilla con estadísticas.')],
+      [TP('Mapa de pymes del automotor', ['mymaps'], 'Ubicá en un mapa talleres, gomerías, lubricentros y repuesteras de tu zona.',
+          ['Creá un mapa en Google My Maps.', 'Marcá al menos 10 lugares con un color por rubro.', 'En cada marcador escribí qué proceso productivo hacen.', 'Compartí el mapa y comentá qué rubro predomina.'],
+          'Enlace del mapa.', ['Al menos 10 lugares', 'Clasificados por rubro', 'Descripciones correctas'], 'Agregá dónde se entregan los residuos peligrosos (si existe).'),
+       TP('Entrevista a un trabajador del taller', ['forms', 'word'], 'Conocé cómo se trabaja de verdad en un taller de San Juan.',
+          ['Prepará 8 preguntas: proceso de trabajo, controles, EPP, residuos, habilitación.', 'Hacé la entrevista (con permiso) y grabá o anotá las respuestas.', 'Escribí un informe en Word comparando con la Unidad 3.', 'Incluí fotos si te lo permiten.'],
+          'Informe de la entrevista.', ['Preguntas pertinentes', 'Respuestas registradas con respeto', 'Comparación con la teoría'], 'Compartí las respuestas de todo el curso en un Padlet.'),
+       TP('Campaña de seguridad e higiene', ['canva', 'camara'], 'Diseñá un afiche o un video sobre EPP y residuos peligrosos.',
+          ['Elegí un tema: EPP o residuos (aceite, baterías, neumáticos).', 'Hacé un afiche en Canva o un video de 1 minuto con CapCut.', 'Nombrá la Ley 19.587 y un consejo práctico.', 'Compartilo en el taller de la escuela.'],
+          'Afiche o video.', ['Información correcta', 'Mensaje claro', 'Útil para el taller'], 'Armá el mapa de riesgos del taller de la escuela.')]
+    ]
+  };
+
   /* ---------- Cursos: estructura según los programas, por trimestre ---------- */
   function L(go, t, d, ex) { var o = { go: go, t: t, d: d }; if (ex) for (var k in ex) o[k] = ex[k]; return o; }
   var LK = {
@@ -8591,6 +8794,7 @@ body.lb-on { overflow: hidden; }
       var gid = 'gd-' + k + '-' + (ti + 1);
       ACT[gid] = { k: 'guide', cur: k, ti: ti, g: (GUIA[k] || [])[ti], t: 'Guía docente del ' + T.t, d: 'Preguntas generadoras, secuencia de clase, evidencias, criterios y DUA.' };
       T.guide = gid;
+      T.prac = ((TPS[k] || [])[ti] || []).map(function (tp, j) { var pid = 'tp-' + k + '-' + (ti + 1) + '-' + (j + 1); ACT[pid] = tp; return pid; });
     });
   })();
   var CU_ORDER = ['c1', 'c4', 'c5', 'au'];
@@ -8604,17 +8808,17 @@ body.lb-on { overflow: hidden; }
     function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} }
     function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
     function stars(n) { var s = n >= 90 ? 3 : n >= 70 ? 2 : n >= 50 ? 1 : 0; return '★★★'.slice(0, s) + '☆☆☆'.slice(0, 3 - s); }
-    var KIND = { read: 'Lectura', mc: 'Preguntas', sort: 'Juego', order: 'Juego', label: 'Juego', widget: 'Herramienta y juego', cards: 'Tarjetas con imágenes', memo: 'Juego con imágenes', guide: 'Para el docente' };
+    var KIND = { read: 'Lectura', mc: 'Preguntas', sort: 'Juego', order: 'Juego', label: 'Juego', widget: 'Herramienta y juego', cards: 'Tarjetas con imágenes', memo: 'Juego con imágenes', guide: 'Para el docente', tp: 'Práctica fuera de la app' };
     var view = null, from = null;
 
     function linkCat(it) { return it.hcat || /-intro$/.test(it.mag || '') ? 'h' : (it.go === 'evaluaciones' || it.go === 'integradora') ? 'e' : 'j'; }
-    function actCat(a) { return a.k === 'read' ? 'h' : a.k === 'mc' ? 'e' : a.k === 'guide' ? 'd' : 'j'; }
+    function actCat(a) { return a.k === 'read' ? 'h' : a.k === 'mc' ? 'e' : a.k === 'guide' ? 'd' : a.k === 'tp' ? 'p' : 'j'; }
     function itemTile(it, et) {
       var eje = et ? '<small class="cu-ejet">' + et + '</small>' : '';
       if (typeof it === 'string') {
         var a = ACT[it]; if (!a) return '';
-        var b = S.best[it], st = a.k === 'read' ? (b ? 'Leído ✓' : 'Leer →') : (b != null ? stars(b) + ' ' + b + ' · Repetir →' : a.ev ? 'Rendir →' : 'Jugar →');
-        return '<button type="button" class="w-tile cu-tile k-' + a.k + (a.ev ? ' k-ev' : '') + (a.k === 'read' ? '' : ' game') + (b != null ? ' done' : '') + '" data-act="' + it + '"><em>' + (a.ev ? 'Evaluación trimestral' : KIND[a.k]) + '</em>' + eje + '<strong>' + a.t + '</strong><span>' + a.d + '</span><b>' + st + '</b></button>';
+        var b = S.best[it], st = a.k === 'tp' ? (b != null ? 'Entregado ✓ · Ver →' : 'Ver la consigna →') : a.k === 'read' ? (b ? 'Leído ✓' : 'Leer →') : (b != null ? stars(b) + ' ' + b + ' · Repetir →' : a.ev ? 'Rendir →' : 'Jugar →');
+        return '<button type="button" class="w-tile cu-tile k-' + a.k + (a.ev ? ' k-ev' : '') + (a.k === 'read' || a.k === 'tp' ? '' : ' game') + (b != null ? ' done' : '') + '" data-act="' + it + '"><em>' + (a.ev ? 'Evaluación trimestral' : KIND[a.k]) + '</em>' + eje + '<strong>' + a.t + '</strong><span>' + a.d + '</span><b>' + st + '</b></button>';
       }
       var ex = '';
       ['hcat', 'evo', 'res', 'mag', 'replv', 'mode'].forEach(function (k) { if (it[k] != null) ex += ' data-' + k + '="' + it[k] + '"'; });
@@ -8635,18 +8839,19 @@ body.lb-on { overflow: hidden; }
       cols.e.unshift([T.ev, '']);
       (T.extra || []).forEach(function (x) { cols[actCat(ACT[x])].push([x, 'Todo el trimestre']); });
       cols.d = T.guide ? [[T.guide, '']] : [];
+      cols.p = (T.prac || []).map(function (x) { return [x, '🧰 ' + ACT[x].tools.map(function (t) { return TOOLS[t].n.split(' (')[0]; }).join(' · ')]; });
       return cols;
     }
-    function triIds(T) { var c = triCols(T), r = []; ['h', 'j', 'e'].forEach(function (k) { c[k].forEach(function (x) { if (typeof x[0] === 'string') r.push(x[0]); }); }); return r; }
+    function triIds(T) { var c = triCols(T), r = []; ['h', 'j', 'p', 'e'].forEach(function (k) { c[k].forEach(function (x) { if (typeof x[0] === 'string') r.push(x[0]); }); }); return r; }
     function countIds(ids) { var d = 0; ids.forEach(function (i) { if (S.best[i] != null) d++; }); return [d, ids.length]; }
     function countOf(c) { var ids = []; c.tri.forEach(function (T) { triIds(T).forEach(function (i) { if (ids.indexOf(i) < 0) ids.push(i); }); }); return countIds(ids); }
     function curTri() { S.tri = S.tri || {}; var t = S.tri[S.cur] || 0; return Math.min(t, CURSOS[S.cur].tri.length - 1); }
-    var COLS = [['h', 'Historia y explicaciones', 'Leé primero: cada lectura se puede escuchar, ver con imágenes y resumir en ideas clave.'], ['j', 'Juegos', 'Practicá lo que leíste: juegos nuevos, tarjetas y memotest con imágenes, y juegos de la app.'], ['e', 'Evaluaciones', 'Cuestionarios de cada tema, evaluación con imágenes y la evaluación del trimestre.'], ['d', 'Para el docente', 'Secuencia sugerida, preguntas generadoras, evidencias y criterios.']];
+    var COLS = [['h', 'Historia y explicaciones', 'Leé primero: cada lectura se puede escuchar, ver con imágenes y resumir en ideas clave.'], ['j', 'Juegos', 'Practicá lo que leíste: juegos nuevos, tarjetas y memotest con imágenes, y juegos de la app.'], ['p', 'Prácticas fuera de la plataforma', 'Trabajos para hacer con otras herramientas (Word, PowerPoint, Canva, IA, Scratch, Google Sites, Tinkercad…). Cada uno trae la consigna, cómo se usa la herramienta, el paso a paso y qué entregar.'], ['e', 'Evaluaciones', 'Cuestionarios de cada tema, evaluación con imágenes y la evaluación del trimestre.'], ['d', 'Para el docente', 'Secuencia sugerida, preguntas generadoras, evidencias y criterios.']];
     function renderHome() {
       speakStop(); view = null;
       var c = CURSOS[S.cur], cnt = countOf(c), ti = curTri(), T = c.tri[ti], cols = triCols(T), tc = countIds(triIds(T));
       root.innerHTML = '<nav class="cu-switch" aria-label="Cursos">' + CU_ORDER.map(function (k) { return '<button type="button" data-cur="' + k + '" class="' + (k === S.cur ? 'on' : '') + '" style="--cc:' + CURSOS[k].col + '">' + CURSOS[k].tag + '</button>'; }).join('') + '</nav>' +
-        '<header class="cu-head panel" style="--cc:' + c.col + '"><span class="label">' + c.esc + '</span><h2>' + c.name + '</h2><p class="cu-sub">' + c.sub + ' · Prof. Luis David Milla</p><p>' + c.intro + '</p><div class="btns cu-hbtn"><button type="button" class="btn cu-prog-btn">📋 Programa y cronograma</button><button type="button" class="btn cu-folio-btn">📁 Mi carpeta (portafolio)</button></div>' +
+        '<header class="cu-head panel" style="--cc:' + c.col + '"><span class="label">' + c.esc + '</span><h2>' + c.name + '</h2><p class="cu-sub">' + c.sub + ' · Prof. Luis David Milla</p><p>' + c.intro + '</p><div class="btns cu-hbtn"><button type="button" class="btn cu-prog-btn">📋 Programa y cronograma</button><button type="button" class="btn cu-folio-btn">📁 Mi carpeta (portafolio)</button><button type="button" class="btn cu-tools-btn">🧰 Caja de herramientas</button></div>' +
           '<div class="cu-prog"><i style="width:' + Math.round(cnt[1] ? cnt[0] * 100 / cnt[1] : 0) + '%"></i></div><p class="cu-sub">' + cnt[0] + ' de ' + cnt[1] + ' actividades hechas en el año</p></header>' +
         '<nav class="cu-tri" role="tablist" aria-label="Trimestres" style="--cc:' + c.col + '">' + c.tri.map(function (X, i) { var n = countIds(triIds(X)), evb = S.best[X.ev];
           return '<button type="button" role="tab" aria-selected="' + (i === ti) + '" class="' + (i === ti ? 'on' : '') + '" data-tri="' + i + '"><strong>' + X.t + '</strong><span>' + n[0] + ' de ' + n[1] + ' hechas' + (evb != null ? ' · Evaluación: ' + evb : '') + '</span></button>'; }).join('') + '</nav>' +
@@ -8672,6 +8877,7 @@ body.lb-on { overflow: hidden; }
       else if (a.k === 'cards') runCards(body, a, id);
       else if (a.k === 'memo') runMemo(body, a, id);
       else if (a.k === 'guide') runGuide(body, a, id);
+      else if (a.k === 'tp') runTP(body, a, id);
       else if (a.k === 'mc') runMC(body, a, id);
       else if (a.k === 'sort') runSort(body, a, id);
       else if (a.k === 'order') runOrder(body, a, id);
@@ -8891,6 +9097,51 @@ body.lb-on { overflow: hidden; }
         '<div class="btns cu-end"><button type="button" class="btn" onclick="window.print()">🖨️ Imprimir la guía</button><button type="button" class="btn cu-back-btn">Volver al curso</button></div>';
     }
 
+    /* ---- prácticas fuera de la plataforma ---- */
+    function toolCard(x, open) {
+      var T = TOOLS[x]; if (!T) return '';
+      return '<details class="tp-tool"' + (open ? ' open' : '') + '><summary><span class="tp-ic" aria-hidden="true">' + (ICO[T.ic] || '') + '</span><span class="tp-tn"><b>' + T.n + '</b><small>' + T.what + '</small></span><i class="tp-more">Cómo se usa</i></summary>' +
+        '<div class="tp-how"><ol>' + T.how.map(function (h) { return '<li>' + h + '</li>'; }).join('') + '</ol><a class="btn" href="' + T.url + '" target="_blank" rel="noopener">Abrir ' + T.n.split(' (')[0] + ' ↗</a></div></details>';
+    }
+    var IA_NOTE = '<p class="tp-ia">🤖 <b>Usá la IA con criterio:</b> es una ayuda para empezar, no la autora del trabajo. Usala con la cuenta de la escuela y con permiso, no escribas datos personales, <b>verificá cada dato</b> en tus apuntes o en fuentes confiables y contá qué parte hizo la IA y qué parte hiciste vos.</p>';
+    function runTP(body, a, id) {
+      var r = R(id); r.steps = r.steps || []; r.crit = r.crit || [];
+      var ia = a.tools.some(function (x) { return x === 'ia' || x === 'gamma'; }), nx = findNext(id);
+      body.innerHTML = '<div class="cu-read cu-tp">' +
+        '<p class="tp-badge">🛠️ Esta práctica se hace <b>fuera de la app</b>, con las herramientas de abajo. Acá tenés la consigna, cómo se usa cada herramienta, el paso a paso y dónde registrar tu entrega.</p>' +
+        '<h3>🧰 Herramientas</h3><p class="cu-sub">Tocá una herramienta para ver cómo se usa y abrirla en otra pestaña.</p><div class="tp-tools">' + a.tools.map(function (x, i) { return toolCard(x, i === 0); }).join('') + '</div>' +
+        (ia ? IA_NOTE : '') +
+        '<h3>✅ Paso a paso</h3><p class="cu-sub tp-cnt"></p><ol class="tp-steps">' + a.steps.map(function (st, i) { return '<li><label><input type="checkbox" data-st="' + i + '"' + (r.steps[i] ? ' checked' : '') + '><span>' + st + '</span></label></li>'; }).join('') + '</ol>' +
+        '<h3>📦 Qué entregás</h3><p class="tp-prod">' + a.prod + '</p>' +
+        '<h3>🔍 Revisá antes de entregar</h3><p class="cu-sub">Así te va a evaluar el docente. Tildá lo que ya cumple tu trabajo.</p><ul class="tp-crit">' + a.crit.map(function (c, i) { return '<li><label><input type="checkbox" data-cr="' + i + '"' + (r.crit[i] ? ' checked' : '') + '><span>' + c + '</span></label></li>'; }).join('') + '</ul>' +
+        '<h3>🚀 Para ir más allá</h3><p>' + a.plus + '</p>' +
+        '<section class="tp-ent"><h3>📤 Mi entrega</h3><div><b>Enlace de tu trabajo</b> (Drive, Canva, Wordwall, Scratch…) ' + ta(id, 'link', 'Pegá acá el enlace o escribí dónde lo guardaste (por ejemplo, «pendrive»)', 1) + '<small class="cu-saved" hidden>Guardado en tu carpeta ✓</small></div>' +
+          '<div><b>¿Qué hiciste y qué aprendiste?</b> ' + ta(id, 'entrega', 'Contá en pocas líneas cómo lo hiciste, qué te costó y qué aprendiste.', 3) + '<small class="cu-saved" hidden>Guardado en tu carpeta ✓</small></div></section>' +
+        '<p class="tp-msg" role="status" hidden></p></div>' +
+        '<div class="btns cu-end"><button type="button" class="btn primary tp-done">' + (S.best[id] != null ? '✓ Entregado' : 'Marcar como entregado') + '</button>' + (nx ? '<button type="button" class="btn" data-act="' + nx + '">Siguiente actividad →</button>' : '') + '<button type="button" class="btn" onclick="window.print()">🖨️ Imprimir la consigna</button><button type="button" class="btn cu-back-btn">Volver al curso</button></div>';
+      function cnt() { var d = 0; a.steps.forEach(function (_, i) { if (r.steps[i]) d++; }); body.querySelector('.tp-cnt').textContent = 'Tildá cada paso a medida que lo hacés: queda guardado. Hechos: ' + d + ' de ' + a.steps.length + '.'; return d; }
+      cnt();
+      body.querySelectorAll('[data-st]').forEach(function (c) { c.onchange = function () { r.steps[+c.dataset.st] = c.checked; save(); cnt(); }; });
+      body.querySelectorAll('[data-cr]').forEach(function (c) { c.onchange = function () { r.crit[+c.dataset.cr] = c.checked; save(); }; });
+      body.querySelector('.tp-done').onclick = function () {
+        var d = cnt(), m = body.querySelector('.tp-msg'), b = this;
+        S.best[id] = 100; save(); sfx.win(); b.textContent = '✓ Entregado';
+        m.hidden = false;
+        m.innerHTML = '🎉 <b>¡Entregado!</b> Quedó registrado en <b>Mi carpeta</b>. Compartí el enlace o el archivo con el docente.' + (d < a.steps.length ? ' Ojo: te ' + (a.steps.length - d === 1 ? 'falta tildar 1 paso' : 'faltan tildar ' + (a.steps.length - d) + ' pasos') + '; revisalos antes de entregar.' : '') + (r.link ? '' : ' Todavía no pegaste el enlace de tu trabajo.');
+      };
+    }
+    function openTools() {
+      speakStop(); view = 'tools';
+      var c = CURSOS[S.cur], used = {};
+      c.tri.forEach(function (T) { (T.prac || []).forEach(function (p) { ACT[p].tools.forEach(function (x) { (used[x] = used[x] || []).push(ACT[p].t); }); }); });
+      var keys = Object.keys(TOOLS).sort(function (x, y) { return (used[y] ? 1 : 0) - (used[x] ? 1 : 0); });
+      root.innerHTML = '<div class="cu-bar"><button type="button" class="btn cu-back-btn">← Volver a ' + c.tag + '</button><span class="cu-crumb">Caja de herramientas</span></div>' +
+        '<article class="cu-act panel cu-tp" style="--cc:' + c.col + '"><h2>🧰 Caja de herramientas</h2><p class="cu-sub">Programas y páginas para hacer las prácticas fuera de la app. Casi todas son gratuitas y se usan con la cuenta de la escuela. Tocá una para ver cómo se usa.</p>' + IA_NOTE +
+        '<div class="tp-tools">' + keys.map(function (x) { return toolCard(x) + (used[x] ? '<p class="tp-used">En ' + c.tag + ': ' + used[x].join(' · ') + '</p>' : ''); }).join('') + '</div>' +
+        '<div class="btns cu-end"><button type="button" class="btn cu-back-btn">Volver al curso</button></div></article>';
+      scrollTop();
+    }
+
     /* ---- mi carpeta (portafolio) ---- */
     function openFolio() {
       speakStop(); view = 'folio';
@@ -8900,8 +9151,8 @@ body.lb-on { overflow: hidden; }
         '<label class="cu-name">Nombre y apellido ' + ta('folio-' + S.cur, 'nombre', 'Tu nombre', 1) + '</label>' +
         c.tri.map(function (T) {
           var ids = triIds(T), rows = ids.map(function (i) { var a = ACT[i], r = (S.refl || {})[i] || {}, b = S.best[i];
-            var txt = [r.prev ? '<b>Lo que sabía:</b> ' + esc(r.prev) : '', r.antes ? '<b>Antes pensaba:</b> ' + esc(r.antes) : '', r.ahora ? '<b>Ahora pienso:</b> ' + esc(r.ahora) : '', r.titular ? '<b>Titular:</b> ' + esc(r.titular) : '', r.auto ? '<b>Cómo me fue:</b> ' + AUTO[r.auto] : '', r.cost ? '<b>Lo que me costó:</b> ' + esc(r.cost) : ''].filter(Boolean).join('<br>');
-            return '<tr><td>' + a.t + '</td><td>' + (b == null ? '—' : a.k === 'read' ? 'Leída ✓' : b) + '</td><td>' + (txt || '<span class="cu-sub">—</span>') + '</td></tr>'; }).join('');
+            var txt = [r.prev ? '<b>Lo que sabía:</b> ' + esc(r.prev) : '', r.antes ? '<b>Antes pensaba:</b> ' + esc(r.antes) : '', r.ahora ? '<b>Ahora pienso:</b> ' + esc(r.ahora) : '', r.titular ? '<b>Titular:</b> ' + esc(r.titular) : '', r.auto ? '<b>Cómo me fue:</b> ' + AUTO[r.auto] : '', r.cost ? '<b>Lo que me costó:</b> ' + esc(r.cost) : '', r.link ? '<b>Enlace de mi trabajo:</b> ' + esc(r.link) : '', r.entrega ? '<b>Mi entrega:</b> ' + esc(r.entrega) : ''].filter(Boolean).join('<br>');
+            return '<tr><td>' + a.t + '</td><td>' + (b == null ? (a.k === 'tp' && r.steps && r.steps.filter(Boolean).length ? 'En proceso' : '—') : a.k === 'read' ? 'Leída ✓' : a.k === 'tp' ? 'Entregado ✓' : b) + '</td><td>' + (txt || '<span class="cu-sub">—</span>') + '</td></tr>'; }).join('');
           return '<h3>' + T.t + '</h3><table class="res-table cu-ftab"><tr><th>Actividad</th><th>Nota</th><th>Mis reflexiones</th></tr>' + rows + '</table>';
         }).join('') +
         '<div class="btns cu-end"><button type="button" class="btn primary" onclick="window.print()">🖨️ Imprimir mi carpeta</button><button type="button" class="btn cu-back-btn">Volver al curso</button></div></article>';
@@ -9060,6 +9311,7 @@ body.lb-on { overflow: hidden; }
       if (c) { S.cur = c.dataset.cur; save(); renderHome(); return; }
       if (e.target.closest('.cu-folio-btn')) { openFolio(); return; }
       if (e.target.closest('.cu-prog-btn')) { openProg(); return; }
+      if (e.target.closest('.cu-tools-btn')) { openTools(); return; }
       var tb = e.target.closest('[data-tri]'); if (tb) { S.tri = S.tri || {}; S.tri[S.cur] = +tb.dataset.tri; save(); renderHome(); try { root.querySelector('.cu-tri').scrollIntoView({ block: 'start' }); } catch (_) {} return; }
       if (bk) { renderHome(); scrollTop(); return; }
       if (ac) { openAct(ac.dataset.act); return; }
