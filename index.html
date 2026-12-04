@@ -1292,6 +1292,7 @@ body.lb-on { overflow: hidden; }
 .mg-tab td { vertical-align: middle; white-space: normal; } .mg-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 6px; vertical-align: -2px; border: 1px solid var(--line); }
 .mg-pic { display: grid; justify-items: center; gap: 4px; margin: 6px 0; } .mg-pic .mg-ic { width: 84px; height: 84px; } .mg-pic .mg-ic .vz-svg { width: 60px; height: 60px; } .mg-pic p { margin: 0; font-weight: 600; text-align: center; }
 .mg-meas { margin: 6px 0; } .mg-ans .field { max-width: 260px; }
+.mg-cross { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); } .mg-cross span { font: 600 12px var(--font-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); } .mg-tabgo { border-color: var(--accent); }
 /* ---- formas de aprender: lectura, imágenes, carpeta ---- */
 .cu-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
 .cu-tools .btn.on, .cu-say.on, .cu-auto-b.on { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -7350,7 +7351,7 @@ body.lb-on { overflow: hidden; }
     /* ---------- estructura ---------- */
     var SECS = [['res-intro', 'Código de colores'], ['res-calc', 'Calculadora'], ['res-leer', 'Juego: leé'], ['res-armar', 'Juego: armá'], ['res-medir', 'Juego: ¿pasa el control?'], ['res-ohm', 'Ley de Ohm']];
     root.innerHTML = '<section class="panel res-head"><span class="label">Electrónica</span><h2>Resistencias</h2><p>Las resistencias están en todas las placas de la PC: limitan la corriente y reparten las tensiones. Su valor se mide en <b>ohms (Ω)</b> y, en las de patitas, se indica con <b>bandas de colores</b>.</p>' +
-      '<nav class="res-nav" aria-label="Secciones de resistencias">' + SECS.map(function (s) { return '<button type="button" class="btn" data-sec="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</nav></section>' +
+      '<nav class="res-nav" aria-label="Secciones de resistencias">' + SECS.map(function (s) { return '<button type="button" class="btn" data-sec="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</nav>' + (function (CUR_TAB) { return '<div class="mg-cross"><span>También en Electrónica:</span>' + [['resistencias', 'Ω Resistencias'], ['tension', 'V Tensión (voltaje)'], ['corriente', 'I Corriente (intensidad)']].filter(function (t) { return t[0] !== CUR_TAB; }).map(function (t) { return '<button type="button" class="btn mg-tabgo" data-tab-go="' + t[0] + '">' + t[1] + ' →</button>'; }).join('') + '</div>'; })('resistencias') + '</section>' +
       SECS.map(function (s) { return '<section class="res-sec" id="' + s[0] + '" hidden></section>'; }).join('');
     var cur = null;
     function go(id) {
@@ -9058,6 +9059,7 @@ body.lb-on { overflow: hidden; }
 
 
   /* ---------- Electrónica: tensión (voltaje) y corriente (intensidad) ---------- */
+  document.addEventListener('click', function (e) { var b = e.target.closest('.mg-tabgo'); if (!b) return; var t = document.getElementById('tab-' + b.dataset.tabGo); if (t) { t.click(); try { window.scrollTo(0, 0); } catch (_) {} } });
   (function () {
     var BKEY = 'arma-tu-pc-mag', best = {};
     try { best = JSON.parse(localStorage.getItem(BKEY) || '{}') || {}; } catch (_) {}
@@ -9131,7 +9133,7 @@ body.lb-on { overflow: hidden; }
     Object.keys(CFG).forEach(function (k) {
       var C = CFG[k], root = document.getElementById(C.root); if (!root) return;
       root.innerHTML = '<section class="panel res-head"><span class="label">Electrónica</span><h2>' + C.tag + '</h2><p>' + C.intro + '</p>' +
-        '<nav class="res-nav" aria-label="Secciones de ' + C.tag + '">' + C.secs.map(function (s) { return '<button type="button" class="btn" data-sec="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</nav></section>' +
+        '<nav class="res-nav" aria-label="Secciones de ' + C.tag + '">' + C.secs.map(function (s) { return '<button type="button" class="btn" data-sec="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</nav>' + (function (CUR_TAB) { return '<div class="mg-cross"><span>También en Electrónica:</span>' + [['resistencias', 'Ω Resistencias'], ['tension', 'V Tensión (voltaje)'], ['corriente', 'I Corriente (intensidad)']].filter(function (t) { return t[0] !== CUR_TAB; }).map(function (t) { return '<button type="button" class="btn mg-tabgo" data-tab-go="' + t[0] + '">' + t[1] + ' →</button>'; }).join('') + '</div>'; })(k) + '</section>' +
         C.secs.map(function (s) { return '<section class="res-sec" id="' + s[0] + '" hidden></section>'; }).join('');
       function go(id) {
         if (!document.getElementById(id)) id = C.secs[0][0];
