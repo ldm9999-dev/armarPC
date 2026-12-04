@@ -8931,6 +8931,8 @@ body.sg-lock { overflow: hidden; }
     function ev(o) { if (window.cuOnEvent) try { window.cuOnEvent(o); } catch (_) {} }
     function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
     function stars(n) { var s = n >= 90 ? 3 : n >= 70 ? 2 : n >= 50 ? 1 : 0; return '★★★'.slice(0, s) + '☆☆☆'.slice(0, 3 - s); }
+    var LOCK = null, NOGUIDE = false;
+    function vis() { return LOCK ? [LOCK] : CU_ORDER; }
     var KIND = { read: 'Lectura', mc: 'Preguntas', sort: 'Juego', order: 'Juego', label: 'Juego', widget: 'Herramienta y juego', cards: 'Tarjetas con imágenes', memo: 'Juego con imágenes', guide: 'Para el docente', tp: 'Práctica fuera de la app' };
     var view = null, from = null;
 
@@ -8961,7 +8963,7 @@ body.sg-lock { overflow: hidden; }
       });
       cols.e.unshift([T.ev, '']);
       (T.extra || []).forEach(function (x) { cols[actCat(ACT[x])].push([x, 'Todo el trimestre']); });
-      cols.d = T.guide ? [[T.guide, '']] : [];
+      cols.d = T.guide && !NOGUIDE ? [[T.guide, '']] : [];
       cols.p = (T.prac || []).map(function (x) { return [x, '🧰 ' + ACT[x].tools.map(function (t) { return TOOLS[t].n.split(' (')[0]; }).join(' · ')]; });
       return cols;
     }
@@ -8973,7 +8975,7 @@ body.sg-lock { overflow: hidden; }
     function renderHome() {
       speakStop(); view = null;
       var c = CURSOS[S.cur], cnt = countOf(c), ti = curTri(), T = c.tri[ti], cols = triCols(T), tc = countIds(triIds(T));
-      root.innerHTML = '<nav class="cu-switch" aria-label="Cursos">' + CU_ORDER.map(function (k) { return '<button type="button" data-cur="' + k + '" class="' + (k === S.cur ? 'on' : '') + '" style="--cc:' + CURSOS[k].col + '">' + CURSOS[k].tag + '</button>'; }).join('') + '</nav>' +
+      root.innerHTML = (vis().length > 1 ? '<nav class="cu-switch" aria-label="Cursos">' + vis().map(function (k) { return '<button type="button" data-cur="' + k + '" class="' + (k === S.cur ? 'on' : '') + '" style="--cc:' + CURSOS[k].col + '">' + CURSOS[k].tag + '</button>'; }).join('') + '</nav>' : '') +
         '<header class="cu-head panel" style="--cc:' + c.col + '"><span class="label">' + c.esc + '</span><h2>' + c.name + '</h2><p class="cu-sub">' + c.sub + ' · Prof. Luis David Milla</p><p>' + c.intro + '</p><div class="btns cu-hbtn"><button type="button" class="btn cu-prog-btn">📋 Programa y cronograma</button><button type="button" class="btn cu-folio-btn">📁 Mi carpeta (portafolio)</button><button type="button" class="btn cu-tools-btn">🧰 Caja de herramientas</button></div>' +
           '<div class="cu-prog"><i style="width:' + Math.round(cnt[1] ? cnt[0] * 100 / cnt[1] : 0) + '%"></i></div><p class="cu-sub">' + cnt[0] + ' de ' + cnt[1] + ' actividades hechas en el año</p></header>' +
         '<nav class="cu-tri" role="tablist" aria-label="Trimestres" style="--cc:' + c.col + '">' + c.tri.map(function (X, i) { var n = countIds(triIds(X)), evb = S.best[X.ev];
@@ -9442,7 +9444,7 @@ body.sg-lock { overflow: hidden; }
 
     root.addEventListener('click', function (e) {
       var c = e.target.closest('[data-cur]'), ac = e.target.closest('[data-act]'), bk = e.target.closest('.cu-back-btn'), lk = e.target.closest('[data-go]');
-      if (c) { S.cur = c.dataset.cur; save(); renderHome(); return; }
+      if (c) { if (LOCK && c.dataset.cur !== LOCK) return; S.cur = c.dataset.cur; save(); renderHome(); return; }
       if (e.target.closest('.cu-folio-btn')) { openFolio(); return; }
       if (e.target.closest('.cu-prog-btn')) { openProg(); return; }
       if (e.target.closest('.cu-tools-btn')) { openTools(); return; }
@@ -9461,6 +9463,12 @@ body.sg-lock { overflow: hidden; }
     }
     window.cuSync = function (name) { if (name === 'curso') from = null; syncBack(name); };
     window.cuClearFrom = function () { from = null; backBtn.hidden = true; };
+    window.cuLock = function (k, noGuide) {
+      LOCK = k && CURSOS[k] ? k : null; NOGUIDE = !!noGuide;
+      if (LOCK && S.cur !== LOCK) { S.cur = LOCK; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} }
+      if (!view || view === 'folio' || view === 'prog' || view === 'tools' || (LOCK && ACT[view] && ACT[view].k === 'guide')) renderHome();
+      var w = document.querySelector('#welcome .cu-wcards'); if (w) w.outerHTML = window.cursoCards();
+    };
     window.cuState = {
       get: function () { return S; },
       replace: function (o) { S = { cur: o && CURSOS[o.cur] ? o.cur : S.cur, best: (o && o.best) || {}, tri: (o && o.tri) || {}, refl: (o && o.refl) || {}, big: S.big }; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} if (!view) renderHome(); },
@@ -9470,9 +9478,9 @@ body.sg-lock { overflow: hidden; }
       label: function () { var a = view && ACT[view]; return CURSOS[S.cur].tag + (a ? ' · ' + a.t : view === 'folio' ? ' · Mi carpeta' : view === 'prog' ? ' · Programa' : view === 'tools' ? ' · Caja de herramientas' : ' · ' + CURSOS[S.cur].tri[curTri()].t); },
       home: function () { renderHome(); }
     };
-    window.cursoOpen = function (k) { if (CURSOS[k]) { S.cur = k; save(); } renderHome(); };
+    window.cursoOpen = function (k) { if (CURSOS[k] && (!LOCK || k === LOCK)) { S.cur = k; save(); } renderHome(); };
     window.cursoCards = function () {
-      return '<div class="w-tiles cu-wcards">' + CU_ORDER.map(function (k) { var c = CURSOS[k], n = countOf(c);
+      return '<div class="w-tiles cu-wcards">' + vis().map(function (k) { var c = CURSOS[k], n = countOf(c);
         return '<button type="button" class="w-tile cu-wcard" style="--cc:' + c.col + '" data-go="curso" data-curso="' + k + '"><em>' + c.esc + '</em><strong>' + c.tag + '</strong><span><b class="cu-wsub">' + c.sub + '</b><br>' + '3 trimestres · ' + n[1] + ' actividades + juegos de la app</span><span class="cu-prog"><i style="width:' + Math.round(n[1] ? n[0] * 100 / n[1] : 0) + '%"></i></span><b>' + (n[0] ? n[0] + ' de ' + n[1] + ' hechas · Seguir →' : 'Entrar →') + '</b></button>'; }).join('') + '</div>';
     };
     renderHome();
@@ -10029,7 +10037,7 @@ body.sg-lock { overflow: hidden; }
     if (!CFG || !CFG.apiKey) return;
     var DOM = 'usuarios.armatupc.ar', V = '10.14.1', OWNER = 'arma-tu-pc-cursos-dueño';
     var fb = null, auth = null, db = null, me = null, prof = false, alu = null, uiShown = false;
-    var CN = { c1: '1.º año', c4: '4.º año', c5: '5.º año', au: '5.º Automotores' };
+    var CN = {}; Object.keys(window.CURSOS || {}).forEach(function (k) { CN[k] = window.CURSOS[k].tag; });
     function el(h) { var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; }
     function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
     function now() { return fb.firestore.FieldValue.serverTimestamp(); }
@@ -10183,6 +10191,7 @@ body.sg-lock { overflow: hidden; }
           } else cu.replace({ cur: alu.cur, best: alu.best, refl: alu.refl, tri: alu.tri });
         }
         try { localStorage.setItem(OWNER, u.uid); } catch (_) {}
+        if (window.cuLock) window.cuLock(alu.cur, true);
         hideLogin(); paintChip(); push();
         if (window.a11ySay && window.A11Y && A11Y.tap) a11ySay('Hola, ' + alu.nombre.split(' ')[0] + '.');
       }).catch(function (x) { err(msg(x)); showLogin('in'); });
@@ -10193,6 +10202,7 @@ body.sg-lock { overflow: hidden; }
       try { auth.setPersistence(fb.auth.Auth.Persistence.LOCAL); } catch (_) {}
       auth.onAuthStateChanged(function (u) {
         me = u; alu = null; prof = !!(u && PROF && (u.email || '').toLowerCase() === PROF);
+        if (window.cuLock) window.cuLock(null, false);
         if (!u) { closePage(); paintChip();
           var owner = null; try { owner = localStorage.getItem(OWNER); } catch (_) {}
           if (owner && cu) { cu.replace({}); try { localStorage.removeItem(OWNER); } catch (_) {} }
@@ -10233,7 +10243,7 @@ body.sg-lock { overflow: hidden; }
       pin.querySelector('.sg-gf').onsubmit = function (e) {
         e.preventDefault(); var f = e.target, cur = f.cur.value, div = f.div.value.trim(), anio = +f.anio.value; if (!div) return;
         var L = 'ABCDEFGHJKLMNPQRSTUVWXYZ', rnd = ''; for (var i = 0; i < 3; i++) rnd += L[Math.floor(Math.random() * L.length)];
-        var code = ({ c1: '1', c4: '4', c5: '5', au: 'AU' }[cur]) + uname(div).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3) + '-' + String(anio).slice(2) + '-' + rnd;
+        var code = (({ c1: '1', c4: '4', c5: '5', au: 'AU' })[cur] || cur.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3)) + uname(div).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3) + '-' + String(anio).slice(2) + '-' + rnd;
         db.collection('grupos').doc(code).set({ cur: cur, div: div, anio: anio, abierto: true, creado: now() }).then(function () { f.div.value = ''; loadGroups(); }, function (x) { alert(msg(x)); });
       };
     }
