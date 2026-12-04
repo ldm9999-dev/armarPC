@@ -1509,6 +1509,11 @@ body.sg-lock { overflow: hidden; }
 .sg-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: middle; } .sg-dot.g { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.25); } .sg-dot.y { background: #eab308; } .sg-dot.r { background: #dc2626; }
 .sg-bar2 { display: inline-block; width: 70px; height: 8px; border-radius: 9px; background: var(--line); overflow: hidden; vertical-align: middle; } .sg-bar2 i { display: block; height: 100%; background: var(--ok); }
 .sg-tri { padding: 8px 12px; margin: 8px 0; } .sg-tri summary { cursor: pointer; padding: 4px 0; } .sg-acts { width: 100%; } @media (max-width: 640px) { .sg-acts tr { display: grid; grid-template-columns: 1fr auto; } .sg-acts th:nth-child(3) { display: none; } .sg-acts td:nth-child(3) { grid-column: 1 / -1; padding-top: 0; } .sg-acts td:nth-child(3):empty { display: none; } } .sg-acts tr.sg-pend td { color: var(--muted); }
+.sg-alta, .sg-edit { padding: 12px 14px; margin: 12px 0; } .sg-alta summary { cursor: pointer; font-weight: 700; } .sg-alta textarea { font-size: 16px; }
+.sg-ef, .sg-nf { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px; align-items: end; } .sg-ef label, .sg-nf label { display: grid; gap: 4px; font-weight: 700; }
+.sg-ef input, .sg-ef select, .sg-nf input { font: 16px var(--font-body); padding: 10px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); min-height: 46px; width: 100%; box-sizing: border-box; }
+.sg-cred { margin: 10px 0; } .sg-cred td { font-size: 15px; }
+@media print { body.sg-lock .wrap, body.sg-lock #welcome, body.sg-lock .a11y-fab { display: none !important; } .sg-page .btns, .sg-page .sg-bar .btn, .sg-alta > p, .sg-alta textarea { display: none !important; } }
 .sg-log { list-style: none; padding: 0; } .sg-log li { padding: 6px 0; border-bottom: 1px solid var(--line); }
 @media print { .sg-ov, .sg-chip, .sg-menu { display: none !important; } .sg-page { position: static; overflow: visible; } }
 @media (max-width: 640px) { .sg-chip { padding: 8px 11px; max-width: 110px; } }
@@ -10146,12 +10151,14 @@ body.sg-lock { overflow: hidden; }
       menu.innerHTML = '<p class="sg-who"><b>' + esc(name) + '</b>' + (alu ? '<br>' + esc(CN[alu.cur] + ' ' + alu.div + ' · usuario: ' + alu.usuario) : prof ? '<br>' + esc(me.email) : '') + '</p>' +
         (prof ? '<button type="button" role="menuitem" data-m="panel">📊 Seguimiento de alumnos</button>' : '') +
         (alu ? '<button type="button" role="menuitem" data-m="yo">📈 Mi avance</button>' : '') +
+        (alu && /@usuarios\.armatupc\.ar$/.test(me.email || '') ? '<button type="button" role="menuitem" data-m="pw">🔑 Cambiar mi contraseña</button>' : '') +
         '<button type="button" role="menuitem" data-m="out">🚪 Cerrar sesión</button>';
     }
     menu.addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (!b) return; menu.hidden = true;
       if (b.dataset.m === 'out') { flush(); auth.signOut(); }
       if (b.dataset.m === 'panel') openPanel();
-      if (b.dataset.m === 'yo') openSelf(); });
+      if (b.dataset.m === 'yo') openSelf();
+      if (b.dataset.m === 'pw') cambiarPw(); });
 
     /* ---- sincronizar el avance del alumno ---- */
     var dirty = false, tSave = null, lastAct = Date.now(), lastSeen = 0, cu = window.cuState;
@@ -10253,7 +10260,7 @@ body.sg-lock { overflow: hidden; }
         var ks = Object.keys(G).sort(function (a, b) { return (G[b].anio - G[a].anio) || a.localeCompare(b); }), box = pin.querySelector('.sg-groups'); if (!box) return;
         box.innerHTML = ks.length ? '<div class="w-tiles">' + ks.map(function (k) { var g = G[k];
           return '<div class="w-tile sg-g"><em>' + g.anio + '</em><strong>' + CN[g.cur] + ' ' + esc(g.div) + '</strong><span>Código: <code class="sg-code">' + k + '</code><br>Inscripción: ' + (g.abierto ? '<b class="sg-on">abierta</b>' : '<b>cerrada</b>') + '</span>' +
-            '<div class="btns"><button type="button" class="btn primary" data-g="' + k + '">Ver alumnos →</button><button type="button" class="btn" data-ab="' + k + '">' + (g.abierto ? 'Cerrar inscripción' : 'Abrir inscripción') + '</button></div></div>'; }).join('') + '</div>'
+            '<div class="btns"><button type="button" class="btn primary" data-g="' + k + '">Ver alumnos →</button><button type="button" class="btn" data-ab="' + k + '">' + (g.abierto ? 'Cerrar inscripción' : 'Abrir inscripción') + '</button><button type="button" class="btn" data-eg="' + k + '">✏️ Editar</button><button type="button" class="btn" data-dg="' + k + '">🗑️ Borrar</button></div></div>'; }).join('') + '</div>'
           : '<p class="cu-sub">Todavía no hay grupos. Creá el primero arriba.</p>';
       }, function (x) { var box = pin.querySelector('.sg-groups'); if (box) box.innerHTML = '<p class="sg-err">' + esc(msg(x)) + '</p>'; });
     }
@@ -10262,6 +10269,8 @@ body.sg-lock { overflow: hidden; }
       openPage(head(CN[g.cur] + ' ' + esc(g.div) + ' · ' + g.anio, 'Grupos') +
         '<p class="cu-sub">Código para inscribirse: <code class="sg-code">' + code + '</code> · Se actualiza solo, en vivo.</p>' +
         '<div class="sg-sum"></div><div class="btns sg-tools"><label class="sg-flt"><input type="checkbox" class="sg-need"> Mostrar solo quienes necesitan ayuda</label><button type="button" class="btn sg-csv">⬇️ Descargar planilla (Excel)</button><button type="button" class="btn sg-del">🗑️ Borrar grupo y alumnos</button></div>' +
+        '<details class="panel sg-alta"><summary>➕ Dar de alta alumnos (yo les creo la cuenta)</summary><p class="cu-sub">Escribí <b>un alumno por renglón</b>. La app arma el usuario y una contraseña fácil, y te muestra la lista para imprimir o descargar. Si querés elegirlos vos, escribí: <code>Nombre Apellido; usuario; contraseña</code>.</p>' +
+        '<textarea class="cu-ta sg-names" rows="6" placeholder="Juan Pérez&#10;María Gómez&#10;Lucas Díaz; lucas.d; taller26"></textarea><div class="btns"><button type="button" class="btn primary sg-doalta">Crear cuentas</button></div><div class="sg-altares"></div></details>' +
         '<div class="sg-tw"><table class="res-table sg-t"><thead><tr><th></th><th>Alumno</th><th>Última vez</th><th>Está en…</th><th>Avance</th>' + cu.meta(g.cur).map(function (T, i) { return '<th>T' + (i + 1) + '</th>'; }).join('') + '<th>Evaluaciones</th><th>Prácticos</th><th></th></tr></thead><tbody><tr><td colspan="12">Cargando…</td></tr></tbody></table></div>' +
         '<p class="cu-sub sg-legend"><b class="sg-dot g"></b> trabajando ahora · <b class="sg-dot y"></b> entró en los últimos 7 días · <b class="sg-dot r"></b> hace más de 7 días o nunca</p>');
       if (unsub) unsub();
@@ -10310,7 +10319,10 @@ body.sg-lock { overflow: hidden; }
               return '<tr class="' + (b[i] == null ? 'sg-pend' : '') + '"><td>' + (A.k === 'tp' ? '🛠️ ' : A.k === 'read' ? '📖 ' : A.ev ? '📝 ' : '🎮 ') + esc(A.t) + '</td><td>' + st + '</td><td><small>' + (ex || '') + '</small></td></tr>'; }).join('') + '</table></details>'; }).join('') +
         '<h3>Últimos movimientos</h3>' + (logs.length ? '<ul class="sg-log">' + logs.map(function (l) { var d = tdate(l.f);
           return '<li><small>' + (d ? d.toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '') + '</small> ' + ({ act: '🎮 Terminó', read: '📖 Leyó', tp: '🛠️ Entregó' }[l.t] || '•') + ' <b>' + esc(l.tit) + '</b>' + (l.n != null ? ' · nota ' + l.n : '') + '</li>'; }).join('') + '</ul>' : '<p class="cu-sub">Todavía no hay movimientos.</p>') +
-        (self ? '' : '<div class="btns cu-end"><button type="button" class="btn sg-delal" data-id="' + id + '">🗑️ Borrar este alumno</button></div>');
+        (self ? '' : '<section class="panel sg-edit"><h3>✏️ Modificar datos</h3><form class="sg-ef" data-id="' + id + '"><label>Nombre y apellido<input name="n" value="' + esc(a.nombre) + '" required></label><label>Grupo<select name="g">' +
+          Object.keys(G).sort().map(function (k) { return '<option value="' + k + '"' + (k === a.grupo ? ' selected' : '') + '>' + esc(CN[G[k].cur] + ' ' + G[k].div + ' · ' + G[k].anio + ' (' + k + ')') + '</option>'; }).join('') + '</select></label><button class="btn primary">Guardar cambios</button></form>' +
+          '<h3>🔑 Se olvidó la contraseña</h3><p class="cu-sub">Se crea una cuenta nueva y se le pasa <b>todo su avance</b>. La cuenta vieja deja de usarse.</p><form class="sg-nf" data-id="' + id + '"><label>Usuario nuevo<input name="u" value="' + esc(String(a.usuario || '').replace(/\d*$/, '') + '2') + '" required></label><label>Contraseña nueva<input name="p" value="' + genPw() + '" required></label><button class="btn">Crear cuenta nueva con su avance</button></form><div class="sg-nres"></div></section>' +
+          '<div class="btns cu-end"><button type="button" class="btn sg-delal" data-id="' + id + '">🗑️ Dar de baja (borrar alumno)</button></div>');
     }
     function logsOf(id) { return db.collection('alumnos').doc(id).collection('log').orderBy('f', 'desc').limit(40).get().then(function (q) { var L = []; q.forEach(function (d) { L.push(d.data()); }); return L; }, function () { return []; }); }
     function openAlumno(id) {
@@ -10333,6 +10345,82 @@ body.sg-lock { overflow: hidden; }
       var da = t.closest('.sg-delal'); if (da) { var a = rows[da.dataset.id]; if (a && confirm('¿Borrar a ' + a.nombre + ' y todo su avance? No se puede deshacer.')) delAlu(da.dataset.id).then(function () { pin.dataset.back = ''; openGroup(curG); }, function (x) { alert(msg(x)); }); }
     });
     pin.addEventListener('change', function (e) { if (e.target.closest('.sg-need')) paintGroup(); });
+
+    /* ---- altas, cambios y bajas hechas por el docente ---- */
+    var app2 = null;
+    function auth2() { if (!app2) { app2 = fb.initializeApp(CFG, 'altas'); try { app2.auth().setPersistence(fb.auth.Auth.Persistence.NONE); } catch (_) {} } return app2.auth(); }
+    function genPw() { var w = ['pc', 'ram', 'cpu', 'led', 'usb', 'chip', 'disco', 'placa'], x = w[Math.floor(Math.random() * w.length)]; return x + (1000 + Math.floor(Math.random() * 9000)); }
+    function cuenta(usuario, pass, tries) {
+      var a = auth2(), u = tries ? usuario + (tries + 1) : usuario;
+      return a.createUserWithEmailAndPassword(u + '@' + DOM, pass).then(function (c) { var uid = c.user.uid; return a.signOut().then(function () { return { uid: uid, u: u }; }); },
+        function (x) { if (/email-already-in-use/.test(x && x.code) && (tries || 0) < 8) return cuenta(usuario, pass, (tries || 0) + 1); throw x; });
+    }
+    function autoUser(n) { var p = uname(n.replace(/\s+/g, ' ').trim().replace(/ /g, '.')).split('.').filter(Boolean); return (p.length > 1 ? p[0] + '.' + p[p.length - 1] : p[0] || 'alumno').slice(0, 24); }
+    function credTable(L) { return '<table class="res-table sg-cred"><tr><th>Alumno</th><th>Usuario</th><th>Contraseña</th><th>Estado</th></tr>' + L.map(function (r) { return '<tr><td>' + esc(r.n) + '</td><td><b>' + esc(r.u) + '</b></td><td><b>' + esc(r.p) + '</b></td><td>' + r.st + '</td></tr>'; }).join('') + '</table>'; }
+    function credCsv(L) { var txt = '\ufeffAlumno;Usuario;Contraseña;Código del curso\r\n' + L.filter(function (r) { return r.ok; }).map(function (r) { return [r.n, r.u, r.p, curG].join(';'); }).join('\r\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' })); a.download = 'cuentas-' + curG + '.csv'; document.body.appendChild(a); a.click(); a.remove(); }
+    function alta() {
+      var ta = pin.querySelector('.sg-names'), out = pin.querySelector('.sg-altares'), btn = pin.querySelector('.sg-doalta'), g = G[curG];
+      var L = ta.value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) { var p = l.split(';').map(function (x) { return x.trim(); });
+        return { n: p[0], u: uname(p[1] || '') || autoUser(p[0]), p: p[2] && p[2].length >= 6 ? p[2] : genPw(), st: '⏳ esperando', ok: false }; });
+      if (!L.length) { out.innerHTML = '<p class="sg-err">Escribí al menos un nombre.</p>'; return; }
+      btn.disabled = true; out.innerHTML = credTable(L);
+      var i = 0;
+      (function next() {
+        if (i >= L.length) { btn.disabled = false; ta.value = '';
+          out.innerHTML = '<p><b>Listo.</b> Entregale a cada alumno su usuario y contraseña (pueden cambiarla después desde su nombre → «Cambiar mi contraseña»).</p>' + credTable(L) + '<div class="btns"><button type="button" class="btn primary" onclick="window.print()">🖨️ Imprimir la lista</button><button type="button" class="btn sg-credcsv">⬇️ Descargar (Excel)</button></div>';
+          out.querySelector('.sg-credcsv').onclick = function () { credCsv(L); }; return; }
+        var r = L[i]; r.st = '⏳ creando…'; out.innerHTML = credTable(L);
+        cuenta(r.u, r.p).then(function (c) { r.u = c.u;
+          return db.collection('alumnos').doc(c.uid).set({ nombre: r.n, usuario: c.u, grupo: curG, cur: g.cur, div: g.div || '', anio: g.anio || '', creado: now(), ultimo: null, viendo: '', best: {}, refl: {}, tri: {} }); })
+          .then(function () { r.st = '✅ creada'; r.ok = true; }, function (x) { r.st = '❌ ' + esc(msg(x)); })
+          .then(function () { i++; next(); });
+      })();
+    }
+    function editAlu(f) {
+      var id = f.dataset.id, a = rows[id], n = f.n.value.trim(), k = f.g.value, g = G[k]; if (!n || !g) return;
+      f.querySelector('button').disabled = true;
+      db.collection('alumnos').doc(id).update({ nombre: n, grupo: k, cur: g.cur, div: g.div || '', anio: g.anio || '' })
+        .then(function () { rows[id] = Object.assign({}, a, { nombre: n, grupo: k, cur: g.cur }); alert('Cambios guardados.' + (k !== a.grupo ? ' ' + n + ' ahora está en ' + CN[g.cur] + ' ' + g.div + '.' : '')); pin.dataset.back = ''; openGroup(curG); },
+          function (x) { alert(msg(x)); f.querySelector('button').disabled = false; });
+    }
+    function nuevaCuenta(f) {
+      var id = f.dataset.id, a = rows[id], u = uname(f.u.value), p = f.p.value, res = pin.querySelector('.sg-nres');
+      if (!u || p.length < 6) { res.innerHTML = '<p class="sg-err">Revisá el usuario y que la contraseña tenga 6 caracteres o más.</p>'; return; }
+      f.querySelector('button').disabled = true; res.innerHTML = '<p>Creando…</p>';
+      cuenta(u, p).then(function (c) { var d = {}; for (var k in a) d[k] = a[k]; d.usuario = c.u; d.creado = now(); u = c.u;
+          return db.collection('alumnos').doc(c.uid).set(d).then(function () { return delAlu(id); }); })
+        .then(function () { res.innerHTML = '<p><b>Listo.</b> Nuevo usuario: <b class="sg-code">' + esc(u) + '</b> · contraseña: <b class="sg-code">' + esc(p) + '</b>. Tiene todo su avance.</p><div class="btns"><button type="button" class="btn" data-g="' + curG + '">Volver al grupo</button></div>'; },
+          function (x) { res.innerHTML = '<p class="sg-err">' + esc(msg(x)) + '</p>'; f.querySelector('button').disabled = false; });
+    }
+    function editGroup(k) {
+      var g = G[k], d = prompt('División del grupo ' + k + ':', g.div); if (d == null) return; d = d.trim() || g.div;
+      var y = prompt('Año:', g.anio); if (y == null) return; y = +y || g.anio;
+      db.collection('grupos').doc(k).update({ div: d, anio: y }).then(function () {
+        return db.collection('alumnos').where('grupo', '==', k).get().then(function (q) { var b = db.batch ? null : null; var P = []; q.forEach(function (x) { P.push(x.ref.update({ div: d, anio: y })); }); return Promise.all(P); }); })
+        .then(loadGroups, function (x) { alert(msg(x)); });
+    }
+    function delGroupList(k) {
+      db.collection('alumnos').where('grupo', '==', k).get().then(function (q) { var ids = []; q.forEach(function (x) { ids.push(x.id); });
+        var c = prompt('Esto borra el grupo ' + k + ' y todo el avance de sus ' + ids.length + ' alumnos. No se puede deshacer.\nDescargá antes la planilla.\n\nPara confirmar, escribí el código del grupo:');
+        if (!c || c.trim().toUpperCase() !== k) return;
+        return Promise.all(ids.map(delAlu)).then(function () { return db.collection('grupos').doc(k).delete(); }).then(loadGroups); })
+        .catch(function (x) { alert(msg(x)); });
+    }
+    pin.addEventListener('click', function (e) {
+      if (e.target.closest('.sg-doalta')) alta();
+      var eg = e.target.closest('[data-eg]'); if (eg) editGroup(eg.dataset.eg);
+      var dg = e.target.closest('[data-dg]'); if (dg) delGroupList(dg.dataset.dg);
+    });
+    pin.addEventListener('submit', function (e) { e.preventDefault(); if (e.target.matches('.sg-ef')) editAlu(e.target); if (e.target.matches('.sg-nf')) nuevaCuenta(e.target); });
+    /* el alumno cambia su propia contraseña */
+    function cambiarPw() {
+      var actual = prompt('Escribí tu contraseña actual:'); if (!actual) return;
+      var nueva = prompt('Escribí la contraseña nueva (6 caracteres o más):'); if (!nueva) return;
+      if (nueva.length < 6) { alert('La contraseña nueva tiene que tener al menos 6 caracteres.'); return; }
+      var cred = fb.auth.EmailAuthProvider.credential(me.email, actual);
+      me.reauthenticateWithCredential(cred).then(function () { return me.updatePassword(nueva); }).then(function () { alert('¡Listo! Tu contraseña cambió. La próxima vez entrá con la nueva.'); }, function (x) { alert(msg(x)); });
+    }
     window.segDebug = { stats: stats };
   })();
 })();
