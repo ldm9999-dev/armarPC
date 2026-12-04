@@ -533,8 +533,8 @@ button.btn.primary:hover { filter: brightness(1.05); }
 .port-hit { fill: transparent; }
 .port-body { fill: var(--chip); stroke: var(--metal); stroke-width: 1.5; }
 .port .pin { fill: var(--metal-dark); }
-.port.k-atx .port-body { stroke: var(--cab-atx); stroke-width: 2.2; } .port.k-eps .port-body { stroke: var(--cab-eps); stroke-width: 2.6; } .port.k-pcie .port-body { stroke: var(--cab-pcie); stroke-width: 2.6; }
-.port.k-satap .port-body { stroke: var(--cab-satap); stroke-width: 2.2; } .port.k-satad .port-body { stroke: var(--cab-satad); stroke-width: 2.2; } .port.k-cpufan .port-body { stroke: var(--cab-fan); stroke-width: 2.2; }
+.port.k-atx .port-body { stroke: var(--cab-atx); stroke-width: 2.2; fill: color-mix(in srgb, var(--cab-atx) 30%, var(--chip)); } .port.k-eps .port-body { stroke: var(--cab-eps); stroke-width: 2.8; fill: color-mix(in srgb, var(--cab-eps) 45%, var(--chip)); } .port.k-pcie .port-body { stroke: var(--cab-pcie); stroke-width: 2.8; fill: color-mix(in srgb, var(--cab-pcie) 45%, var(--chip)); }
+.port.k-satap .port-body { stroke: var(--cab-satap); stroke-width: 2.2; fill: color-mix(in srgb, var(--cab-satap) 40%, var(--chip)); } .port.k-satad .port-body { stroke: var(--cab-satad); stroke-width: 2.2; fill: color-mix(in srgb, var(--cab-satad) 40%, var(--chip)); } .port.k-cpufan .port-body { stroke: var(--cab-fan); stroke-width: 2.2; fill: color-mix(in srgb, var(--cab-fan) 35%, var(--chip)); }
 .t-key { font: 800 13px var(--font-mono); paint-order: stroke; stroke: #0b0e12; stroke-width: 3px; pointer-events: none; } .t-key.k-eps { fill: var(--cab-eps); } .t-key.k-pcie { fill: var(--cab-pcie); } .t-key.k-cpufan { fill: #e9edf2; font-size: 9px; }
 .port.missing .port-body { stroke: #ffd23f; stroke-width: 4; animation: pulse .9s ease-in-out infinite; } .port.missing .port-hit { fill: rgba(255,210,63,.22); }
 .port.sel .port-body, .port.hl .port-body { stroke: var(--accent); stroke-width: 3; }
@@ -1119,6 +1119,9 @@ body.lb-on { overflow: hidden; }
 .fp-code { fill: #f2f4f6; font-family: var(--font-mono); font-weight: 600; letter-spacing: .02em; opacity: .9; }
 .fp-pinlab { fill: #f2f4f6; font-family: var(--font-mono); font-weight: 600; }
 .fp-pinlab.plus { fill: #ffd479; }
+.fp-pinlab.fg { fill: #4ade80; } .fp-pinlab.fb { fill: #60a5fa; } .fp-pinlab.fr { fill: #f87171; } .fp-pinlab.fp { fill: #c084fc; } .fp-pinlab.fn { fill: #cbd5e1; }
+.fp-miss { fill: rgba(255,210,63,.18); stroke: #ffd23f; stroke-width: 3; animation: pulse .9s ease-in-out infinite; pointer-events: none; }
+.wire-card.miss-hl { outline: 3px solid #ffd23f; outline-offset: 1px; }
 .fp-title { fill: #fff; font: 700 13px var(--font-body); paint-order: stroke; stroke: #0b0e12; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
 .fp-target { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 7 4; animation: pulse 1s ease-in-out infinite; }
 .fp-badbox { fill: rgba(220,60,60,.18); stroke: var(--err); stroke-width: 3; }
@@ -3405,6 +3408,7 @@ body.lb-on { overflow: hidden; }
           if (g === 'hdd' || /^gpu-/.test(id)) tags += '<text class="t-tag" x="' + (p.x + p.w / 2) + '" y="' + (p.y - 6 - (id === 'gpu-pcie2' ? 16 : 0)) + '" text-anchor="middle">' + p.tag + '</text>';
           else tags += '<text class="t-tag" x="' + (right ? p.x - 4 : p.x + p.w + 4) + '" y="' + (p.y + p.h / 2 + 4) + '" text-anchor="' + (right ? 'end' : 'start') + '">' + p.tag + '</text>';
           if (p.kind === 'cpufan') keys += '<text class="t-key k-cpufan" x="' + (p.x + p.w / 2) + '" y="' + (p.y - 4) + '" text-anchor="middle">FAN</text>';
+          if (g !== 'psu' && (p.kind === 'eps' || p.kind === 'pcie')) keys += '<text class="t-key k-' + p.kind + '" x="' + (p.x + p.w / 2) + '" y="' + (p.y + p.h + 12) + '" text-anchor="middle">' + (p.kind === 'eps' ? 'CPU' : 'VGA') + '</text>';
           if (g === 'psu' && (p.kind === 'eps' || p.kind === 'pcie') && (cur === 'L' || !/2$/.test(id))) keys += '<text class="t-key k-' + p.kind + '" x="' + (p.x - 3) + '" y="' + (p.y + p.h / 2 + 4) + '" text-anchor="end">' + (p.kind === 'eps' ? 'CPU' : 'VGA') + '</text>';
         });
         out += '<g transform="translate(' + t[0] + ' ' + t[1] + ') scale(' + t[2] + ')">' + ((cur === 'L' && DRAW_L[g]) || DRAW[g]) + ports + keys + tags + '</g>';
@@ -3703,7 +3707,7 @@ body.lb-on { overflow: hidden; }
         '<div class="stat"><span class="label">Errores</span><strong class="w-errors">0</strong></div>' +
         '<div class="stat"><span class="label">Tiempo</span><strong class="w-time">00:00</strong></div></div>' +
         '<div class="bar"><span class="w-bar"></span></div><div class="status w-status" role="status" aria-live="polite"></div>' +
-        '<div class="btns"><button class="btn w-help" type="button" aria-pressed="false">Mostrar nombres</button><button class="btn w-reset" type="button">Reiniciar</button></div></section>' +
+        '<div class="btns"><button class="btn fp-miss-btn" type="button">💡 ¿Qué falta?</button><button class="btn w-help" type="button" aria-pressed="false">Mostrar nombres</button><button class="btn w-reset" type="button">Reiniciar</button></div></section>' +
       '<section class="tray-box panel" aria-label="Cables del frente del gabinete"><span class="label">Cables del frente del gabinete</span><div class="wires-list w-list"></div></section>' +
       '<div class="case-col"><div class="case board fp-case" aria-label="Esquina de la placa madre con los conectores del frente">' +
         '<svg class="wire-svg fp-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Conectores de la placa madre para el frente del gabinete"></svg></div>' +
@@ -3764,10 +3768,10 @@ body.lb-on { overflow: hidden; }
       { id: 'hddm', adv: 1, label: 'HDD−', name: 'Luz del disco − (HDD LED−)', h: 'fp', pins: ['1,1'], col: [W.w],
         info: 'El cable blanco de la luz del disco es el negativo y va en HDD−, al lado del HDD+.',
         spec: '1 pin · negativo', hint: 'Es el negativo de la luz del disco: va en HDD−.' },
-      { id: 'aud', label: 'HD AUDIO', name: 'Audio frontal (HD AUDIO)', h: 'aud', all: 1, col: ['#1f2937', '#64748b'],
+      { id: 'aud', label: 'HD AUDIO', name: 'Audio frontal (HD AUDIO)', h: 'aud', all: 1, col: ['#0f766e', '#5eead4'],
         info: 'Lleva el sonido a la salida de auriculares y la entrada de micrófono del frente. Tiene 9 pines y un lugar tapado (el pin 8) que sirve de guía: entra de una sola manera.',
         spec: '9 pines · guía en el pin 8', hint: 'Va en el conector de audio frontal, abajo a la izquierda de la placa.' },
-      { id: 'usb2', label: 'USB 2.0', name: 'USB 2.0 del frente', h: 'usb2', all: 1, col: ['#111827', '#ef4444'],
+      { id: 'usb2', label: 'USB 2.0', name: 'USB 2.0 del frente', h: 'usb2', all: 1, col: ['#111827', '#f97316'],
         info: 'Hace andar los puertos USB negros del frente. Tiene 9 pines y le falta el pin 10 (la esquina): por eso no entra en el conector de audio, que tiene la guía en otro lugar.',
         spec: '9 pines · guía en el pin 10', hint: 'Va en el conector USB 2.0 de la placa (9 pines, sin la esquina).' },
       { id: 'usb3', adv: 1, label: 'USB 3.0', name: 'USB 3.0 del frente (19 pines)', h: 'usb3', all: 1, col: ['#2563eb', '#1e3a8a'],
@@ -3808,7 +3812,8 @@ body.lb-on { overflow: hidden; }
     function drawHeader(h) {
       var H = HEAD[h], g = geo(h), p = g.p, o = '<g class="fp-h" data-h="' + h + '">';
       var pad = p * .22;
-      o += '<rect class="fp-silk" x="' + (g.x - pad) + '" y="' + (g.y - pad) + '" width="' + (g.w + pad * 2) + '" height="' + (g.h + pad * 2) + '" rx="2"/>';
+      var HC = { aud: '#2dd4bf', usb2: '#f97316', usb3: '#3b82f6', usbc: '#cbd5e1' }[h];
+      o += '<rect class="fp-silk" x="' + (g.x - pad) + '" y="' + (g.y - pad) + '" width="' + (g.w + pad * 2) + '" height="' + (g.h + pad * 2) + '" rx="2"' + (HC ? ' style="stroke:' + HC + ';stroke-width:2.6;opacity:1"' : '') + '/>';
       if (H.slot) {
         o += '<rect class="fp-shroud" x="' + g.x + '" y="' + g.y + '" width="' + g.w + '" height="' + g.h + '" rx="3"/>' +
           '<rect class="fp-slot" x="' + (g.x + p * .35) + '" y="' + (g.y + p * .3) + '" width="' + (g.w - p * .7) + '" height="' + (g.h - p * .6) + '" rx="2"/>' +
@@ -3836,7 +3841,7 @@ body.lb-on { overflow: hidden; }
         var show = !ADV || help(), fz = Math.max(9, Math.min(14, p * .27));
         if (show) Object.keys(FPN).forEach(function (k) {
           if (!FPN[k]) return; var cr = cellRect('fp', k), top = k.charAt(0) === '0';
-          o += '<text class="fp-pinlab' + (/\+/.test(FPN[k]) ? ' plus' : '') + '" x="' + (cr.x + p / 2) + '" y="' + (top ? cr.y - pad - 4 : cr.y + p + pad + fz) + '" font-size="' + fz + '" text-anchor="middle">' + FPN[k] + '</text>';
+          o += '<text class="fp-pinlab f' + ({ '0,0': 'g', '0,1': 'g', '0,2': 'b', '0,3': 'b', '1,0': 'r', '1,1': 'r', '1,2': 'p', '1,3': 'p' }[k] || 'n') + '" x="' + (cr.x + p / 2) + '" y="' + (top ? cr.y - pad - 4 : cr.y + p + pad + fz) + '" font-size="' + fz + '" text-anchor="middle">' + FPN[k] + '</text>';
         });
       }
       if (help()) o += '<text class="fp-title" x="' + (g.x + g.w / 2) + '" y="' + (g.y + g.h / 2 + 5) + '" text-anchor="middle">' + esc(H.title) + '</text>';
@@ -4049,6 +4054,18 @@ body.lb-on { overflow: hidden; }
       if (k !== curL) { curL = k; render(); }
     };
     q('.w-reset').addEventListener('click', reset);
+    q('.fp-miss-btn').addEventListener('click', function () {
+      var left = ITEMS.filter(function (it) { return !isDone(it.id); });
+      if (!left.length) return;
+      var old = svgEl.querySelector('.fp-missg'); if (old) old.remove();
+      var NSs = 'http://www.w3.org/2000/svg', gm = document.createElementNS(NSs, 'g'); gm.setAttribute('class', 'fp-missg');
+      var html = '', seen = {};
+      left.forEach(function (it) { var key = it.h + ':' + targetCells(it).join('|'); if (seen[key]) return; seen[key] = 1; var b = boundsOf(it.h, targetCells(it)), m = geo(it.h).p * .2; html += '<rect class="fp-miss" x="' + (b.x - m) + '" y="' + (b.y - m) + '" width="' + (b.w + 2 * m) + '" height="' + (b.h + 2 * m) + '" rx="4"/>'; });
+      gm.innerHTML = html; svgEl.appendChild(gm);
+      listEl.querySelectorAll('.wire-card').forEach(function (c) { c.classList.toggle('miss-hl', !!c.dataset.k && left.some(function (it) { return it.id === c.dataset.k; })); });
+      say('Falta conectar: ' + left.map(function (it) { return it.label; }).join(', ') + '. Se iluminan los lugares que todavía no tienen cable.');
+      setTimeout(function () { if (gm.parentNode) gm.remove(); listEl.querySelectorAll('.miss-hl').forEach(function (c) { c.classList.remove('miss-hl'); }); }, 5000);
+    });
     reset();
     return { destroy: function () { clearInterval(S.timer); window.removeEventListener('pointerup', endDrag); if (ghost) ghost.remove(); host.innerHTML = ''; } };
   };
