@@ -1283,6 +1283,11 @@ body.lb-on { overflow: hidden; }
 .cu-cron-r span { font: 600 13px var(--font-body); } .cu-cron-r.head i { font: 600 11px var(--font-mono); font-style: normal; text-align: center; color: var(--muted); }
 .cu-cron-r:not(.head) i { height: 22px; border-radius: 5px; background: var(--line); opacity: .45; } .cu-cron-r i.on { background: var(--cc); opacity: 1; }
 .cu-bib li { margin: 3px 0; font-size: 14px; }
+.mg-svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 6px auto; color: var(--ink); }
+.mg-ic { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); } .mg-ic .vz-svg { width: 28px; height: 28px; }
+.mg-tab td { vertical-align: middle; white-space: normal; } .mg-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 6px; vertical-align: -2px; border: 1px solid var(--line); }
+.mg-pic { display: grid; justify-items: center; gap: 4px; margin: 6px 0; } .mg-pic .mg-ic { width: 84px; height: 84px; } .mg-pic .mg-ic .vz-svg { width: 60px; height: 60px; } .mg-pic p { margin: 0; font-weight: 600; text-align: center; }
+.mg-meas { margin: 6px 0; } .mg-ans .field { max-width: 260px; }
 /* ---- formas de aprender: lectura, imágenes, carpeta ---- */
 .cu-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
 .cu-tools .btn.on, .cu-say.on, .cu-auto-b.on { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -1324,7 +1329,7 @@ body.lb-on { overflow: hidden; }
 .cu-mc .cu-mfront { display: none; } .cu-mc .cu-mback { font: 800 34px var(--font-display); }
 .cu-mc.up { background: var(--surface); color: var(--ink); } .cu-mc.up .cu-mfront { display: grid; place-items: center; text-align: center; } .cu-mc.up .cu-mback { display: none; }
 .cu-mc.done { border-color: var(--ok); background: var(--ok-soft); }
-.cu-mc .vz-pic { width: 100%; height: 90px; }
+.cu-mc .vz-pic { width: 100%; height: 90px; } .cu-mc .vz-pic .vz-svg { width: 66px; height: 66px; } .vz-ic .vz-svg { width: 72px; height: 72px; }
 .cu-rev ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; text-align: left; } .cu-rev li { display: flex; gap: 10px; align-items: flex-start; }
 .cu-rev, .cu-auto { margin-left: auto; margin-right: auto; text-align: left; }
 .cu-hbtn { margin-top: 8px; }
@@ -1385,6 +1390,8 @@ body.lb-on { overflow: hidden; }
     <button class="tab" role="tab" type="button" id="tab-reparacion" data-tab="reparacion" data-group="reparar" aria-controls="panel-reparacion">Fallas y soluciones<small>10 niveles</small></button>
     <button class="tab" role="tab" type="button" id="tab-historia" data-tab="historia" data-group="historia" aria-controls="panel-historia">Historia de la PC<small>de 1981 a hoy</small></button>
     <button class="tab" role="tab" type="button" id="tab-resistencias" data-tab="resistencias" data-group="electronica" aria-controls="panel-resistencias">Resistencias<small>colores, calculadora y juegos</small></button>
+    <button class="tab" role="tab" type="button" id="tab-tension" data-tab="tension" data-group="electronica" aria-controls="panel-tension">Tensión (voltaje)<small>voltios, multímetro y juegos</small></button>
+    <button class="tab" role="tab" type="button" id="tab-corriente" data-tab="corriente" data-group="electronica" aria-controls="panel-corriente">Corriente (intensidad)<small>amperes, multímetro y juegos</small></button>
   </nav>
   <p class="lock-note" id="lock-note" hidden>Mientras jugás una fase o una evaluación, las otras secciones quedan bloqueadas. Tocá “Volver a los niveles” para usarlas.</p>
 
@@ -1587,6 +1594,12 @@ body.lb-on { overflow: hidden; }
     <div id="game-cpu-int"></div>
   </section>
 
+  <section class="tabpanel" role="tabpanel" id="panel-tension" aria-labelledby="tab-tension" hidden>
+    <div id="ten-root"></div>
+  </section>
+  <section class="tabpanel" role="tabpanel" id="panel-corriente" aria-labelledby="tab-corriente" hidden>
+    <div id="cor-root"></div>
+  </section>
   <section class="tabpanel" role="tabpanel" id="panel-resistencias" aria-labelledby="tab-resistencias" hidden>
     <div id="res-root"></div>
   </section>
@@ -2061,6 +2074,16 @@ body.lb-on { overflow: hidden; }
         'Completá todas las bandas: dígitos, multiplicador y tolerancia.',
         'Tocá <b>Comprobar</b>. Si está mal, te dice qué banda revisar.'],
       tip: 'Ejemplo: 4,7 kΩ = 4700 Ω → amarillo (4), violeta (7), rojo (×100) y dorado (±5 %).' };
+    if (/^(ten|cor)-(leer|conectar|medir|ohm)$/.test(key)) { var MG = {
+      'ten-leer': ['¿Cuánta tensión?', ['Leé qué pila, puerto o cable te muestran.', 'Tocá la tensión que le corresponde.', 'Leé la explicación y pasá a la siguiente. Son 10 preguntas.'], 'Ayuda: las pilas comunes dan 1,5 V; el USB 5 V; el cable amarillo de la fuente 12 V.'],
+      'ten-conectar': ['El multímetro (tensión)', ['Leé la situación.', 'Elegí cómo poner el selector, los bornes o las puntas.', 'Para tensión: selector en V, negra en COM, roja en VΩ y en paralelo.'], ''],
+      'ten-medir': ['¿Pasa el control?', ['Mirá qué riel de la fuente o qué pila se está midiendo.', 'Leé lo que marca el multímetro.', 'Calculá el rango: la norma ATX permite ±5 %.', 'Decidí si está bien o no.'], 'Ejemplo: 12 V ±5 % → de 11,40 V a 12,60 V.'],
+      'ten-ohm': ['Calculá la tensión', ['Leé los datos del problema.', 'Usá V = I × R (con la corriente en amperes) o V = P ÷ I.', 'Escribí el resultado en voltios y tocá Comprobar.'], 'Ejemplo: 20 mA y 150 Ω → 0,02 × 150 = 3 V.'],
+      'cor-leer': ['¿Cuánta corriente?', ['Leé qué componente o conector te muestran.', 'Tocá la corriente aproximada que usa o aguanta.', 'Son 10 preguntas.'], 'Ayuda: un LED usa unos 20 mA; un puerto USB 2.0 da hasta 0,5 A.'],
+      'cor-conectar': ['El multímetro (corriente)', ['Leé la situación.', 'Elegí la respuesta segura.', 'Para corriente: en serie, punta roja en 10A o mA, nunca en paralelo con una fuente.'], ''],
+      'cor-medir': ['¿Aguanta?', ['Leé cuánta corriente pide el aparato.', 'Compará con el máximo del puerto, cable o tomacorriente.', 'Si pide más que el máximo, no aguanta.'], ''],
+      'cor-ohm': ['Calculá la corriente', ['Leé los datos del problema.', 'Usá I = V ÷ R o I = P ÷ V.', 'Escribí el resultado en la unidad pedida (A o mA) y tocá Comprobar.'], 'Ejemplo: 5 V y 250 Ω → 0,02 A = 20 mA.'] }[key];
+      return { t: MG[0], s: MG[1], tip: MG[2] || undefined }; }
     if (key === 'res-medir') return { t: '¿Pasa el control?', s: [
         'Leé el valor de la resistencia por sus colores y su <b>tolerancia</b>.',
         'Mirá lo que marca el <b>multímetro</b> al medirla.',
@@ -4488,7 +4511,8 @@ body.lb-on { overflow: hidden; }
         [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { var inf = repLvInfo(n), op = repLvOpen(n), bst = store.repLv[n];
           return '<button type="button" class="w-tile' + (op ? '' : ' locked') + '" data-go="reparacion"' + (op ? ' data-replv="' + n + '"' : '') + '><strong>Nivel ' + n + ' · ' + inf[0] + '</strong><span>' + inf[1] + '</span><b>' + (op ? (bst != null ? 'Mejor nota ' + bst + ' · Repetir →' : 'Jugar →') : '🔒 Aprobá el nivel ' + (n - 1)) + '</b></button>'; }).join('') + '</div>';
       else if (wt === 'electronica') panel = '<p class="w-sub">Electrónica básica para entender lo que hay adentro de la PC.</p><div class="w-tiles">' +
-        [['res-intro', 'Código de colores', 'Aprendé a leer las bandas de una resistencia.'], ['res-calc', 'Calculadora de resistencias', 'De colores a ohms y de ohms a colores, de 4, 5 y 6 bandas.'], ['res-leer', 'Juego: leé la resistencia', 'Mirá los colores y elegí su valor.'], ['res-armar', 'Juego: armá la resistencia', 'Pintá las bandas para un valor pedido.'], ['res-medir', 'Juego: ¿pasa el control?', 'Compará la medición del multímetro con la tolerancia.'], ['res-ohm', 'Ley de Ohm', 'Calculá tensión, corriente o resistencia.']].map(function (t) { return '<button type="button" class="w-tile' + (t[0].indexOf('res-') === 0 && /leer|armar|medir/.test(t[0]) ? ' game' : '') + '" data-go="resistencias" data-res="' + t[0] + '"><strong>' + t[1] + '</strong><span>' + t[2] + '</span><b>Abrir →</b></button>'; }).join('') + '</div>';
+        [['res-intro', 'Código de colores', 'Aprendé a leer las bandas de una resistencia.'], ['res-calc', 'Calculadora de resistencias', 'De colores a ohms y de ohms a colores, de 4, 5 y 6 bandas.'], ['res-leer', 'Juego: leé la resistencia', 'Mirá los colores y elegí su valor.'], ['res-armar', 'Juego: armá la resistencia', 'Pintá las bandas para un valor pedido.'], ['res-medir', 'Juego: ¿pasa el control?', 'Compará la medición del multímetro con la tolerancia.'], ['res-ohm', 'Ley de Ohm', 'Calculá tensión, corriente o resistencia.']].map(function (t) { return '<button type="button" class="w-tile' + (t[0].indexOf('res-') === 0 && /leer|armar|medir/.test(t[0]) ? ' game' : '') + '" data-go="resistencias" data-res="' + t[0] + '"><strong>' + t[1] + '</strong><span>' + t[2] + '</span><b>Abrir →</b></button>'; }).join('') + [['ten-intro', 'Tensión: qué es y cómo se mide', 'Voltios, continua y alterna, colores de la fuente.'], ['ten-calc', 'Calculadora de tensión', 'V = I × R, V = P ÷ I y pilas en serie.'], ['ten-leer', 'Juego: ¿cuánta tensión?', 'Pilas, USB, cables de la fuente y memorias.'], ['ten-conectar', 'Juego: el multímetro (tensión)', 'Selector, bornes y conexión en paralelo.'], ['ten-medir', 'Juego: ¿pasa el control?', 'Medí los rieles de la fuente y la pila CMOS.'], ['ten-ohm', 'Juego: calculá la tensión', 'Problemas con la ley de Ohm.'],
+          ['cor-intro', 'Corriente: qué es y cómo se mide', 'Amperes, conexión en serie y pinza amperométrica.'], ['cor-calc', 'Calculadora de corriente', 'I = V ÷ R, I = P ÷ V y suma en paralelo.'], ['cor-leer', 'Juego: ¿cuánta corriente?', 'LED, USB, procesador y placa de video.'], ['cor-conectar', 'Juego: el multímetro (corriente)', 'Bornes, serie y seguridad.'], ['cor-medir', 'Juego: ¿aguanta?', 'Puertos, cables y tomacorrientes.'], ['cor-ohm', 'Juego: calculá la corriente', 'Problemas con la ley de Ohm.']].map(function (t) { return '<button type="button" class="w-tile' + (/leer|conectar|medir|ohm/.test(t[0]) ? ' game' : '') + '" data-go="' + (t[0].indexOf('ten') === 0 ? 'tension' : 'corriente') + '" data-mag="' + t[0] + '"><strong>' + t[1] + '</strong><span>' + t[2] + '</span><b>Abrir →</b></button>'; }).join('') + '</div>';
       else panel = '<p class="w-sub">La evolución de cada pieza, con fotos reales, gráficos de velocidad y un juego por categoría.</p><div class="w-tiles">' +
         Object.keys(HIST).map(function (k) { return '<button type="button" class="w-tile" data-go="historia" data-hcat="' + k + '"><strong>' + HIST[k].name + '</strong><span>' + HIST[k].items.length + ' etapas · ' + HIST[k].items[0][0] + ' a ' + HIST[k].items[HIST[k].items.length - 1][0] + '</span><b>Ver historia →</b></button>'; }).join('') +
         Object.keys(EVO).map(function (k) { return '<button type="button" class="w-tile game" data-go="historia" data-evo="' + k + '"><strong>Juego: ' + EVO_ICON[k] + '</strong><span>' + EVO[k].title + '</span><b>Jugar →</b></button>'; }).join('') + '</div>';
@@ -4516,14 +4540,14 @@ body.lb-on { overflow: hidden; }
       } else if (g) {
         if (window.cuClearFrom) window.cuClearFrom();
         closeWelcome(); show(g.dataset.go); try { history.replaceState(null, '', '#' + g.dataset.go); } catch (_) {}
-        if (g.dataset.hcat) { histCat = g.dataset.hcat; histRender(); } else if (g.dataset.evo) evoPlay(g.dataset.evo); else if (g.dataset.replv) repLvRun(+g.dataset.replv); else if (g.dataset.res && window.resGo) window.resGo(g.dataset.res); else if (g.dataset.curso && window.cursoOpen) window.cursoOpen(g.dataset.curso);
+        if (g.dataset.hcat) { histCat = g.dataset.hcat; histRender(); } else if (g.dataset.evo) evoPlay(g.dataset.evo); else if (g.dataset.replv) repLvRun(+g.dataset.replv); else if (g.dataset.res && window.resGo) window.resGo(g.dataset.res); else if (g.dataset.mag && window.magGo) window.magGo(g.dataset.mag); else if (g.dataset.curso && window.cursoOpen) window.cursoOpen(g.dataset.curso);
       }
     });
     window.goContent = function (d) {
       if (d.mode) { store.mode = d.mode; LEVELS = levelsFor(store.mode); save(); show('niveles'); try { history.replaceState(null, '', '#niveles'); } catch (_) {} backToMap(); }
       else {
         show(d.go); try { history.replaceState(null, '', '#' + d.go); } catch (_) {}
-        if (d.hcat) { histCat = d.hcat; histRender(); } else if (d.evo) evoPlay(d.evo); else if (d.replv) repLvRun(+d.replv); else if (d.res && window.resGo) window.resGo(d.res);
+        if (d.hcat) { histCat = d.hcat; histRender(); } else if (d.evo) evoPlay(d.evo); else if (d.replv) repLvRun(+d.replv); else if (d.res && window.resGo) window.resGo(d.res); else if (d.mag && window.magGo) window.magGo(d.mag);
       }
       try { window.scrollTo(0, 0); } catch (_) {}
     };
@@ -5587,10 +5611,10 @@ body.lb-on { overflow: hidden; }
 
     /* ---- fotos reales (Wikimedia Commons) para la línea de tiempo ---- */
     var PH = {
-      placa: [['IBM_PC_Motherboard_(1981).jpg'], ['Original_AT_motherboard.jpg'], ['Pci-slots.jpg'], ['MSI_MS-6119_BX2_ATX_Motherboard.jpg', 'ATX_Formate.jpg'], ['AGP_and_PCI_slots_at_ECS_P4VMM2_motherboard.JPG'], ['PCI_und_PCIe_Slots.jpg'], ['Motherboard_2005.JPG'], ['M.2_connector_on_a_computer_motherboard.jpg'], ['PCie_lanes.jpg'], ['AM5_Socket_Open.jpg'], []],
+      placa: [['IBM_PC_Motherboard_(1981).jpg'], ['Original_AT_motherboard.jpg'], ['Pci-slots.jpg'], ['MSI_MS-6119_BX2_ATX_Motherboard.jpg', 'ATX_Formate.jpg'], ['Pentium_II_400_and_Slot_1_Motherboard.jpg', 'AGP_and_PCI_slots_at_ECS_P4VMM2_motherboard.JPG'], ['PCI_und_PCIe_Slots.jpg'], ['Motherboard_2005.JPG'], ['M.2_connector_on_a_computer_motherboard.jpg'], ['PCie_lanes.jpg'], ['AM5_Socket_Open.jpg', 'DDR5_SDRAM_IMGP6304_smial_wp.jpg'], []],
       cpu: [['Intel_P8088.jpg'], ['Intel_80386_IV_die.JPG'], ['Intel_80486DX2_top.jpg'], ['KL_Intel_Pentium_P5.jpg'], ['Pentium_II_400_and_Slot_1_Motherboard.jpg', 'Pentium_II_front.jpg'], ['Ic-photo-Intel--RK80531PC021G0K--(Pentium-4-CPU)-.JPG', 'LGA_775_CPU_Socket.jpg'], ['Intel_Core_2_Duo_E7300_CPU.jpg'], ['Intel_CPU_Core_i7_2600K_Sandy_Bridge_top.jpg'], ['AMD_Ryzen_7_1800X.jpg', 'Socket_AM4.jpg'], ['Intel_CPU_Core_i7_12700K_Alder_Lake_top.jpg', '2023_Podstawka_LGA_1700.jpg'], ['AM5_Socket_Open.jpg']],
       ram: [['IBM_PC_Motherboard_(1981).jpg'], ['30_pin_SIMM_-_1Mo_-_taken_from_an_Atari_STE.jpg'], ['Edoram.jpg', 'SIMM_30_68_72.png'], ['Sdr_sdram.jpg', '168_pin_and_184_pin_DIMM.jpg'], ['DDR-SDRAM-Module.jpg'], ['PC2-6400U-666_2GB.jpg', 'Notch_position_between_DDR_and_DDR2.jpg'], ['2015_Pamięć_DDR3_1GB.jpg'], ['RAM_Module_(SDRAM-DDR4).jpg'], ['DDR5_SDRAM_IMGP6304_smial_wp.jpg'], ['DDR5_SDRAM_(with_scale)_IMGP6298_smial_wp.jpg']],
-      disco: [['IBM_350_RAMAC.jpg'], ['Floppy_disks_-_8_inch,_5.25_inch,_3.5_inch_(17361863025).jpg'], ['Seagate_Technology_ST-506.png'], ['Early_90s_Hard_Disk_Drive.jpg'], ['200_Gb_7200_rpm_Western_digital_ide_hard_drive.jpg'], ['Serial_ATA_hard_disk.jpg', 'SATA_cable.jpg'], ['2015_Złącza_SATA_w_dysku_SSD.jpg'], ['MSATA_SATA_M.2_NVMeSSD.jpg'], ['SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg'], ['M.2_connector_on_a_computer_motherboard.jpg'], ['Seagate,_Ironwolf,_NAS,_Harddrive.jpg']],
+      disco: [['IBM_350_RAMAC.jpg'], ['Floppy_disks_-_8_inch,_5.25_inch,_3.5_inch_(17361863025).jpg'], ['Seagate_Technology_ST-506.png'], ['Early_90s_Hard_Disk_Drive.jpg'], ['200_Gb_7200_rpm_Western_digital_ide_hard_drive.jpg'], ['Serial_ATA_hard_disk.jpg', 'SATA_cable.jpg'], ['MSATA_SATA_M.2_NVMeSSD.jpg', '2015_Złącza_SATA_w_dysku_SSD.jpg'], ['SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg', 'M.2_connector_on_a_computer_motherboard.jpg'], ['SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg'], ['M.2_connector_on_a_computer_motherboard.jpg'], ['Seagate,_Ironwolf,_NAS,_Harddrive.jpg']],
       video: [['IBM_Color_Graphics_Adapter.jpg'], ['IBM_VGA_graphics_card.jpg'], ['KL_Diamond_Monster3D_Voodoo_1.jpg'], ['VisionTek_GeForce_256.jpg'], ['NVIDIA_GeForce_8800_GTX_Board.jpg'], ['2023_MSI_GeForce_RTX_2080_Gaming_X_Trio_(1).jpg'], ['Nvidia_12VHPWR_adapter.jpg'], ['Asus_Strix_RTX_4090_operational.jpg']],
       fuente: [['Ibm_5150_inthebox_edit.jpg'], ['At-netzteil.jpg'], ['Power_Supply_ATX-450PNF.jpg', 'ATX_PS_ATX_connector.jpg'], ['Thermaltake_TR2-430NW.jpg', 'ATX_Power_connectors_24pin_8pin_4pin_PSU.jpg'], ['24-pin_ATX_power_plug_from_a_Seasonic_PSU_20131105.jpg', 'ATX_Power_connectors_24pin_8pin_4pin_Motherboard.jpg'], ['PSU_Xilence_1000W.JPG'], ['Nvidia_12VHPWR_adapter,_output_side.jpg'], ['Be_quiet!_Straight_Power_12_1200W_20240405_HOF1650-HDR_RAW-Export_000105.png', 'Stromkabel_zum_be_quiet!_Straight_Power_12_1200W_20240405_HOF1605-HDR_RAW-Export_000096.png', 'Full_modular_ATX_power_supply_unit.jpg']]
     };
@@ -7943,6 +7967,28 @@ body.lb-on { overflow: hidden; }
   /* ---------- Diccionario visual: cada ítem con imagen, definición y analogía ---------- */
   var SV = function (b) { return '<svg viewBox="0 0 64 64" class="vz-svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + b + '</svg>'; };
   var ICO = {
+    placa: SV('<rect x="6" y="6" width="52" height="52" rx="3"/><rect x="14" y="13" width="14" height="14" rx="1"/><path d="M34 12v18M38 12v18M42 12v18"/><path d="M12 36h30M12 42h30M12 48h22"/><circle cx="50" cy="48" r="4"/><path d="M6 18h-3M6 24h-3M50 6v-3"/>'),
+    cpu: SV('<rect x="14" y="14" width="36" height="36" rx="4"/><rect x="22" y="22" width="20" height="20" rx="2"/><text x="32" y="36" font-size="9" text-anchor="middle" fill="currentColor" stroke="none" font-weight="800">CPU</text><path d="M20 8v6M26 8v6M32 8v6M38 8v6M44 8v6M20 50v6M26 50v6M32 50v6M38 50v6M44 50v6M8 20h6M8 26h6M8 32h6M8 38h6M8 44h6M50 20h6M50 26h6M50 32h6M50 38h6M50 44h6"/>'),
+    socket: SV('<rect x="10" y="10" width="40" height="44" rx="3"/><rect x="17" y="17" width="26" height="26" rx="1"/><path d="M21 22h2M27 22h2M33 22h2M39 22h0M21 28h2M27 28h2M33 28h2M21 34h2M27 34h2M33 34h2M21 40h2M27 40h2M33 40h2"/><path d="M50 14h6v34"/><circle cx="56" cy="50" r="2.5"/>'),
+    ram: SV('<rect x="4" y="18" width="56" height="22" rx="2"/><rect x="9" y="22" width="8" height="10"/><rect x="21" y="22" width="8" height="10"/><rect x="35" y="22" width="8" height="10"/><rect x="47" y="22" width="8" height="10"/><path d="M4 40v6h26v-3h4v3h26v-6"/><path d="M8 46v-2M12 46v-2M16 46v-2M20 46v-2M24 46v-2M40 46v-2M44 46v-2M48 46v-2M52 46v-2M56 46v-2"/>'),
+    cache: SV('<rect x="10" y="10" width="44" height="44" rx="4"/><rect x="16" y="16" width="14" height="14" rx="1"/><rect x="34" y="16" width="14" height="14" rx="1"/><rect x="16" y="36" width="32" height="12" rx="1"/><text x="32" y="46" font-size="8" text-anchor="middle" fill="currentColor" stroke="none" font-weight="800">L1 L2 L3</text>'),
+    registros: SV('<rect x="14" y="8" width="36" height="10" rx="2"/><rect x="14" y="22" width="36" height="10" rx="2"/><rect x="14" y="36" width="36" height="10" rx="2"/><rect x="14" y="50" width="36" height="8" rx="2"/><path d="M20 13h8M20 27h12M20 41h6"/><path d="M6 27h6M52 41h6"/>'),
+    hdd: SV('<rect x="10" y="6" width="44" height="52" rx="4"/><circle cx="32" cy="28" r="15"/><circle cx="32" cy="28" r="3"/><path d="M46 48L36 31"/><circle cx="46" cy="48" r="3"/><circle cx="15" cy="11" r="1.5" fill="currentColor"/><circle cx="49" cy="11" r="1.5" fill="currentColor"/>'),
+    ssd: SV('<rect x="8" y="12" width="48" height="40" rx="4"/><rect x="14" y="18" width="16" height="12" rx="1"/><rect x="34" y="18" width="16" height="12" rx="1"/><rect x="14" y="34" width="16" height="12" rx="1"/><rect x="34" y="34" width="10" height="8" rx="1"/><path d="M8 26h-4M8 32h-4M8 38h-4"/>'),
+    m2: SV('<path d="M4 24h48a4 4 0 014 4v8a4 4 0 01-4 4H4"/><path d="M4 24v5h3v6H4v5"/><rect x="14" y="27" width="10" height="10" rx="1"/><rect x="28" y="27" width="10" height="10" rx="1"/><rect x="42" y="28" width="6" height="8" rx="1"/><circle cx="54" cy="32" r="2"/>'),
+    sata: SV('<path d="M6 40c14 0 14-16 28-16h6"/><path d="M40 16h16v16H40z"/><path d="M44 24h8"/><path d="M40 16l-4 4v8l4 4"/><path d="M6 44c14 0 18-6 26-8" stroke-dasharray="1 4"/>'),
+    psu: SV('<rect x="6" y="12" width="52" height="40" rx="3"/><circle cx="24" cy="32" r="12"/><path d="M24 20v24M12 32h24M16 24l16 16M32 24L16 40"/><rect x="42" y="18" width="10" height="8" rx="1"/><path d="M42 36h10M42 42h10"/><path d="M47 26v4"/>'),
+    conector: SV('<rect x="8" y="16" width="48" height="26" rx="3"/><path d="M14 22h4v6h-4zM22 22h4v6h-4zM30 22h4v6h-4zM38 22h4v6h-4zM46 22h4v6h-4zM14 32h4v6h-4zM22 32h4v6h-4zM30 32h4v6h-4zM38 32h4v6h-4zM46 32h4v6h-4z"/><path d="M28 16v-6h8v6"/><path d="M14 42v10M24 42v10M34 42v10M44 42v10"/>'),
+    eps: SV('<rect x="14" y="14" width="36" height="28" rx="3"/><path d="M20 20h4v6h-4zM28 20h4v6h-4zM36 20h4v6h-4zM44 20h0M20 30h4v6h-4zM28 30h4v6h-4zM36 30h4v6h-4z"/><path d="M32 14V6"/><path d="M20 42v12M28 42v12M36 42v12M44 42v12"/><text x="46" y="28" font-size="9" fill="currentColor" stroke="none" font-weight="800">8</text>'),
+    hpwr: SV('<rect x="6" y="18" width="52" height="16" rx="3"/><path d="M10 22h3v8h-3zM16 22h3v8h-3zM22 22h3v8h-3zM28 22h3v8h-3zM34 22h3v8h-3zM40 22h3v8h-3zM46 22h3v8h-3zM52 22h3v8h-3z"/><path d="M10 14h44" stroke-dasharray="2 3"/><path d="M12 34v18M20 34v18M28 34v18M36 34v18M44 34v18M52 34v18"/>'),
+    modular: SV('<rect x="8" y="10" width="48" height="44" rx="3"/><rect x="14" y="16" width="14" height="10" rx="1"/><rect x="34" y="16" width="16" height="10" rx="1"/><rect x="14" y="32" width="10" height="8" rx="1"/><rect x="28" y="32" width="10" height="8" rx="1"/><rect x="42" y="32" width="8" height="8" rx="1"/><rect x="14" y="44" width="10" height="6" rx="1"/><rect x="28" y="44" width="10" height="6" rx="1"/>'),
+    ochenta: SV('<circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="18"/><text x="32" y="32" font-size="14" text-anchor="middle" fill="currentColor" stroke="none" font-weight="800">80</text><text x="32" y="43" font-size="8" text-anchor="middle" fill="currentColor" stroke="none" font-weight="800">PLUS</text>'),
+    gpu: SV('<rect x="4" y="14" width="52" height="30" rx="3"/><circle cx="20" cy="29" r="9"/><circle cx="40" cy="29" r="9"/><path d="M20 20v18M11 29h18M40 20v18M31 29h18"/><path d="M10 44v8h28v-8"/><path d="M14 48h2M20 48h2M26 48h2M32 48h2"/><path d="M56 18h4v22h-4"/>'),
+    ranura: SV('<rect x="6" y="24" width="52" height="12" rx="2"/><path d="M10 30h30M44 30h10"/><path d="M41 24v12"/><path d="M6 44h52M6 50h52" stroke-dasharray="3 3"/><text x="32" y="18" font-size="9" text-anchor="middle" fill="currentColor" stroke="none" font-weight="800">x16</text>'),
+    ranuravieja: SV('<rect x="6" y="18" width="52" height="10" rx="2"/><rect x="6" y="36" width="52" height="10" rx="2"/><path d="M10 23h40M10 41h40"/><path d="M52 18v10M52 36v10"/>'),
+    usb: SV('<path d="M24 6h16v14H24z"/><path d="M28 11h2M34 11h2"/><path d="M20 20h24v12c0 8-5 12-12 12s-12-4-12-12z"/><path d="M32 44v14"/>'),
+    disquete: SV('<path d="M8 8h40l8 8v40H8z"/><rect x="18" y="8" width="24" height="16" rx="1"/><rect x="34" y="11" width="5" height="10"/><rect x="16" y="34" width="32" height="22" rx="1"/><path d="M22 42h20M22 48h14"/>'),
+    pcvieja: SV('<rect x="10" y="6" width="44" height="30" rx="3"/><rect x="16" y="12" width="32" height="18" rx="1"/><path d="M20 18h10M20 23h16"/><rect x="6" y="40" width="52" height="12" rx="2"/><path d="M14 46h14M40 46h8"/><path d="M12 58h40"/>'),
     gabinete: SV('<rect x="18" y="6" width="28" height="52" rx="3"/><circle cx="32" cy="16" r="3"/><path d="M24 26h16M24 31h16M24 36h16"/><circle cx="26" cy="50" r="1.5" fill="currentColor"/>'),
     cooler: SV('<rect x="10" y="10" width="44" height="44" rx="6"/><circle cx="32" cy="32" r="5"/><path d="M32 27c2-8 10-10 12-6M37 32c8 2 10 10 6 12M32 37c-2 8-10 10-12 6M27 32c-8-2-10-10-6-12"/>'),
     disipador: SV('<rect x="10" y="44" width="44" height="8" rx="2"/><path d="M14 44V16M22 44V12M30 44V16M38 44V12M46 44V16M54 44V20"/>'),
@@ -8051,35 +8097,35 @@ body.lb-on { overflow: hidden; }
     ['tarjeta', 'Tarjeta de memoria', 'tarjeta (de memoria|sd)', null, 'tarjeta', 'Memoria flash chiquita que usan celulares y cámaras.', 'Es un pendrive en miniatura.'],
     ['externo', 'Disco externo', 'disco externo|disco port[aá]til', null, 'externo', 'Disco que se conecta por USB para guardar copias de seguridad grandes.', 'Es un ropero portátil para tus archivos.'],
     ['cd', 'CD y DVD', '\\bcd\\b|\\bdvd\\b|cd-r|dvd-r|lectora', null, 'cd', 'Discos ópticos que se leen con un láser: CD 700 MB, DVD 4,7 GB.', 'Es como un disco de vinilo que se lee con luz.'],
-    ['disquete', 'Disquete', 'disquete', 'Floppy_disks_-_8_inch,_5.25_inch,_3.5_inch_(17361863025).jpg', 'tarjeta', 'Disco magnético viejo y flexible: el de 3,5" guardaba 1,44 MB.', 'Es el abuelo del pendrive.'],
+    ['disquete', 'Disquete', 'disquete', null, 'disquete', 'Disco magnético viejo y flexible: el de 3,5" guardaba 1,44 MB.', 'Es el abuelo del pendrive.'],
     ['router', 'Router', 'router', null, 'router', 'Dispositivo de comunicación que reparte internet a varias computadoras y celulares.', 'Es el cartero que lleva cada paquete de datos a su casa.'],
     ['modem', 'Módem', 'm[oó]dem', null, 'router', 'Dispositivo que conecta la casa o la escuela con la línea de internet.', 'Es el traductor entre tu red y la de la empresa de internet.'],
     ['red', 'Placa de red', 'placa de red|rj-45|ethernet', null, 'red', 'Dispositivo de comunicación para conectar la PC a una red con cable (RJ-45) o wifi.', 'Es el teléfono de la computadora.'],
     ['gabinete', 'Gabinete', 'gabinete|torre', null, 'gabinete', 'La caja de metal o plástico que protege los componentes internos.', 'Es la casa de las piezas de la PC.'],
-    ['placa', 'Placa madre', 'placa madre|motherboard', 'Motherboard_2005.JPG', 'chip', 'Circuito principal: conecta, alimenta y comunica a todos los componentes.', 'Es como una ciudad: sus pistas son las calles por donde viajan los datos.'],
-    ['cpu', 'Procesador (CPU)', 'procesador|\\bcpu\\b|microprocesador', 'Intel_CPU_Core_i7_12700K_Alder_Lake_top.jpg', 'chip', 'El chip que ejecuta las instrucciones de los programas y hace los cálculos.', 'Es el cerebro de la computadora.'],
-    ['socket', 'Socket (zócalo)', 'socket|z[oó]calo', 'AM5_Socket_Open.jpg', 'chip', 'El lugar de la placa madre donde se coloca el procesador.', 'Es la cama del procesador: tiene su forma exacta.'],
-    ['ram', 'Memoria RAM', 'memoria ram|\\bram\\b|dimm', 'RAM_Module_(SDRAM-DDR4).jpg', 'chip', 'Memoria principal de trabajo: guarda lo que estás usando; se borra al apagar.', 'Es la mesa de trabajo: cuanto más grande, más cosas tenés a mano.'],
-    ['ddr3', 'DDR3', 'ddr3', '2015_Pamięć_DDR3_1GB.jpg', 'chip', 'Generación de RAM de 2007: 240 pines y 1,5 V.', 'Es el modelo anterior: ya no entra en placas nuevas.'],
-    ['ddr5', 'DDR5', 'ddr5', 'DDR5_SDRAM_IMGP6304_smial_wp.jpg', 'chip', 'Generación de RAM de 2020: 288 pines, 1,1 V y su propio regulador.', 'Es la RAM más nueva y rápida.'],
+    ['placa', 'Placa madre', 'placa madre|motherboard', null, 'placa', 'Circuito principal: conecta, alimenta y comunica a todos los componentes.', 'Es como una ciudad: sus pistas son las calles por donde viajan los datos.'],
+    ['cpu', 'Procesador (CPU)', 'procesador|\\bcpu\\b|microprocesador', null, 'cpu', 'El chip que ejecuta las instrucciones de los programas y hace los cálculos.', 'Es el cerebro de la computadora.'],
+    ['socket', 'Socket (zócalo)', 'socket|z[oó]calo', null, 'socket', 'El lugar de la placa madre donde se coloca el procesador.', 'Es la cama del procesador: tiene su forma exacta.'],
+    ['ram', 'Memoria RAM', 'memoria ram|\\bram\\b|dimm', null, 'ram', 'Memoria principal de trabajo: guarda lo que estás usando; se borra al apagar.', 'Es la mesa de trabajo: cuanto más grande, más cosas tenés a mano.'],
+    ['ddr3', 'DDR3', 'ddr3', null, 'ram', 'Generación de RAM de 2007: 240 pines y 1,5 V.', 'Es el modelo anterior: ya no entra en placas nuevas.'],
+    ['ddr5', 'DDR5', 'ddr5', null, 'ram', 'Generación de RAM de 2020: 288 pines, 1,1 V y su propio regulador.', 'Es la RAM más nueva y rápida.'],
     ['rom', 'Memoria ROM', '\\brom\\b', null, 'bios', 'Memoria de solo lectura y permanente: guarda el firmware para arrancar.', 'Es un libro de instrucciones que viene grabado de fábrica.'],
-    ['cache', 'Memoria caché', 'cach[eé]', null, 'chip', 'Memoria muy rápida dentro del procesador para lo que se usa todo el tiempo.', 'Es el bolsillo del procesador: lo más usado, siempre a mano.'],
-    ['hdd', 'Disco rígido (HDD)', 'disco r[ií]gido|\\bhdd\\b|disco duro', 'Seagate,_Ironwolf,_NAS,_Harddrive.jpg', 'externo', 'Disco magnético con platos que giran y un cabezal que lee y escribe.', 'Es como un tocadiscos que guarda datos.'],
-    ['ssd', 'SSD', '\\bssd\\b|estado s[oó]lido', '2015_Złącza_SATA_w_dysku_SSD.jpg', 'chip', 'Disco electrónico con memoria flash, sin partes móviles: muy rápido.', 'Es un pendrive gigante y rapidísimo.'],
-    ['m2', 'M.2 NVMe', 'm\\.2|nvme', 'SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg', 'chip', 'Formato de disco en forma de tarjetita que se atornilla en la placa; NVMe viaja por PCIe.', 'Es un chicle que guarda terabytes.'],
-    ['sata', 'SATA', '\\bsata\\b', 'SATA_cable.jpg', 'bus', 'Interfaz con cable fino para discos y lectoras (hasta unos 600 MB/s).', 'Es la ruta de los discos.'],
-    ['fuente', 'Fuente de alimentación', 'fuente de alimentaci[oó]n|la fuente convierte|fuentes? conmutadas?|cambiar una fuente|la fuente vieja|fuente nueva', 'Power_Supply_ATX-450PNF.jpg', 'rayo', 'Convierte la corriente alterna de 220 V en continua de 12, 5 y 3,3 V.', 'Es el corazón: bombea energía a todas las piezas.'],
-    ['atx24', 'Conector de 24 pines', '24 pines|atx de 24', '24-pin_ATX_power_plug_from_a_Seasonic_PSU_20131105.jpg', 'rayo', 'El conector principal que alimenta a la placa madre.', 'Es el cordón umbilical de la placa.'],
-    ['eps', 'Conector EPS (CPU)', '\\beps\\b|8 pines', 'ATX_Power_connectors_24pin_8pin_4pin_PSU.jpg', 'rayo', 'Conector de 8 pines (4+4) que alimenta al procesador.', 'Es la comida especial del procesador.'],
-    ['hpwr', 'Conector 12V-2x6', '12vhpwr|12v-2x6', 'Nvidia_12VHPWR_adapter.jpg', 'rayo', 'Conector de 16 pines para las placas de video potentes (hasta 600 W).', 'Es la manguera grande para la placa de video.'],
-    ['ochenta', '80 PLUS', '80 plus', '80_Plus_Gold.svg', 'medalla', 'Certificación de eficiencia: cuanto más alta, menos energía se pierde en calor.', 'Es como la etiqueta de consumo de una heladera.'],
-    ['modular', 'Fuente modular', 'modular', 'Full_modular_ATX_power_supply_unit.jpg', 'rayo', 'Fuente en la que los cables se enchufan y se sacan según lo que necesites.', 'Es como una zapatilla eléctrica con cables a elección.'],
-    ['gpu', 'Placa de video (GPU)', 'placa de video|\\bgpu\\b', '2023_MSI_GeForce_RTX_2080_Gaming_X_Trio_(1).jpg', 'monitor', 'Placa con un procesador gráfico de miles de núcleos que dibuja la imagen.', 'Es un equipo de miles de dibujantes trabajando a la vez.'],
-    ['pcie', 'PCI Express', 'pci express|pcie', 'PCI_und_PCIe_Slots.jpg', 'bus', 'Bus serie por carriles (x1, x4, x16) para placas de video y discos NVMe.', 'Es una autopista: más carriles, más datos a la vez.'],
-    ['pci', 'PCI', '\\bpci\\b(?! express)', 'Pci-slots.jpg', 'bus', 'Ranuras blancas de 1992 para placas de sonido, red o módem.', 'Es la ruta vieja que reemplazó la autopista PCIe.'],
-    ['agp', 'AGP', '\\bagp\\b', 'AGP_and_PCI_slots_at_ECS_P4VMM2_motherboard.JPG', 'bus', 'Ranura marrón de 1997 solo para la placa de video.', 'Fue un carril exclusivo para el video.'],
-    ['isa', 'ISA', '\\bisa\\b', 'IBM_PC_Motherboard_(1981).jpg', 'bus', 'Ranuras negras y largas de las primeras PC (1981).', 'Es el camino de tierra de las primeras PC.'],
-    ['usb', 'USB', '\\busb\\b', null, 'pendrive', 'Puerto universal para conectar periféricos: teclado, mouse, pendrive, impresora.', 'Es el enchufe que sirve para casi todo.'],
+    ['cache', 'Memoria caché', 'cach[eé]', null, 'cache', 'Memoria muy rápida dentro del procesador para lo que se usa todo el tiempo.', 'Es el bolsillo del procesador: lo más usado, siempre a mano.'],
+    ['hdd', 'Disco rígido (HDD)', 'disco r[ií]gido|\\bhdd\\b|disco duro', null, 'hdd', 'Disco magnético con platos que giran y un cabezal que lee y escribe.', 'Es como un tocadiscos que guarda datos.'],
+    ['ssd', 'SSD', '\\bssd\\b|estado s[oó]lido', null, 'ssd', 'Disco electrónico con memoria flash, sin partes móviles: muy rápido.', 'Es un pendrive gigante y rapidísimo.'],
+    ['m2', 'M.2 NVMe', 'm\\.2|nvme', null, 'm2', 'Formato de disco en forma de tarjetita que se atornilla en la placa; NVMe viaja por PCIe.', 'Es un chicle que guarda terabytes.'],
+    ['sata', 'SATA', '\\bsata\\b', null, 'sata', 'Interfaz con cable fino para discos y lectoras (hasta unos 600 MB/s).', 'Es la ruta de los discos.'],
+    ['fuente', 'Fuente de alimentación', 'fuente de alimentaci[oó]n|la fuente convierte|fuentes? conmutadas?|cambiar una fuente|la fuente vieja|fuente nueva', null, 'psu', 'Convierte la corriente alterna de 220 V en continua de 12, 5 y 3,3 V.', 'Es el corazón: bombea energía a todas las piezas.'],
+    ['atx24', 'Conector de 24 pines', '24 pines|atx de 24', null, 'conector', 'El conector principal que alimenta a la placa madre.', 'Es el cordón umbilical de la placa.'],
+    ['eps', 'Conector EPS (CPU)', '\\beps\\b|8 pines', null, 'eps', 'Conector de 8 pines (4+4) que alimenta al procesador.', 'Es la comida especial del procesador.'],
+    ['hpwr', 'Conector 12V-2x6', '12vhpwr|12v-2x6', null, 'hpwr', 'Conector de 16 pines para las placas de video potentes (hasta 600 W).', 'Es la manguera grande para la placa de video.'],
+    ['ochenta', '80 PLUS', '80 plus', null, 'ochenta', 'Certificación de eficiencia: cuanto más alta, menos energía se pierde en calor.', 'Es como la etiqueta de consumo de una heladera.'],
+    ['modular', 'Fuente modular', 'modular', null, 'modular', 'Fuente en la que los cables se enchufan y se sacan según lo que necesites.', 'Es como una zapatilla eléctrica con cables a elección.'],
+    ['gpu', 'Placa de video (GPU)', 'placa de video|\\bgpu\\b', null, 'gpu', 'Placa con un procesador gráfico de miles de núcleos que dibuja la imagen.', 'Es un equipo de miles de dibujantes trabajando a la vez.'],
+    ['pcie', 'PCI Express', 'pci express|pcie', null, 'ranura', 'Bus serie por carriles (x1, x4, x16) para placas de video y discos NVMe.', 'Es una autopista: más carriles, más datos a la vez.'],
+    ['pci', 'PCI', '\\bpci\\b(?! express)', null, 'ranuravieja', 'Ranuras blancas de 1992 para placas de sonido, red o módem.', 'Es la ruta vieja que reemplazó la autopista PCIe.'],
+    ['agp', 'AGP', '\\bagp\\b', null, 'ranuravieja', 'Ranura marrón de 1997 solo para la placa de video.', 'Fue un carril exclusivo para el video.'],
+    ['isa', 'ISA', '\\bisa\\b(?! \\(x86)', null, 'ranuravieja', 'Ranuras negras y largas de las primeras PC (1981).', 'Es el camino de tierra de las primeras PC.'],
+    ['usb', 'USB', '\\busb\\b', null, 'usb', 'Puerto universal para conectar periféricos: teclado, mouse, pendrive, impresora.', 'Es el enchufe que sirve para casi todo.'],
     ['bus', 'Bus', '\\bbus(es)?\\b', null, 'bus', 'Conjunto de pistas por donde viajan datos, direcciones y señales de control.', 'Son las calles de la placa madre.'],
     ['cooler', 'Cooler', 'cooler|ventilador', null, 'cooler', 'Ventilador que enfría el procesador u otras piezas (refrigeración activa).', 'Es el abanico de la PC.'],
     ['disipador', 'Disipador', 'disipador|heatpipe', null, 'disipador', 'Pieza de aluminio o cobre con aletas que saca el calor sin moverse (pasiva).', 'Es como el radiador de un auto.'],
@@ -8090,7 +8136,7 @@ body.lb-on { overflow: hidden; }
     ['chipset', 'Chipset', 'chipset|puente (sur|norte)', null, 'chip', 'Chip de la placa que coordina la comunicación con discos, USB, audio y red.', 'Es el policía de tránsito de la placa.'],
     ['alu', 'ALU', '\\balu\\b|aritm[eé]tico', null, 'alu', 'La unidad del procesador que hace las cuentas y las comparaciones.', 'Es la calculadora interna del procesador.'],
     ['uc', 'Unidad de control', 'unidad de control', null, 'flujo', 'Parte del procesador que lee las instrucciones y dirige a las demás partes.', 'Es el director de la orquesta.'],
-    ['registros', 'Registros', 'registros?\\b', null, 'chip', 'Cajitas de memoria ultrarrápida dentro del procesador.', 'Son los dedos donde el procesador cuenta.'],
+    ['registros', 'Registros', 'registros?\\b', null, 'registros', 'Cajitas de memoria ultrarrápida dentro del procesador.', 'Son los dedos donde el procesador cuenta.'],
     ['reloj', 'Reloj del procesador', 'reloj', null, 'reloj', 'Marca el ritmo: cada tic es un paso del procesador (GHz = miles de millones por segundo).', 'Es el metrónomo que marca el ritmo de la música.'],
     ['bits', 'Bit y byte', '\\bbits?\\b|\\bbytes?\\b', null, 'bits', 'El bit vale 0 o 1; 8 bits forman 1 byte, que alcanza para una letra.', 'El bit es una lamparita: prendida (1) o apagada (0).'],
     ['binario', 'Sistema binario', 'binario', null, 'bits', 'Sistema de numeración con solo 0 y 1, el idioma interno de la PC.', 'Es un idioma con solo dos letras.'],
@@ -8121,7 +8167,7 @@ body.lb-on { overflow: hidden; }
     ['phishing', 'Phishing', 'phishing|enga[ñn]o', null, 'anzuelo', 'Mensajes falsos que imitan a un banco o un juego para robar datos.', 'Es un anzuelo: parece comida, pero es una trampa.'],
     ['backup', 'Copia de seguridad', 'copia de seguridad|backup|la nube', null, 'nube', 'Guardar los archivos en otro lugar por si se pierden.', 'Es como tener una llave de repuesto.'],
     ['valvula', 'Válvula de vacío', 'v[aá]lvula|eniac', null, 'valvula', 'Tubo de vidrio que funcionaba como interruptor en las primeras computadoras.', 'Es como una lamparita que hacía cuentas.'],
-    ['ibmpc', 'IBM PC (1981)', 'ibm pc|ibm 5150', 'Ibm_5150_inthebox_edit.jpg', 'torre', 'La computadora personal de IBM que dio origen a las PC compatibles.', 'Es la abuela de tu computadora.'],
+    ['ibmpc', 'IBM PC (1981)', 'ibm pc|ibm 5150', null, 'pcvieja', 'La computadora personal de IBM que dio origen a las PC compatibles.', 'Es la abuela de tu computadora.'],
     ['ford', 'Ford modelo T y línea de montaje', 'ford|modelo t\\b|l[ií]nea de montaje', null, 'linea', 'Desde 1913 el auto avanza por la línea y cada operario repite una tarea.', 'Es como una cadena de manos pasando ladrillos.'],
     ['taylor', 'Taylorismo', 'taylor', null, 'crono', 'Organización científica del trabajo: tiempos y movimientos cronometrados.', 'Es como un entrenador con cronómetro.'],
     ['kanban', 'Kanban', 'kanban', null, 'kanban', 'Tarjetas que avisan qué hay que reponer, sin acumular stock.', 'Es la lista del súper que se anota cuando algo se termina.'],
@@ -8387,7 +8433,13 @@ body.lb-on { overflow: hidden; }
     rcal: L('resistencias', 'Calculadora de resistencias', 'De colores a ohms y de ohms a colores.', { res: 'res-calc' }),
     rlee: L('resistencias', 'Juego: leé la resistencia', 'Mirá los colores y elegí su valor.', { res: 'res-leer' }),
     rarm: L('resistencias', 'Juego: armá la resistencia', 'Pintá las bandas para un valor pedido.', { res: 'res-armar' }),
-    rmed: L('resistencias', 'Juego: ¿pasa el control?', 'Medí con el multímetro y compará con la tolerancia.', { res: 'res-medir' })
+    rmed: L('resistencias', 'Juego: ¿pasa el control?', 'Medí con el multímetro y compará con la tolerancia.', { res: 'res-medir' }),
+    ten: L('tension', 'Tensión (voltaje)', 'Qué es, cómo se mide y los colores de la fuente.', { mag: 'ten-intro' }),
+    tenj: L('tension', 'Juego: el multímetro (tensión)', 'Selector, bornes y conexión en paralelo.', { mag: 'ten-conectar' }),
+    tenm: L('tension', 'Juego: ¿pasa el control? (fuente)', 'Medí los rieles de la fuente y la pila CMOS.', { mag: 'ten-medir' }),
+    cor: L('corriente', 'Corriente (intensidad)', 'Qué es, cómo se mide y cuánto consume cada pieza.', { mag: 'cor-intro' }),
+    corj: L('corriente', 'Juego: ¿aguanta?', 'Puertos, cables y tomacorrientes.', { mag: 'cor-medir' }),
+    corc: L('corriente', 'Juego: calculá la corriente', 'Problemas con la ley de Ohm.', { mag: 'cor-ohm' })
   };
   function H(c, t, d) { return L('historia', 'Historia: ' + t, d, { hcat: c }); }
   function E(c, t, d) { return L('historia', 'Juego de historia: ' + t, d, { evo: c }); }
@@ -8417,10 +8469,10 @@ body.lb-on { overflow: hidden; }
           { t: 'Organización y estructura de la computadora', temas: 'Guía 2 · CPU, memoria y entrada/salida · bus · sistema binario · tipos de dispositivos · RAM, ROM y caché',
             items: ['gen-comp', 'c4-org', 'disp5', 'memorias', 'binario', 'capacidad', 'gen-orden', LK.bas, LK.ele, 'gen-quiz', 'cap-quiz'] },
           { t: 'Calor, electricidad y electrónica', temas: 'Práctico 3 · componentes que generan calor · refrigeración activa y pasiva · conducción, convección y radiación · efecto térmico de la corriente',
-            items: ['calor-read', 'calor-sort', 'calor-transf', LK.ohm, 'calor-quiz'] }] },
+            items: ['calor-read', LK.ten, LK.cor, 'calor-sort', 'calor-transf', LK.ohm, LK.tenj, LK.corc, 'calor-quiz'] }] },
         { t: '2º trimestre', ejes: [
           { t: 'Electrónica en la PC', temas: 'Resistencias y código de colores · Ley de Ohm · componentes de la fuente',
-            items: [LK.rcol, LK.rcal, LK.rlee, LK.rarm, LK.rmed, LK.fue] },
+            items: [LK.rcol, LK.rcal, LK.rlee, LK.rarm, LK.rmed, LK.fue, LK.tenm, LK.corj] },
           { t: 'La placa madre', temas: 'Trabajo práctico 4 · socket LGA/PGA · ranuras de RAM · chipset · PCI Express · SATA y M.2 · panel de puertos · BIOS/UEFI · pila CMOS',
             items: [H('placa', 'placas madre', 'De 1981 a hoy, con fotos.'), H('ram', 'memoria RAM', 'De la SIMM a la DDR5.'), LK.pla, 'placa-partes', 'placa-armado', LK.fro, LK.cab, E('placa', 'placas madre', 'Armá placas de cada época.'), E('ram', 'memoria RAM', 'Cada época con su ranura.'), 'placa-quiz'] }] },
         { t: '3er trimestre', ejes: [
@@ -8433,7 +8485,7 @@ body.lb-on { overflow: hidden; }
       tri: [
         { t: '1er trimestre', ejes: [
           { t: 'Eje 1 · La fuente de alimentación', temas: 'CA y CC · tensión, corriente, potencia y resistencia · etapas · etiqueta · ATX/EPS · 80 PLUS · modulares · conectores · multímetro',
-            items: ['fuente-read', H('fuente', 'fuentes', 'De AT a ATX 3.1.'), LK.fue, 'fuente-orden', 'conectores', 'electronicos', 'cambiar-fuente', LK.cab, E('fuente', 'fuentes', 'Los conectores de cada época.'), LK.ohm, LK.rmed] },
+            items: ['fuente-read', H('fuente', 'fuentes', 'De AT a ATX 3.1.'), LK.fue, 'fuente-orden', 'conectores', 'electronicos', 'cambiar-fuente', LK.cab, E('fuente', 'fuentes', 'Los conectores de cada época.'), LK.ten, LK.cor, LK.ohm, LK.tenj, LK.tenm, LK.corj, LK.corc, LK.rmed] },
           { t: 'Eje 1 · Gabinetes, buses y conectores', temas: 'Tipos de gabinete · formatos AT, ATX, ITX y BTX · buses ISA, PCI, AGP, PCIe, SATA y USB · conectores externos',
             items: ['gab-read', 'buses-read', 'gab-sort', 'buses-sort', LK.fro, LK.bas, 'formatos-quiz'] }] },
         { t: '2º trimestre', ejes: [
@@ -8474,7 +8526,7 @@ body.lb-on { overflow: hidden; }
       var txt = '';
       T.ejes.forEach(function (e) { e.items.forEach(function (it) { var A = typeof it === 'string' && ACT[it]; if (!A) return;
         if (A.k === 'read') txt += ' ' + A.html; else if (A.k === 'sort') A.items.forEach(function (x) { txt += ' ' + x[0]; }); }); });
-      var terms = gloFind(txt, 40).map(function (g) { return g.id; }).slice(0, 18);
+      var usedIc = {}, terms = gloFind(txt, 60).filter(function (g) { if (usedIc[g.ic]) return false; usedIc[g.ic] = 1; return true; }).map(function (g) { return g.id; }).slice(0, 18);
       T.extra = [];
       if (terms.length >= 6) {
         var c1 = 'tc-' + k + '-' + (ti + 1), m1 = 'mm-' + k + '-' + (ti + 1), q1 = 'iq-' + k + '-' + (ti + 1);
@@ -8504,7 +8556,7 @@ body.lb-on { overflow: hidden; }
     var KIND = { read: 'Lectura', mc: 'Preguntas', sort: 'Juego', order: 'Juego', label: 'Juego', widget: 'Herramienta y juego', cards: 'Tarjetas con imágenes', memo: 'Juego con imágenes', guide: 'Para el docente' };
     var view = null, from = null;
 
-    function linkCat(it) { return it.hcat ? 'h' : (it.go === 'evaluaciones' || it.go === 'integradora') ? 'e' : 'j'; }
+    function linkCat(it) { return it.hcat || /-intro$/.test(it.mag || '') ? 'h' : (it.go === 'evaluaciones' || it.go === 'integradora') ? 'e' : 'j'; }
     function actCat(a) { return a.k === 'read' ? 'h' : a.k === 'mc' ? 'e' : a.k === 'guide' ? 'd' : 'j'; }
     function itemTile(it, et) {
       var eje = et ? '<small class="cu-ejet">' + et + '</small>' : '';
@@ -8514,7 +8566,7 @@ body.lb-on { overflow: hidden; }
         return '<button type="button" class="w-tile cu-tile k-' + a.k + (a.ev ? ' k-ev' : '') + (a.k === 'read' ? '' : ' game') + (b != null ? ' done' : '') + '" data-act="' + it + '"><em>' + (a.ev ? 'Evaluación trimestral' : KIND[a.k]) + '</em>' + eje + '<strong>' + a.t + '</strong><span>' + a.d + '</span><b>' + st + '</b></button>';
       }
       var ex = '';
-      ['hcat', 'evo', 'res', 'replv', 'mode'].forEach(function (k) { if (it[k] != null) ex += ' data-' + k + '="' + it[k] + '"'; });
+      ['hcat', 'evo', 'res', 'mag', 'replv', 'mode'].forEach(function (k) { if (it[k] != null) ex += ' data-' + k + '="' + it[k] + '"'; });
       return '<button type="button" class="w-tile cu-tile k-link" data-go="' + it.go + '"' + ex + '><em>' + (it.hcat ? 'Historia con fotos' : linkCat(it) === 'e' ? 'Evaluación de la app' : 'Juego de la app') + '</em>' + eje + '<strong>' + it.t + '</strong><span>' + it.d + '</span><b>Abrir →</b></button>';
     }
     function ejeShort(t) { var p = t.split(' · '); return /^(Eje|Unidad)/.test(p[0]) && p[1] ? p[0] + ' · ' + p[1] : t; }
@@ -8633,7 +8685,7 @@ body.lb-on { overflow: hidden; }
         (C.a ? '<p class="cu-analog"><b>Para empezar, una comparación:</b> ' + C.a + '</p>' : '') +
         '<div class="cu-read' + (S.big ? ' big' : '') + '">' + a.html + '</div>' +
         (C.k ? '<section class="cu-clave" id="cu-clave"><h3>📌 Ideas clave <small>(lectura fácil)</small></h3><ul>' + C.k.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' + sayBtn('🔊 Escuchar las ideas clave') + '</section>' : '') +
-        (terms.length ? '<section class="cu-vis" id="cu-vis"><h3>🖼️ Las piezas y palabras de esta lectura</h3><p class="cu-sub">Tocá una foto para verla en grande.</p><div class="vz-grid">' + terms.map(vzCard).join('') + '</div></section>' : '') +
+        (terms.length ? '<section class="cu-vis" id="cu-vis"><h3>🖼️ Las piezas y palabras de esta lectura</h3><p class="cu-sub">Cada ítem con su ícono, qué es y una comparación para recordarlo.</p><div class="vz-grid">' + terms.map(vzCard).join('') + '</div></section>' : '') +
         '<section class="cu-post" id="cu-post"><h3>✍️ ¿Qué aprendí? <small>(se guarda en tu carpeta)</small></h3><div class="cu-two"><label>Antes pensaba…' + ta(id, 'antes', 'Antes pensaba que…') + '</label><label>Ahora pienso…' + ta(id, 'ahora', 'Ahora pienso que…') + '</label></div>' +
           '<label>Un titular para esta lectura (como en un diario)' + ta(id, 'titular', 'Ej.: «La fuente, el corazón que reparte energía»', 1) + '</label><small class="cu-saved" hidden>Guardado ✓</small></section>' +
         '<div class="btns cu-end">' + (nx ? '<button type="button" class="btn primary" data-act="' + nx + '">Siguiente: ' + ACT[nx].t + ' →</button>' : '') + '<button type="button" class="btn cu-back-btn">Volver al curso</button></div>';
@@ -8980,13 +9032,297 @@ body.lb-on { overflow: hidden; }
     renderHome();
   })();
 
+
+  /* ---------- Electrónica: tensión (voltaje) y corriente (intensidad) ---------- */
+  (function () {
+    var BKEY = 'arma-tu-pc-mag', best = {};
+    try { best = JSON.parse(localStorage.getItem(BKEY) || '{}') || {}; } catch (_) {}
+    function saveBest() { try { localStorage.setItem(BKEY, JSON.stringify(best)); } catch (_) {} }
+    function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+    function num(v, d) { var p = Math.pow(10, d == null ? 2 : d); return (Math.round(v * p) / p).toString().replace('.', ','); }
+    function pnum(t) { t = String(t || '').trim().replace(/\s/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'); var m = /^(-?[\d.]+)\s*(k|m|µ|u)?/i.exec(t); if (!m) return null; var v = parseFloat(m[1]); if (isNaN(v)) return null; var s = (m[2] || '').toLowerCase(); return s === 'k' ? v * 1e3 : v; }
+    function ohm(v) { return v >= 1e6 ? num(v / 1e6, 2) + ' MΩ' : v >= 1e3 ? num(v / 1e3, 2) + ' kΩ' : num(v, 1) + ' Ω'; }
+    function amp(a) { return a < 1 ? num(a * 1000, 1) + ' mA' : num(a, 2) + ' A'; }
+    var TOT = 10;
+    function hud(i, tot, ok, err, word) { return '<div class="res-hud"><span>' + word + ' <b>' + (i + 1) + '</b> de ' + tot + '</span><span>Bien: <b>' + ok + '</b></span><span>Errores: <b>' + err + '</b></span></div>'; }
+    function scoreHtml(id, ok, tot, back) {
+      var nota = Math.round(ok / tot * 100), prev = best[id];
+      if (prev == null || nota > prev) { best[id] = nota; saveBest(); }
+      var st = nota >= 90 ? 3 : nota >= 75 ? 2 : nota >= 60 ? 1 : 0, s = '';
+      for (var i = 0; i < 3; i++) s += i < st ? '★' : '<span class="off">★</span>';
+      return '<div class="res-end"><span class="label">Resultado</span><p class="res-big-val">' + nota + '<span>/100</span></p><p class="stars">' + s + '</p><p>' + ok + ' de ' + tot + ' bien. ' + (nota >= 90 ? '¡Excelente!' : nota >= 60 ? 'Bien, seguí practicando.' : 'Repasá la explicación y probá de nuevo.') + '</p>' +
+        '<p class="res-note">Tu mejor nota: ' + best[id] + '</p><div class="btns"><button type="button" class="btn primary res-again">Jugar de nuevo</button><button type="button" class="btn" data-go2="' + back + '">Volver a la explicación</button></div></div>';
+    }
+    /* multímetro dibujado: el selector apunta a V⎓, V~ o A */
+    function meter(txt, pos, label) {
+      var ang = { 'V⎓': -45, 'V~': -15, 'A': 40, 'Ω': -120 }[pos] || -45;
+      return '<svg viewBox="0 0 170 220" class="res-meter" role="img" aria-label="Multímetro: ' + (label || txt) + '"><rect x="4" y="4" width="162" height="212" rx="18" fill="#e8b730" stroke="#8a6a12" stroke-width="3"/><rect x="18" y="18" width="134" height="56" rx="6" fill="#b9c7a7" stroke="#59626d"/>' +
+        '<text x="144" y="58" text-anchor="end" font-family="var(--font-mono)" font-size="' + (txt.length > 8 ? 19 : 24) + '" font-weight="700" fill="#1b2416">' + txt + '</text><text x="26" y="34" font-family="var(--font-mono)" font-size="9" fill="#1b2416">' + pos + '</text>' +
+        '<circle cx="85" cy="130" r="38" fill="#2b3036"/><circle cx="85" cy="130" r="26" fill="#3a424c"/><rect x="82" y="92" width="6" height="22" rx="2" fill="#e8e8e8" transform="rotate(' + ang + ' 85 130)"/>' +
+        '<text x="44" y="98" font-size="9" font-weight="700" fill="#2b3036" font-family="var(--font-mono)">V⎓</text><text x="72" y="88" font-size="9" font-weight="700" fill="#2b3036" font-family="var(--font-mono)">V~</text><text x="124" y="110" font-size="9" font-weight="700" fill="#2b3036" font-family="var(--font-mono)">A</text><text x="34" y="150" font-size="10" font-weight="700" fill="#2b3036" font-family="var(--font-mono)">Ω</text>' +
+        '<circle cx="45" cy="196" r="8" fill="#c93a3a"/><circle cx="85" cy="196" r="8" fill="#141414"/><circle cx="125" cy="196" r="8" fill="#c93a3a"/><text x="45" y="214" font-size="7" text-anchor="middle" fill="#2b3036">10A</text><text x="85" y="214" font-size="7" text-anchor="middle" fill="#2b3036">COM</text><text x="125" y="214" font-size="7" text-anchor="middle" fill="#2b3036">VΩmA</text></svg>';
+    }
+    /* circuito: pila + lámpara, con el multímetro en paralelo (V) o en serie (A) */
+    function circuit(kind) {
+      var bat = '<g><rect x="30" y="70" width="40" height="60" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/><text x="50" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">+</text><text x="50" y="122" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">−</text></g>';
+      var lx = kind === 'V' ? 190 : 250, lamp = '<g><circle cx="' + lx + '" cy="100" r="22" fill="#ffe08a" stroke="#c99a26" stroke-width="3"/><path d="M' + (lx - 10) + ' 108l10-14 10 14" stroke="#8a6a12" stroke-width="2" fill="none"/></g>';
+      var M = function (x, y, t) { return '<g><circle cx="' + x + '" cy="' + y + '" r="20" fill="#e8b730" stroke="#8a6a12" stroke-width="3"/><text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" font-size="17" font-weight="800" fill="#1b2416">' + t + '</text></g>'; };
+      if (kind === 'V') return '<svg viewBox="0 0 300 200" class="mg-svg" role="img" aria-label="Circuito con el voltímetro en paralelo con la lámpara"><path d="M50 70V30h140v48M50 130v40h140v-48" stroke="currentColor" stroke-width="3" fill="none"/>' + bat + lamp + '<path d="M190 30h70v50M190 170h70v-50" stroke="#c93a3a" stroke-width="3" fill="none" stroke-dasharray="6 4"/>' + M(260, 100, 'V') + '<text x="150" y="192" text-anchor="middle" font-size="12" fill="currentColor">Voltímetro EN PARALELO: no se corta el circuito</text></svg>';
+      return '<svg viewBox="0 0 300 200" class="mg-svg" role="img" aria-label="Circuito con el amperímetro en serie"><path d="M50 70V30h80M170 30h80v48M50 130v40h200v-48" stroke="currentColor" stroke-width="3" fill="none"/>' + bat + lamp + M(150, 30, 'A') + '<text x="150" y="192" text-anchor="middle" font-size="10" fill="currentColor">Amperímetro EN SERIE: se abre el circuito y la corriente pasa por él</text></svg>';
+    }
+    function water(kind) {
+      if (kind === 'V') return '<svg viewBox="0 0 300 170" class="mg-svg" role="img" aria-label="Analogía del agua: la diferencia de altura es la tensión"><rect x="20" y="20" width="70" height="110" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="22" y="40" width="66" height="88" fill="#5aa9e6" opacity=".7"/><rect x="210" y="90" width="70" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="212" y="112" width="66" height="16" fill="#5aa9e6" opacity=".7"/><path d="M90 122h120" stroke="#5aa9e6" stroke-width="8"/><path d="M150 40v70M144 48l6-8 6 8M144 102l6 8 6-8" stroke="var(--accent)" stroke-width="3" fill="none"/><text x="160" y="80" font-size="13" font-weight="700" fill="currentColor">diferencia de altura</text><text x="150" y="160" text-anchor="middle" font-size="10.5" fill="currentColor">Tensión = la «presión» que empuja (diferencia de potencial)</text></svg>';
+      return '<svg viewBox="0 0 300 170" class="mg-svg" role="img" aria-label="Analogía del agua: el caudal es la corriente"><path d="M10 70h280M10 110h280" stroke="currentColor" stroke-width="3"/><rect x="10" y="72" width="280" height="36" fill="#5aa9e6" opacity=".55"/>' + [40, 90, 140, 190, 240].map(function (x) { return '<path d="M' + x + ' 90h26M' + (x + 20) + ' 84l6 6-6 6" stroke="#0b3d66" stroke-width="3" fill="none"/>'; }).join('') + '<text x="150" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">litros por segundo que pasan</text><text x="150" y="150" text-anchor="middle" font-size="10.5" fill="currentColor">Corriente = cuántos electrones pasan por segundo (caudal)</text></svg>';
+    }
+    function triangle(hl) {
+      function c(k) { return k === hl ? 'var(--accent)' : 'currentColor'; }
+      return '<svg viewBox="0 0 200 170" class="res-tri" role="img" aria-label="Triángulo de la ley de Ohm"><path d="M100 8 L192 162 H8 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/><path d="M42 104 H158 M100 104 V162" stroke="var(--accent)" stroke-width="3"/>' +
+        (hl === 'V' ? '<circle cx="100" cy="70" r="26" fill="var(--accent)" opacity=".25"/>' : '<circle cx="62" cy="136" r="22" fill="var(--accent)" opacity=".25"/>') +
+        '<text x="100" y="82" text-anchor="middle" font-size="34" font-weight="700" fill="' + c('V') + '">V</text><text x="62" y="146" text-anchor="middle" font-size="30" font-weight="700" fill="' + c('I') + '">I</text><text x="138" y="146" text-anchor="middle" font-size="30" font-weight="700" fill="currentColor">R</text></svg>';
+    }
+    function icon(n) { return (typeof ICO !== 'undefined' && ICO[n]) ? '<span class="mg-ic">' + ICO[n] + '</span>' : ''; }
+
+    /* ---- datos ---- */
+    var TEN_DEV = [['Pila AA o AAA', 1.5, 'pila'], ['Pila cuadrada', 9, 'bateria'], ['Pila CMOS CR2032 de la placa madre', 3, 'pila'], ['Batería de un celular', 3.7, 'bateria'], ['Puerto USB', 5, 'usb'], ['Cable amarillo de la fuente de la PC', 12, 'psu'], ['Cable rojo de la fuente de la PC', 5, 'psu'], ['Cable naranja de la fuente de la PC', 3.3, 'psu'], ['Cable violeta de la fuente (5VSB, siempre encendido)', 5, 'psu'], ['Batería de un auto', 12, 'bateria'], ['Enchufe de la casa en Argentina (alterna)', 220, 'alterna'], ['Núcleo de un procesador moderno (aprox.)', 1.2, 'cpu'], ['Memoria DDR3', 1.5, 'ram'], ['Memoria DDR4', 1.2, 'ram'], ['Memoria DDR5', 1.1, 'ram'], ['Cargador de notebook (aprox.)', 19, 'rayo']];
+    var COR_DEV = [['Un LED común', 0.02, 'rayo'], ['Un puerto USB 2.0 (máximo)', 0.5, 'usb'], ['Un puerto USB 3.0 (máximo)', 0.9, 'usb'], ['Cargador rápido USB-C (hasta)', 3, 'usb'], ['Ventilador de gabinete a 12 V (aprox.)', 0.2, 'cooler'], ['Procesador de 120 W en el riel de 12 V', 10, 'cpu'], ['Placa de video de 300 W en el riel de 12 V', 25, 'gpu'], ['Cable PCIe de 8 pines (150 W a 12 V, máximo)', 12.5, 'eps'], ['Conector 12V-2x6 (600 W a 12 V, máximo)', 50, 'hpwr'], ['Pava eléctrica de 2000 W en 220 V', 9, 'alterna'], ['Tomacorriente común de la casa (máximo)', 10, 'alterna']];
+    var RAILS = [['+12 V (amarillo)', 12, 5], ['+5 V (rojo)', 5, 5], ['+3,3 V (naranja)', 3.3, 5], ['+5 VSB (violeta)', 5, 5]];
+    function vtxt(v) { return (v >= 100 ? num(v, 0) : num(v, v < 10 ? 2 : 1)) + ' V'; }
+
+    var CFG = {
+      tension: {
+        root: 'ten-root', tag: 'Tensión (voltaje)', hl: 'V',
+        intro: 'La <b>tensión</b> o <b>voltaje</b> es la fuerza que empuja a los electrones por un circuito. Es la <b>diferencia de potencial</b> entre dos puntos y se mide en <b>voltios (V)</b>.',
+        secs: [['ten-intro', 'Qué es la tensión'], ['ten-calc', 'Calculadora'], ['ten-leer', 'Juego: ¿cuánta tensión?'], ['ten-conectar', 'Juego: el multímetro'], ['ten-medir', 'Juego: ¿pasa el control?'], ['ten-ohm', 'Ley de Ohm: calculá V']]
+      },
+      corriente: {
+        root: 'cor-root', tag: 'Corriente (intensidad)', hl: 'I',
+        intro: 'La <b>corriente</b>, <b>intensidad</b> o <b>amperaje</b> es la cantidad de electrones que pasan por un conductor en cada segundo. Se mide en <b>amperes (A)</b>.',
+        secs: [['cor-intro', 'Qué es la corriente'], ['cor-calc', 'Calculadora'], ['cor-leer', 'Juego: ¿cuánta corriente?'], ['cor-conectar', 'Juego: el multímetro'], ['cor-medir', 'Juego: ¿aguanta?'], ['cor-ohm', 'Ley de Ohm: calculá I']]
+      }
+    };
+    var GO = {};
+    window.magGo = function (id) { var k = /^ten-/.test(id) ? 'tension' : 'corriente'; if (GO[k]) { GO[k](id); try { document.getElementById(CFG[k].root).scrollIntoView({ block: 'start' }); } catch (_) {} } };
+
+    Object.keys(CFG).forEach(function (k) {
+      var C = CFG[k], root = document.getElementById(C.root); if (!root) return;
+      root.innerHTML = '<section class="panel res-head"><span class="label">Electrónica</span><h2>' + C.tag + '</h2><p>' + C.intro + '</p>' +
+        '<nav class="res-nav" aria-label="Secciones de ' + C.tag + '">' + C.secs.map(function (s) { return '<button type="button" class="btn" data-sec="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</nav></section>' +
+        C.secs.map(function (s) { return '<section class="res-sec" id="' + s[0] + '" hidden></section>'; }).join('');
+      function go(id) {
+        if (!document.getElementById(id)) id = C.secs[0][0];
+        root.querySelectorAll('.res-sec').forEach(function (s) { s.hidden = s.id !== id; });
+        root.querySelectorAll('.res-nav .btn').forEach(function (b) { var on = b.dataset.sec === id; b.classList.toggle('primary', on); b.setAttribute('aria-pressed', on); });
+        var el = document.getElementById(id);
+        if (!el.dataset.ready) { el.dataset.ready = '1'; INIT[id](el); }
+      }
+      GO[k] = go;
+      root.addEventListener('click', function (e) { var b = e.target.closest('[data-sec]'), g = e.target.closest('[data-go2]'); if (b) go(b.dataset.sec); if (g) go(g.dataset.go2); });
+      root._go = go;
+    });
+    function shell(el, id, title, sub) {
+      el.innerHTML = '<section class="panel res-game"><span class="label">' + title + '</span><p class="res-sub">' + sub + '</p><div class="res-host"></div></section>';
+      var h = el.querySelector('.res-host'); htAttach(h, id); return h;
+    }
+    /* juego de opciones genérico (cada ronda: html, opciones, índice correcto, explicación) */
+    function quizGame(el, id, title, sub, word, back, gen) {
+      var h = shell(el, id, title, sub), G;
+      function start() { G = { i: 0, ok: 0, err: 0, seen: {} }; round(); }
+      function round() {
+        if (G.i >= TOT) { h.innerHTML = scoreHtml(id, G.ok, TOT, back); h.querySelector('.res-again').onclick = start; sfx.win(); return; }
+        var Q = gen(G), opts = shuf(Q.o.map(function (t, j) { return [t, j === 0]; }));
+        h.innerHTML = hud(G.i, TOT, G.ok, G.err, word) + (Q.pic || '') + '<p class="res-q">' + Q.q + '</p><div class="res-opts' + (opts.length === 2 ? ' two' : '') + '">' + opts.map(function (o) { return '<button type="button" class="btn res-yn" data-y="' + (o[1] ? 1 : 0) + '">' + o[0] + '</button>'; }).join('') + '</div><p class="res-fb" aria-live="polite"></p>';
+        h.querySelectorAll('.res-yn').forEach(function (bt) {
+          bt.onclick = function () {
+            var ok = bt.dataset.y === '1', fb = h.querySelector('.res-fb');
+            h.querySelectorAll('.res-yn').forEach(function (x) { x.disabled = true; if (x.dataset.y === '1') x.classList.add('ok'); });
+            if (ok) { G.ok++; fb.className = 'res-fb ok'; fb.innerHTML = '¡Correcto! ' + Q.e; } else { G.err++; bt.classList.add('bad'); sfx.error(); fb.className = 'res-fb err'; fb.innerHTML = 'No. ' + Q.e; }
+            fb.insertAdjacentHTML('afterend', '<button type="button" class="btn primary res-next">' + (G.i + 1 < TOT ? 'Siguiente →' : 'Ver resultado') + '</button>');
+            h.querySelector('.res-next').onclick = function () { G.i++; round(); };
+            h.querySelector('.res-hud').outerHTML = hud(G.i, TOT, G.ok, G.err, word);
+          };
+        });
+      }
+      start();
+    }
+    /* juego de cálculo con respuesta escrita */
+    function calcGame(el, id, title, sub, back, gen) {
+      var h = shell(el, id, title, sub), G;
+      function start() { G = { i: 0, ok: 0, err: 0 }; round(); }
+      function round() {
+        if (G.i >= TOT) { h.innerHTML = scoreHtml(id, G.ok, TOT, back); h.querySelector('.res-again').onclick = start; sfx.win(); return; }
+        var Q = gen(G.i);
+        h.innerHTML = hud(G.i, TOT, G.ok, G.err, 'Problema') + '<p class="res-q">' + Q.q + '</p><div class="res-form mg-ans"><div class="field"><label for="mg-in-' + id + '">Tu resultado (' + Q.u + ')</label><input id="mg-in-' + id + '" type="text" inputmode="decimal" autocomplete="off"></div><div class="btns"><button type="button" class="btn primary mg-chk">Comprobar</button></div></div><p class="res-fb" aria-live="polite"></p>';
+        var inp = h.querySelector('input'), bt = h.querySelector('.mg-chk');
+        function check() {
+          var v = pnum(inp.value); if (v == null || bt.disabled) return;
+          bt.disabled = inp.disabled = true;
+          var ok = Math.abs(v - Q.a) <= Math.abs(Q.a) * 0.02 + 1e-9, fb = h.querySelector('.res-fb');
+          if (ok) { G.ok++; fb.className = 'res-fb ok'; fb.innerHTML = '¡Correcto! ' + Q.e; } else { G.err++; sfx.error(); fb.className = 'res-fb err'; fb.innerHTML = 'No. ' + Q.e; }
+          fb.insertAdjacentHTML('afterend', '<button type="button" class="btn primary res-next">' + (G.i + 1 < TOT ? 'Siguiente →' : 'Ver resultado') + '</button>');
+          h.querySelector('.res-next').onclick = function () { G.i++; round(); };
+          h.querySelector('.res-hud').outerHTML = hud(G.i, TOT, G.ok, G.err, 'Problema');
+        }
+        bt.onclick = check; inp.onkeydown = function (e) { if (e.key === 'Enter') check(); };
+        try { inp.focus({ preventScroll: true }); } catch (_) {}
+      }
+      start();
+    }
+    function distinct(correct, pool, f, n) { var out = [correct], seen = {}; seen[f(correct)] = 1; shuf(pool).forEach(function (x) { if (out.length < (n || 4) && !seen[f(x)]) { seen[f(x)] = 1; out.push(x); } }); return out; }
+    var R_E12 = [100, 150, 220, 330, 470, 680, 1000, 1500, 2200, 3300, 4700, 6800, 10000];
+
+    var INIT = {};
+    /* ===== TENSIÓN ===== */
+    INIT['ten-intro'] = function (el) {
+      el.innerHTML = '<div class="res-grid2"><section class="panel"><span class="label">Qué es</span><h3>La fuerza que empuja la corriente</h3>' + water('V') +
+        '<ul class="res-steps"><li>Se mide en <b>voltios (V)</b>. 1 V = 1000 mV (milivoltios); 1 kV = 1000 V.</li><li>Sin tensión no hay corriente: es como un tanque sin desnivel, el agua no se mueve.</li><li>La tensión siempre se mide <b>entre dos puntos</b>: por ejemplo, entre el cable amarillo y el negro (masa) de la fuente.</li>' +
+        '<li><b>Continua (CC, V⎓):</b> tiene polaridad fija (+ y −), como las pilas y la fuente de la PC. <b>Alterna (CA, V~):</b> cambia de sentido 50 veces por segundo, como el enchufe de 220 V.</li></ul>' +
+        '<h3>Cómo se mide</h3>' + circuit('V') + '<ol class="res-steps"><li>Selector en <b>V⎓</b> (continua) o <b>V~</b> (alterna), en una escala mayor a lo que esperás.</li><li>Punta <b>negra en COM</b> y punta <b>roja en VΩ</b>.</li><li>Se conecta <b>en paralelo</b>: cada punta en un extremo de lo que querés medir, sin cortar nada.</li><li>Si marca un número negativo, las puntas están invertidas.</li></ol>' +
+        '<p class="res-note"><b>Seguridad:</b> la tensión de 220 V del enchufe es peligrosa. En el taller se mide solo con supervisión del docente y nunca se abre una fuente enchufada.</p></section>' +
+        '<section class="panel"><span class="label">Tensiones que vas a encontrar</span><div class="res-tablewrap"><table class="res-table mg-tab"><thead><tr><th></th><th>Dónde</th><th>Tensión</th></tr></thead><tbody>' +
+        TEN_DEV.map(function (d) { return '<tr><td>' + icon(d[2]) + '</td><td>' + d[0] + '</td><td><b>' + vtxt(d[1]) + '</b></td></tr>'; }).join('') + '</tbody></table></div>' +
+        '<h3>Colores de los cables de la fuente ATX</h3><table class="res-table mg-tab"><thead><tr><th>Color</th><th>Tensión</th><th>Tolerancia</th></tr></thead><tbody>' +
+        [['#e5c000', 'Amarillo', '+12 V', '11,40 a 12,60 V (±5 %)'], ['#d33', 'Rojo', '+5 V', '4,75 a 5,25 V (±5 %)'], ['#f08a24', 'Naranja', '+3,3 V', '3,14 a 3,47 V (±5 %)'], ['#8a4fd1', 'Violeta', '+5 VSB (en espera)', '4,75 a 5,25 V'], ['#2f7fd1', 'Azul', '−12 V', '−10,8 a −13,2 V (±10 %)'], ['#111', 'Negro', '0 V (masa, GND)', '—'], ['#2b8a57', 'Verde', 'PS_ON: unido a negro enciende la fuente', '—'], ['#999', 'Gris', 'PWR_OK: avisa que todo está bien', '+5 V']].map(function (r) { return '<tr><td><i class="mg-dot" style="background:' + r[0] + '"></i>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>'; }).join('') + '</tbody></table>' +
+        '<div class="btns"><button type="button" class="btn primary" data-go2="ten-calc">Usar la calculadora →</button><button type="button" class="btn" data-go2="ten-leer">Jugar →</button></div></section></div>';
+    };
+    INIT['ten-calc'] = function (el) { calcPanel(el, 'V'); };
+    INIT['ten-leer'] = function (el) {
+      quizGame(el, 'ten-leer', 'Juego · ¿Cuánta tensión?', 'Elegí la tensión que corresponde a cada pila, puerto o cable.', 'Pregunta', 'ten-intro', function (G) {
+        var d; do { d = pick(TEN_DEV); } while (G.seen[d[0]] && Object.keys(G.seen).length < TEN_DEV.length); G.seen[d[0]] = 1;
+        var vals = distinct(d[1], TEN_DEV.map(function (x) { return x[1]; }).concat([24, 48, 0.5, 110]), function (x) { return x; });
+        return { pic: '<div class="mg-pic">' + icon(d[2]) + '</div>', q: '¿Qué tensión tiene: <b>' + d[0] + '</b>?', o: vals.map(vtxt), e: d[0] + ': <b>' + vtxt(d[1]) + '</b>.' };
+      });
+    };
+    var TEN_Q = [
+      ['Querés medir la tensión de una pila. ¿Dónde ponés el selector?', ['V⎓ (tensión continua)', 'V~ (tensión alterna)', 'A (corriente)', 'Ω (resistencia)'], 'Las pilas dan corriente continua: V⎓.'],
+      ['El docente mide el enchufe de 220 V. ¿Qué posición usa?', ['V~ (alterna) en la escala de 600 V', 'V⎓ en 20 V', 'A en 10 A', 'Ω'], 'El enchufe es alterna y alta tensión: V~ en una escala mayor a 220 V.'],
+      ['¿Cómo se conecta el multímetro para medir tensión?', ['En paralelo, una punta en cada extremo', 'En serie, cortando el cable', 'Con una sola punta', 'Con el equipo apagado y desenchufado siempre'], 'La tensión se mide entre dos puntos, en paralelo.'],
+      ['¿En qué borne va la punta negra?', ['COM', '10A', 'VΩmA', 'En cualquiera'], 'La negra siempre va en COM.'],
+      ['¿En qué borne va la punta roja para medir tensión?', ['VΩmA', '10A', 'COM', 'No se usa'], 'La roja va en VΩ para medir tensión o resistencia.'],
+      ['No sabés cuánta tensión vas a medir. ¿Qué escala elegís?', ['La más alta, y después bajás', 'La más baja', 'La de Ω', 'Cualquiera'], 'Empezar alto protege al multímetro.'],
+      ['El multímetro marca −12,1 V en el cable amarillo. ¿Qué pasó?', ['Las puntas están invertidas', 'La fuente está quemada', 'El selector está en Ω', 'Es normal que dé negativo'], 'El signo menos indica polaridad invertida: la tensión es 12,1 V.'],
+      ['Para medir el riel de 12 V de la fuente, ¿dónde va la punta negra?', ['En un cable negro (masa)', 'En el cable verde', 'En el cable rojo', 'En el gabinete pintado'], 'El negro es 0 V: la referencia para medir.'],
+      ['¿Cómo se enciende una fuente ATX fuera de la PC para probarla?', ['Uniendo el cable verde (PS_ON) con un negro', 'Uniendo el amarillo con el rojo', 'Uniendo el rojo con el negro', 'No se puede'], 'Así se simula el botón de encendido. Nunca unas cables de tensión entre sí.'],
+      ['¿Cuántos milivoltios son 1,5 V?', ['1500 mV', '150 mV', '15 mV', '15000 mV'], '1 V = 1000 mV.'],
+      ['¿Qué tensión da el cable violeta (5VSB) con la PC apagada pero enchufada?', ['5 V', '0 V', '12 V', '220 V'], 'Es la tensión de espera: permite encender la PC con el botón.'],
+      ['Dos pilas de 1,5 V en serie dan…', ['3 V', '1,5 V', '0,75 V', '2,25 V'], 'En serie las tensiones se suman.']];
+    INIT['ten-conectar'] = function (el) {
+      quizGame(el, 'ten-conectar', 'Juego · El multímetro (tensión)', 'Elegí cómo usar el multímetro para medir tensión sin riesgos.', 'Pregunta', 'ten-intro', function (G) {
+        var q; do { q = pick(TEN_Q); } while (G.seen[q[0]] && Object.keys(G.seen).length < TEN_Q.length); G.seen[q[0]] = 1;
+        return { pic: /selector|posición/.test(q[0]) ? '<div class="mg-pic">' + meter('?', 'V⎓') + '</div>' : '', q: q[0], o: q[1], e: q[2] };
+      });
+    };
+    INIT['ten-medir'] = function (el) {
+      quizGame(el, 'ten-medir', 'Juego · ¿Pasa el control?', 'Medí los cables de la fuente o la pila CMOS y decidí si están bien.', 'Medición', 'ten-intro', function () {
+        if (Math.random() < 0.25) {
+          var vb = 2.4 + Math.random() * 0.8, okb = vb >= 2.8;
+          return { pic: '<div class="res-measure mg-meas"><div class="mg-pic">' + icon('pila') + '<p>Pila CMOS CR2032 (3 V)</p></div>' + meter(num(vb, 2) + ' V', 'V⎓') + '</div>', q: 'La pila CMOS marca <b>' + num(vb, 2) + ' V</b>. ¿Está bien?', o: okb ? ['Sí, está bien', 'No, hay que cambiarla'] : ['No, hay que cambiarla', 'Sí, está bien'],
+            e: 'Una CR2032 nueva da unos 3 V; por debajo de 2,8 V conviene cambiarla (la PC empieza a perder la hora). Midió ' + num(vb, 2) + ' V.' };
+        }
+        var r = pick(RAILS), inside = Math.random() < .55, t = r[2];
+        var dev = inside ? (Math.random() * 1.8 - .9) * t : (Math.random() < .5 ? -1 : 1) * t * (1.3 + Math.random() * 1.5);
+        var m = r[1] * (1 + dev / 100), lo = r[1] * (1 - t / 100), hi = r[1] * (1 + t / 100), ok = m >= lo && m <= hi;
+        return { pic: '<div class="res-measure mg-meas"><div class="mg-pic">' + icon('psu') + '<p>Riel ' + r[0] + '</p></div>' + meter(num(m, 2) + ' V', 'V⎓') + '</div>', q: 'El riel <b>' + r[0] + '</b> marca <b>' + num(m, 2) + ' V</b>. ¿Pasa el control?', o: ok ? ['Sí, está bien', 'No, está fuera de tolerancia'] : ['No, está fuera de tolerancia', 'Sí, está bien'],
+          e: 'La norma ATX permite ±' + t + ' %: de <b>' + num(lo, 2) + ' V</b> a <b>' + num(hi, 2) + ' V</b>. Midió ' + num(m, 2) + ' V: ' + (ok ? 'está adentro.' : 'está afuera, la fuente tiene un problema.') };
+      });
+    };
+    INIT['ten-ohm'] = function (el) {
+      el.innerHTML = '<div class="res-grid2"><section class="panel"><span class="label">Ley de Ohm</span><h3>V = I × R</h3>' + triangle('V') + '<p>Tapá la <b>V</b> con el dedo: queda <b>I × R</b>. La tensión es la corriente por la resistencia.</p><ul class="res-steps"><li>Pasá la corriente a amperes: 20 mA = 0,02 A.</li><li>Ejemplo: 0,02 A × 150 Ω = <b>3 V</b>.</li><li>También: V = P ÷ I (potencia dividido corriente).</li></ul></section><section class="mg-g"></section></div>';
+      calcGame(el.querySelector('.mg-g'), 'ten-ohm', 'Juego · Calculá la tensión', 'Usá V = I × R o V = P ÷ I. Escribí el resultado en voltios.', 'ten-intro', function (i) {
+        if (i % 3 === 2) { var P = pick([6, 12, 24, 60, 120, 240]), I = pick([0.5, 1, 2, 5, 10]); return { q: 'Un aparato consume <b>' + P + ' W</b> con una corriente de <b>' + num(I, 2) + ' A</b>. ¿Qué tensión recibe?', a: P / I, u: 'V', e: 'V = P ÷ I = ' + P + ' ÷ ' + num(I, 2) + ' = <b>' + num(P / I, 2) + ' V</b>.' }; }
+        var R = pick(R_E12), mA = pick([1, 2, 5, 10, 12, 20, 25, 50]), V = mA / 1000 * R;
+        return { q: 'Por una resistencia de <b>' + ohm(R) + '</b> pasan <b>' + mA + ' mA</b>. ¿Qué tensión hay en sus extremos?', a: V, u: 'V', e: 'V = I × R = ' + num(mA / 1000, 3) + ' A × ' + num(R, 0) + ' Ω = <b>' + num(V, 2) + ' V</b>.' };
+      });
+    };
+    /* ===== CORRIENTE ===== */
+    INIT['cor-intro'] = function (el) {
+      el.innerHTML = '<div class="res-grid2"><section class="panel"><span class="label">Qué es</span><h3>Los electrones que pasan por segundo</h3>' + water('I') +
+        '<ul class="res-steps"><li>Se mide en <b>amperes (A)</b>. 1 A = 1000 mA (miliamperes); 1 mA = 1000 µA.</li><li>Para que haya corriente tiene que haber <b>tensión</b> y un <b>circuito cerrado</b>.</li><li>Más tensión o menos resistencia → más corriente (ley de Ohm: I = V ÷ R).</li>' +
+        '<li>Cuanta más corriente, más calor (efecto Joule): por eso los cables de la placa de video son más gruesos y hay <b>fusibles</b> que se cortan si pasa demasiada.</li></ul>' +
+        '<h3>Cómo se mide</h3>' + circuit('I') + '<ol class="res-steps"><li>Selector en <b>A⎓</b> (o mA), empezando por la escala más alta.</li><li>Punta <b>negra en COM</b> y punta <b>roja en 10A</b> (o en mA si la corriente es chica).</li><li>Se <b>abre el circuito</b> y el multímetro se conecta <b>en serie</b>: la corriente tiene que pasar por adentro del tester.</li><li>Al terminar, volvé la punta roja a VΩ.</li></ol>' +
+        '<p class="res-note"><b>¡Cuidado!</b> Nunca pongas el multímetro en amperes en paralelo con una pila o una fuente: es un cortocircuito y se quema su fusible. Para corrientes grandes se usa la <b>pinza amperométrica</b>, que abraza un solo cable sin cortarlo.</p></section>' +
+        '<section class="panel"><span class="label">Corrientes que vas a encontrar</span><div class="res-tablewrap"><table class="res-table mg-tab"><thead><tr><th></th><th>Qué</th><th>Corriente</th></tr></thead><tbody>' +
+        COR_DEV.map(function (d) { return '<tr><td>' + icon(d[2]) + '</td><td>' + d[0] + '</td><td><b>' + amp(d[1]) + '</b></td></tr>'; }).join('') + '</tbody></table></div>' +
+        '<h3>Potencia y corriente</h3><p><b>P = V × I</b>, entonces <b>I = P ÷ V</b>. Una placa de video de 300 W en el riel de 12 V pide 300 ÷ 12 = <b>25 A</b>. Por eso la etiqueta de la fuente indica cuántos amperes da cada riel.</p>' +
+        '<div class="btns"><button type="button" class="btn primary" data-go2="cor-calc">Usar la calculadora →</button><button type="button" class="btn" data-go2="cor-leer">Jugar →</button></div></section></div>';
+    };
+    INIT['cor-calc'] = function (el) { calcPanel(el, 'I'); };
+    INIT['cor-leer'] = function (el) {
+      quizGame(el, 'cor-leer', 'Juego · ¿Cuánta corriente?', 'Elegí la corriente aproximada de cada componente o conector.', 'Pregunta', 'cor-intro', function (G) {
+        var d; do { d = pick(COR_DEV); } while (G.seen[d[0]] && Object.keys(G.seen).length < COR_DEV.length); G.seen[d[0]] = 1;
+        var vals = distinct(d[1], COR_DEV.map(function (x) { return x[1]; }).concat([0.001, 100, 2]), function (x) { return x; });
+        return { pic: '<div class="mg-pic">' + icon(d[2]) + '</div>', q: '¿Cuánta corriente: <b>' + d[0] + '</b>?', o: vals.map(amp), e: d[0] + ': <b>' + amp(d[1]) + '</b>.' };
+      });
+    };
+    var COR_Q = [
+      ['¿Cómo se conecta el multímetro para medir corriente?', ['En serie: se abre el circuito y la corriente pasa por él', 'En paralelo, como para la tensión', 'Tocando un solo cable', 'Sin conectarlo'], 'El amperímetro va en serie.'],
+      ['Para medir 2 A, ¿en qué borne ponés la punta roja?', ['10A', 'VΩmA', 'COM', 'Cualquiera'], 'El borne de mA suele aguantar solo hasta 200 mA; para corrientes grandes se usa 10A.'],
+      ['¿Qué pasa si ponés el multímetro en amperes directo sobre una pila?', ['Hacés un cortocircuito y se quema el fusible del tester', 'Mide la tensión', 'No pasa nada', 'Se carga la pila'], 'En amperes el tester casi no tiene resistencia: es un cortocircuito.'],
+      ['¿Cuántos miliamperes son 0,5 A?', ['500 mA', '50 mA', '5 mA', '5000 mA'], '1 A = 1000 mA.'],
+      ['¿Qué instrumento mide la corriente sin cortar el cable?', ['La pinza amperométrica', 'El voltímetro', 'El ohmímetro', 'El destornillador buscapolo'], 'Abraza un solo conductor y mide el campo magnético.'],
+      ['Después de medir corriente, ¿qué tenés que hacer con la punta roja?', ['Volverla al borne VΩ', 'Dejarla en 10A', 'Sacarla para siempre', 'Ponerla en COM'], 'Si la dejás en 10A y medís tensión, provocás un cortocircuito.'],
+      ['Si aumenta la tensión y la resistencia no cambia, la corriente…', ['Aumenta', 'Disminuye', 'No cambia', 'Se vuelve alterna'], 'I = V ÷ R.'],
+      ['¿Por qué los cables de la placa de video son gruesos?', ['Porque llevan mucha corriente y se calentarían si fueran finos', 'Para que se vean mejor', 'Porque llevan 220 V', 'Para la señal de video'], 'Más corriente → más calor: se necesita más cobre.'],
+      ['¿Para qué sirve un fusible?', ['Se corta si pasa demasiada corriente y protege el circuito', 'Aumenta la corriente', 'Guarda energía', 'Baja la tensión'], 'Es el protector del circuito.'],
+      ['¿Con qué selector medís la corriente de un ventilador de 12 V?', ['A⎓ (corriente continua)', 'A~ (alterna)', 'V~', 'Ω'], 'La fuente de la PC entrega continua.'],
+      ['Una placa de video de 240 W en 12 V, ¿cuánta corriente pide?', ['20 A', '2 A', '240 A', '12 A'], 'I = P ÷ V = 240 ÷ 12 = 20 A.']];
+    INIT['cor-conectar'] = function (el) {
+      quizGame(el, 'cor-conectar', 'Juego · El multímetro (corriente)', 'Elegí cómo medir corriente sin quemar el multímetro.', 'Pregunta', 'cor-intro', function (G) {
+        var q; do { q = pick(COR_Q); } while (G.seen[q[0]] && Object.keys(G.seen).length < COR_Q.length); G.seen[q[0]] = 1;
+        return { pic: /borne|selector|punta/.test(q[0]) ? '<div class="mg-pic">' + meter('?', 'A') + '</div>' : '', q: q[0], o: q[1], e: q[2] };
+      });
+    };
+    var LOADS = [
+      { n: 'un puerto USB 2.0', max: 0.5, ic: 'usb', it: [['mouse', 0.1], ['teclado con luces', 0.25], ['pendrive', 0.2], ['disco externo de 2,5"', 0.9], ['ventilador USB', 0.5], ['tira de LED', 0.8]] },
+      { n: 'un puerto USB 3.0', max: 0.9, ic: 'usb', it: [['disco externo de 2,5"', 0.8], ['cámara web', 0.3], ['lámpara USB', 0.5], ['disco externo de 3,5" sin fuente', 2]] },
+      { n: 'un cable PCIe de 8 pines (12,5 A)', max: 12.5, ic: 'eps', it: [['placa de video de 120 W', 10], ['placa de video de 200 W', 16.7], ['placa de video de 75 W', 6.25], ['placa de video de 180 W', 15]] },
+      { n: 'el riel de +12 V de una fuente de 30 A', max: 30, ic: 'psu', it: [['procesador de 65 W y placa de video de 150 W', 17.9], ['procesador de 125 W y placa de video de 300 W', 35.4], ['procesador de 65 W y placa de video de 75 W', 11.7], ['procesador de 170 W y placa de video de 250 W', 35]] },
+      { n: 'un tomacorriente de 10 A (220 V)', max: 10, ic: 'alterna', it: [['una PC de 500 W y un monitor de 40 W', 2.45], ['una pava de 2000 W y una estufa de 1500 W', 15.9], ['una soldadora de 3000 W', 13.6], ['un taladro de 700 W', 3.2]] }];
+    INIT['cor-medir'] = function (el) {
+      quizGame(el, 'cor-medir', 'Juego · ¿Aguanta?', 'Calculá la corriente que piden los aparatos y decidí si el conector o el circuito la aguanta.', 'Caso', 'cor-intro', function () {
+        var L = pick(LOADS), it = pick(L.it), ok = it[1] <= L.max;
+        return { pic: '<div class="mg-pic">' + icon(L.ic) + '</div>', q: 'Conectás <b>' + it[0] + '</b> (pide unos <b>' + amp(it[1]) + '</b>) a <b>' + L.n + '</b>, que da como máximo <b>' + amp(L.max) + '</b>. ¿Aguanta?', o: ok ? ['Sí, aguanta', 'No, se pasa'] : ['No, se pasa', 'Sí, aguanta'],
+          e: 'Pide ' + amp(it[1]) + ' y el máximo es ' + amp(L.max) + ': ' + (ok ? 'aguanta.' : 'se pasa; se puede recalentar, cortar o quemar.') };
+      });
+    };
+    INIT['cor-ohm'] = function (el) {
+      el.innerHTML = '<div class="res-grid2"><section class="panel"><span class="label">Ley de Ohm</span><h3>I = V ÷ R</h3>' + triangle('I') + '<p>Tapá la <b>I</b> con el dedo: queda <b>V sobre R</b>. La corriente es la tensión dividida la resistencia.</p><ul class="res-steps"><li>Ejemplo: 5 V ÷ 250 Ω = 0,02 A = <b>20 mA</b>.</li><li>También: I = P ÷ V (potencia dividido tensión).</li><li>Escribí el resultado en la unidad que te piden (A o mA).</li></ul></section><section class="mg-g"></section></div>';
+      calcGame(el.querySelector('.mg-g'), 'cor-ohm', 'Juego · Calculá la corriente', 'Usá I = V ÷ R o I = P ÷ V.', 'cor-intro', function (i) {
+        if (i % 3 === 2) { var V = pick([5, 12, 220]), P = V === 220 ? pick([110, 440, 1100, 2200]) : pick([6, 24, 60, 120, 300]); return { q: 'Un aparato de <b>' + P + ' W</b> funciona con <b>' + V + ' V</b>. ¿Cuánta corriente pide?', a: P / V, u: 'A', e: 'I = P ÷ V = ' + P + ' ÷ ' + V + ' = <b>' + num(P / V, 2) + ' A</b>.' }; }
+        var R = pick(R_E12), Vv = pick([1.5, 3, 5, 9, 12]), mA = Vv / R * 1000;
+        return { q: 'Una resistencia de <b>' + ohm(R) + '</b> está conectada a <b>' + num(Vv, 1) + ' V</b>. ¿Qué corriente pasa?', a: mA, u: 'mA', e: 'I = V ÷ R = ' + num(Vv, 1) + ' V ÷ ' + num(R, 0) + ' Ω = ' + num(Vv / R, 4) + ' A = <b>' + num(mA, 2) + ' mA</b>.' };
+      });
+    };
+    /* ===== calculadoras ===== */
+    function calcPanel(el, what) {
+      var MODES = what === 'V' ?
+        [['ir', 'V = I × R', [['Corriente', 'mA', '20'], ['Resistencia', 'Ω', '150']], function (a) { var v = a[0] / 1000 * a[1]; return 'V = ' + num(a[0] / 1000, 4) + ' A × ' + num(a[1], 1) + ' Ω = <b>' + num(v, 3) + ' V</b>'; }],
+         ['pi', 'V = P ÷ I', [['Potencia', 'W', '60'], ['Corriente', 'A', '5']], function (a) { return 'V = ' + num(a[0], 2) + ' W ÷ ' + num(a[1], 3) + ' A = <b>' + num(a[0] / a[1], 3) + ' V</b>'; }],
+         ['serie', 'Pilas en serie', [['Cantidad de pilas', '', '4'], ['Tensión de cada una', 'V', '1,5']], function (a) { return a[0] + ' × ' + num(a[1], 2) + ' V = <b>' + num(a[0] * a[1], 2) + ' V</b> (en serie las tensiones se suman)'; }]] :
+        [['vr', 'I = V ÷ R', [['Tensión', 'V', '5'], ['Resistencia', 'Ω', '250']], function (a) { var i = a[0] / a[1]; return 'I = ' + num(a[0], 3) + ' V ÷ ' + num(a[1], 1) + ' Ω = <b>' + num(i, 4) + ' A = ' + num(i * 1000, 2) + ' mA</b>'; }],
+         ['pv', 'I = P ÷ V', [['Potencia', 'W', '300'], ['Tensión', 'V', '12']], function (a) { return 'I = ' + num(a[0], 2) + ' W ÷ ' + num(a[1], 2) + ' V = <b>' + num(a[0] / a[1], 3) + ' A</b>'; }],
+         ['par', 'Suma en paralelo', [['Corrientes (separadas por espacios)', 'A', '0,5 1,2 2']], function (a, raw) { var xs = raw[0].trim().split(/\s+/).map(pnum).filter(function (x) { return x != null; }); var s = xs.reduce(function (p, c) { return p + c; }, 0); return xs.map(function (x) { return num(x, 3); }).join(' + ') + ' = <b>' + num(s, 3) + ' A</b> (en paralelo las corrientes se suman)'; }]];
+      el.innerHTML = '<div class="res-grid2"><section class="panel"><span class="label">Calculadora</span><h3>' + (what === 'V' ? 'Calculá la tensión' : 'Calculá la corriente') + '</h3><div class="res-form"><div class="field"><label for="mg-mode-' + what + '">Fórmula</label><select id="mg-mode-' + what + '" class="mg-mode">' + MODES.map(function (m, i) { return '<option value="' + i + '">' + m[1] + '</option>'; }).join('') + '</select></div><div class="mg-fields"></div>' +
+        '<div class="btns"><button type="button" class="btn primary mg-go">Calcular</button></div></div><p class="res-msg mg-out" aria-live="polite"></p></section>' +
+        '<section class="panel"><span class="label">Recordá</span>' + triangle(what) + '<ul class="res-steps"><li>V = I × R · I = V ÷ R · R = V ÷ I</li><li>P = V × I · I = P ÷ V · V = P ÷ I</li><li>1 A = 1000 mA · 1 kΩ = 1000 Ω</li><li>' + (what === 'V' ? 'En <b>serie</b> las tensiones se suman (pilas una detrás de otra).' : 'En <b>paralelo</b> las corrientes se suman (varios aparatos en la misma zapatilla).') + '</li></ul></section></div>';
+      var sel = el.querySelector('.mg-mode'), box = el.querySelector('.mg-fields'), out = el.querySelector('.mg-out');
+      function draw() { var M = MODES[+sel.value]; box.innerHTML = M[2].map(function (f, i) { return '<div class="field"><label for="mg-f' + what + i + '">' + f[0] + (f[1] ? ' (' + f[1] + ')' : '') + '</label><input id="mg-f' + what + i + '" type="text" inputmode="decimal" placeholder="Ej.: ' + f[2] + '"></div>'; }).join(''); out.textContent = ''; }
+      sel.onchange = draw; draw();
+      el.querySelector('.mg-go').onclick = function () {
+        var M = MODES[+sel.value], raw = [].map.call(box.querySelectorAll('input'), function (x) { return x.value; }), a = raw.map(pnum);
+        if (M[0] !== 'par' && a.some(function (x) { return !(x > 0); })) { out.textContent = 'Completá todos los datos con números mayores que cero.'; return; }
+        out.innerHTML = M[3](a, raw);
+      };
+    }
+    Object.keys(CFG).forEach(function (k) { var r = document.getElementById(CFG[k].root); if (r && r._go) r._go(CFG[k].secs[0][0]); });
+  })();
   /* ---------- secciones y pestañas ---------- */
   var tabs = document.querySelectorAll('.tab'), tabsNav = document.querySelector('.tabs');
   var mainBtns = document.querySelectorAll('.nav-main button');
   var lastIn = {};
   function groupOf(name) { var t = document.getElementById('tab-' + name); return t ? t.dataset.group : 'juego'; }
   function show(name) {
-    if (['curso', 'niveles', 'muy-basica', 'basica', 'gamer', 'placa', 'fuente-int', 'cpu-int', 'cableado', 'frontal', 'elegir', 'evaluaciones', 'integradora', 'reparacion', 'historia', 'resistencias'].indexOf(name) < 0) name = 'niveles';
+    if (['curso', 'niveles', 'muy-basica', 'basica', 'gamer', 'placa', 'fuente-int', 'cpu-int', 'cableado', 'frontal', 'elegir', 'evaluaciones', 'integradora', 'reparacion', 'historia', 'resistencias', 'tension', 'corriente'].indexOf(name) < 0) name = 'niveles';
     if (tabLocked && name !== 'niveles') name = 'niveles';
     var g = groupOf(name); lastIn[g] = name;
     tabs.forEach(function (t) {
