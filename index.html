@@ -1514,6 +1514,11 @@ body.sg-lock { overflow: hidden; }
 .sg-ef input, .sg-ef select, .sg-nf input { font: 16px var(--font-body); padding: 10px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); min-height: 46px; width: 100%; box-sizing: border-box; }
 .sg-cred { margin: 10px 0; } .sg-cred td { font-size: 15px; }
 @media print { body.sg-lock .wrap, body.sg-lock #welcome, body.sg-lock .a11y-fab { display: none !important; } .sg-page .btns, .sg-page .sg-bar .btn, .sg-alta > p, .sg-alta textarea { display: none !important; } }
+.sg-docs { padding: 12px 14px; margin: 12px 0; } .sg-docs summary { cursor: pointer; font-weight: 700; font-size: 17px; }
+.sg-df, .sg-drow { display: grid; gap: 10px; margin: 10px 0; padding: 10px 0; border-bottom: 1px solid var(--line); } .sg-df label { display: grid; gap: 4px; font-weight: 700; } .sg-df input[type=email], .sg-df input[name=n] { font: 16px var(--font-body); padding: 10px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); min-height: 46px; }
+.sg-df fieldset { border: 0; padding: 0; margin: 0; } .sg-df legend { font-weight: 700; margin-bottom: 4px; }
+.sg-mats { display: flex; flex-wrap: wrap; gap: 6px 14px; } .sg-mats label { display: inline-flex; gap: 6px; align-items: center; font-weight: 500; } .sg-mats input { width: 20px; height: 20px; }
+.sg-gh { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; } .sg-gh select { font: 15px var(--font-body); padding: 8px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
 .sg-log { list-style: none; padding: 0; } .sg-log li { padding: 6px 0; border-bottom: 1px solid var(--line); }
 @media print { .sg-ov, .sg-chip, .sg-menu { display: none !important; } .sg-page { position: static; overflow: visible; } }
 @media (max-width: 640px) { .sg-chip { padding: 8px 11px; max-width: 110px; } }
@@ -8937,7 +8942,7 @@ body.sg-lock { overflow: hidden; }
     function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
     function stars(n) { var s = n >= 90 ? 3 : n >= 70 ? 2 : n >= 50 ? 1 : 0; return '★★★'.slice(0, s) + '☆☆☆'.slice(0, 3 - s); }
     var LOCK = null, NOGUIDE = false;
-    function vis() { return LOCK ? [LOCK] : CU_ORDER; }
+    function vis() { return LOCK || CU_ORDER; }
     var KIND = { read: 'Lectura', mc: 'Preguntas', sort: 'Juego', order: 'Juego', label: 'Juego', widget: 'Herramienta y juego', cards: 'Tarjetas con imágenes', memo: 'Juego con imágenes', guide: 'Para el docente', tp: 'Práctica fuera de la app' };
     var view = null, from = null;
 
@@ -9449,7 +9454,7 @@ body.sg-lock { overflow: hidden; }
 
     root.addEventListener('click', function (e) {
       var c = e.target.closest('[data-cur]'), ac = e.target.closest('[data-act]'), bk = e.target.closest('.cu-back-btn'), lk = e.target.closest('[data-go]');
-      if (c) { if (LOCK && c.dataset.cur !== LOCK) return; S.cur = c.dataset.cur; save(); renderHome(); return; }
+      if (c) { if (LOCK && LOCK.indexOf(c.dataset.cur) < 0) return; S.cur = c.dataset.cur; save(); renderHome(); return; }
       if (e.target.closest('.cu-folio-btn')) { openFolio(); return; }
       if (e.target.closest('.cu-prog-btn')) { openProg(); return; }
       if (e.target.closest('.cu-tools-btn')) { openTools(); return; }
@@ -9469,8 +9474,9 @@ body.sg-lock { overflow: hidden; }
     window.cuSync = function (name) { if (name === 'curso') from = null; syncBack(name); };
     window.cuClearFrom = function () { from = null; backBtn.hidden = true; };
     window.cuLock = function (k, noGuide) {
-      LOCK = k && CURSOS[k] ? k : null; NOGUIDE = !!noGuide;
-      if (LOCK && S.cur !== LOCK) { S.cur = LOCK; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} }
+      var L = (Array.isArray(k) ? k : k ? [k] : []).filter(function (x) { return CURSOS[x]; });
+      LOCK = L.length ? CU_ORDER.filter(function (x) { return L.indexOf(x) >= 0; }).concat(L.filter(function (x) { return CU_ORDER.indexOf(x) < 0; })) : null; NOGUIDE = !!noGuide;
+      if (LOCK && LOCK.indexOf(S.cur) < 0) { S.cur = LOCK[0]; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} }
       if (!view || view === 'folio' || view === 'prog' || view === 'tools' || (LOCK && ACT[view] && ACT[view].k === 'guide')) renderHome();
       var w = document.querySelector('#welcome .cu-wcards'); if (w) w.outerHTML = window.cursoCards();
     };
@@ -9483,7 +9489,7 @@ body.sg-lock { overflow: hidden; }
       label: function () { var a = view && ACT[view]; return CURSOS[S.cur].tag + (a ? ' · ' + a.t : view === 'folio' ? ' · Mi carpeta' : view === 'prog' ? ' · Programa' : view === 'tools' ? ' · Caja de herramientas' : ' · ' + CURSOS[S.cur].tri[curTri()].t); },
       home: function () { renderHome(); }
     };
-    window.cursoOpen = function (k) { if (CURSOS[k] && (!LOCK || k === LOCK)) { S.cur = k; save(); } renderHome(); };
+    window.cursoOpen = function (k) { if (CURSOS[k] && (!LOCK || LOCK.indexOf(k) >= 0)) { S.cur = k; save(); } renderHome(); };
     window.cursoCards = function () {
       return '<div class="w-tiles cu-wcards">' + vis().map(function (k) { var c = CURSOS[k], n = countOf(c);
         return '<button type="button" class="w-tile cu-wcard" style="--cc:' + c.col + '" data-go="curso" data-curso="' + k + '"><em>' + c.esc + '</em><strong>' + c.tag + '</strong><span><b class="cu-wsub">' + c.sub + '</b><br>' + '3 trimestres · ' + n[1] + ' actividades + juegos de la app</span><span class="cu-prog"><i style="width:' + Math.round(n[1] ? n[0] * 100 / n[1] : 0) + '%"></i></span><b>' + (n[0] ? n[0] + ' de ' + n[1] + ' hechas · Seguir →' : 'Entrar →') + '</b></button>'; }).join('') + '</div>';
@@ -10041,7 +10047,7 @@ body.sg-lock { overflow: hidden; }
     var CFG = window.SEG_CONFIG_OVERRIDE || SEG_CONFIG, PROF = String(window.SEG_DOCENTE_OVERRIDE || SEG_DOCENTE).toLowerCase();
     if (!CFG || !CFG.apiKey) return;
     var DOM = 'usuarios.armatupc.ar', V = '10.14.1', OWNER = 'arma-tu-pc-cursos-dueño';
-    var fb = null, auth = null, db = null, me = null, prof = false, alu = null, uiShown = false;
+    var fb = null, auth = null, db = null, me = null, prof = false, alu = null, uiShown = false, ADM = false, MATS = [], MYMAIL = '', DNAME = '', DOCS = {}, migrated = false;
     var CN = {}; Object.keys(window.CURSOS || {}).forEach(function (k) { CN[k] = window.CURSOS[k].tag; });
     function el(h) { var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; }
     function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
@@ -10131,7 +10137,7 @@ body.sg-lock { overflow: hidden; }
         return s.data(); }, function () { throw { mine: 'No se pudo revisar el código. Revisá la conexión.' }; });
     }
     function inscribir(u, code, g, nombre, usuario) {
-      var d = { nombre: nombre, usuario: usuario, grupo: code, cur: g.cur, div: g.div || '', anio: g.anio || '', creado: now(), ultimo: now(), viendo: 'Recién inscripto', best: {}, refl: {}, tri: {} };
+      var d = { nombre: nombre, usuario: usuario, grupo: code, prof: g.prof || PROF, cur: g.cur, div: g.div || '', anio: g.anio || '', creado: now(), ultimo: now(), viendo: 'Recién inscripto', best: {}, refl: {}, tri: {} };
       return db.collection('alumnos').doc(u.uid).set(d).then(function () { return u.updateProfile ? u.updateProfile({ displayName: nombre }).catch(function () {}) : 0; })
         .then(function () { return enter(u); });
     }
@@ -10145,10 +10151,10 @@ body.sg-lock { overflow: hidden; }
     document.addEventListener('click', function (e) { if (!menu.hidden && !e.target.closest('.sg-menu, .sg-chip')) menu.hidden = true; });
     function paintChip() {
       chip.hidden = !me; if (!me) return;
-      var name = prof ? 'Docente' : (alu && alu.nombre) || me.displayName || 'Mi cuenta';
-      chip.querySelector('span').textContent = name.split(' ')[0];
+      var name = ADM ? 'Docente' : prof ? (DNAME || me.displayName || 'Docente') : (alu && alu.nombre) || me.displayName || 'Mi cuenta';
+      chip.querySelector('span').textContent = name.replace(/^(prof|profe|profa|lic|ing)\.?\s+/i, '').split(' ')[0];
       chip.title = (prof ? 'Docente: ' : '') + name + (alu ? ' · ' + CN[alu.cur] + ' ' + alu.div : '');
-      menu.innerHTML = '<p class="sg-who"><b>' + esc(name) + '</b>' + (alu ? '<br>' + esc(CN[alu.cur] + ' ' + alu.div + ' · usuario: ' + alu.usuario) : prof ? '<br>' + esc(me.email) : '') + '</p>' +
+      menu.innerHTML = '<p class="sg-who"><b>' + esc(name) + '</b>' + (alu ? '<br>' + esc(CN[alu.cur] + ' ' + alu.div + ' · usuario: ' + alu.usuario) : prof ? '<br>' + esc(me.email) + '<br>' + (ADM ? 'Administrador: todas las materias' : 'Materias: ' + esc(MATS.map(function (k) { return CN[k] || k; }).join(', '))) : '') + '</p>' +
         (prof ? '<button type="button" role="menuitem" data-m="panel">📊 Seguimiento de alumnos</button>' : '') +
         (alu ? '<button type="button" role="menuitem" data-m="yo">📈 Mi avance</button>' : '') +
         (alu && /@usuarios\.armatupc\.ar$/.test(me.email || '') ? '<button type="button" role="menuitem" data-m="pw">🔑 Cambiar mi contraseña</button>' : '') +
@@ -10208,14 +10214,22 @@ body.sg-lock { overflow: hidden; }
       auth = fb.auth(); db = fb.firestore();
       try { auth.setPersistence(fb.auth.Auth.Persistence.LOCAL); } catch (_) {}
       auth.onAuthStateChanged(function (u) {
-        me = u; alu = null; prof = !!(u && PROF && (u.email || '').toLowerCase() === PROF);
+        me = u; alu = null; MYMAIL = u ? String(u.email || '').toLowerCase() : ''; ADM = !!(u && PROF && MYMAIL === PROF); prof = ADM; MATS = ADM ? Object.keys(CN) : []; DNAME = ''; DOCS = {};
         if (window.cuLock) window.cuLock(null, false);
         if (!u) { closePage(); paintChip();
           var owner = null; try { owner = localStorage.getItem(OWNER); } catch (_) {}
           if (owner && cu) { cu.replace({}); try { localStorage.removeItem(OWNER); } catch (_) {} }
           if (!SEG_SIN_CUENTA || !uiShown) showLogin('in'); uiShown = true; return; }
         uiShown = true;
-        if (prof) { hideLogin(); paintChip(); return; }
+        if (ADM) { hideLogin(); paintChip(); migrate(); return; }
+        if (MYMAIL && !/@usuarios\.armatupc\.ar$/.test(MYMAIL)) {
+          db.collection('docentes').doc(MYMAIL).get().then(function (s) {
+            if (me !== u) return;
+            if (s.exists && s.data().activo !== false) { prof = true; MATS = s.data().materias || []; DNAME = s.data().nombre || ''; if (window.cuLock) window.cuLock(MATS, false); hideLogin(); paintChip(); }
+            else enter(u);
+          }, function () { enter(u); });
+          return;
+        }
         enter(u);
       });
     }
@@ -10242,31 +10256,34 @@ body.sg-lock { overflow: hidden; }
     function openPanel() {
       if (!prof) return;
       openPage(head('📊 Seguimiento de alumnos') + '<p class="cu-sub">Creá un grupo por curso y división, pasales el código a tus alumnos y mirá su avance en vivo.</p>' +
-        '<section class="panel sg-new"><h3>➕ Nuevo grupo</h3><form class="sg-gf"><label>Materia<select name="cur">' + Object.keys(CN).map(function (k) { return '<option value="' + k + '">' + CN[k] + '</option>'; }).join('') + '</select></label>' +
+        (ADM ? docsHtml() : '') +
+        '<section class="panel sg-new"><h3>➕ Nuevo grupo</h3><form class="sg-gf"><label>Materia<select name="cur">' + MATS.filter(function (k) { return CN[k]; }).map(function (k) { return '<option value="' + k + '">' + CN[k] + '</option>'; }).join('') + '</select></label>' +
+        (ADM ? '<label>Docente a cargo<select name="prof" class="sg-profsel"><option value="' + PROF + '">Yo (' + PROF + ')</option></select></label>' : '') +
         '<label>División<input name="div" placeholder="Ej.: A, 1.ª, 2.ª" required></label><label>Año<input name="anio" type="number" value="' + new Date().getFullYear() + '" min="2024" max="2100" required></label><button class="btn primary">Crear grupo</button></form></section>' +
-        '<h3>Tus grupos</h3><div class="sg-groups"><p class="cu-sub">Cargando…</p></div>' +
+        '<div class="sg-gh"><h3>' + (ADM ? 'Grupos' : 'Tus grupos') + '</h3>' + (ADM ? '<label>Ver grupos de <select class="sg-gfilt"><option value="">Todos los docentes</option><option value="' + PROF + '">Míos</option></select></label>' : '') + '</div><div class="sg-groups"><p class="cu-sub">Cargando…</p></div>' +
         '<details class="panel sg-yr"><summary>🔄 Cambio de año (ciclo lectivo nuevo)</summary><ol><li>Abrí cada grupo del año que termina y tocá <b>Descargar planilla</b> para guardar las notas.</li><li>Tocá <b>Borrar grupo y alumnos</b>: se borra todo su avance de la base de datos.</li><li>Creá los grupos nuevos y pasá los códigos nuevos.</li></ol><p class="cu-sub">Las cuentas viejas de los alumnos no molestan; si querés, las borrás desde la consola de Firebase (Authentication → Usuarios).</p></details>');
-      loadGroups();
+      loadGroups(); if (ADM) loadDocs();
       pin.querySelector('.sg-gf').onsubmit = function (e) {
         e.preventDefault(); var f = e.target, cur = f.cur.value, div = f.div.value.trim(), anio = +f.anio.value; if (!div) return;
         var L = 'ABCDEFGHJKLMNPQRSTUVWXYZ', rnd = ''; for (var i = 0; i < 3; i++) rnd += L[Math.floor(Math.random() * L.length)];
         var code = (({ c1: '1', c4: '4', c5: '5', au: 'AU' })[cur] || cur.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3)) + uname(div).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3) + '-' + String(anio).slice(2) + '-' + rnd;
-        db.collection('grupos').doc(code).set({ cur: cur, div: div, anio: anio, abierto: true, creado: now() }).then(function () { f.div.value = ''; loadGroups(); }, function (x) { alert(msg(x)); });
+        db.collection('grupos').doc(code).set({ cur: cur, div: div, anio: anio, abierto: true, creado: now(), prof: ADM ? (f.prof ? f.prof.value : PROF) : MYMAIL }).then(function () { f.div.value = ''; loadGroups(); }, function (x) { alert(msg(x)); });
       };
     }
     function loadGroups() {
-      db.collection('grupos').get().then(function (q) {
+      (ADM ? db.collection('grupos') : db.collection('grupos').where('prof', '==', MYMAIL)).get().then(function (q) {
         G = {}; q.forEach(function (d) { G[d.id] = d.data(); });
-        var ks = Object.keys(G).sort(function (a, b) { return (G[b].anio - G[a].anio) || a.localeCompare(b); }), box = pin.querySelector('.sg-groups'); if (!box) return;
+        var fl = pin.querySelector('.sg-gfilt'), fv = fl ? fl.value : '';
+        var ks = Object.keys(G).filter(function (k) { return !fv || (G[k].prof || PROF) === fv; }).sort(function (a, b) { return (G[b].anio - G[a].anio) || a.localeCompare(b); }), box = pin.querySelector('.sg-groups'); if (!box) return;
         box.innerHTML = ks.length ? '<div class="w-tiles">' + ks.map(function (k) { var g = G[k];
-          return '<div class="w-tile sg-g"><em>' + g.anio + '</em><strong>' + CN[g.cur] + ' ' + esc(g.div) + '</strong><span>Código: <code class="sg-code">' + k + '</code><br>Inscripción: ' + (g.abierto ? '<b class="sg-on">abierta</b>' : '<b>cerrada</b>') + '</span>' +
+          return '<div class="w-tile sg-g"><em>' + g.anio + '</em><strong>' + CN[g.cur] + ' ' + esc(g.div) + '</strong><span>Código: <code class="sg-code">' + k + '</code><br>Inscripción: ' + (g.abierto ? '<b class="sg-on">abierta</b>' : '<b>cerrada</b>') + (ADM ? '<br>Docente: <b>' + esc(profName(g.prof)) + '</b>' : '') + '</span>' +
             '<div class="btns"><button type="button" class="btn primary" data-g="' + k + '">Ver alumnos →</button><button type="button" class="btn" data-ab="' + k + '">' + (g.abierto ? 'Cerrar inscripción' : 'Abrir inscripción') + '</button><button type="button" class="btn" data-eg="' + k + '">✏️ Editar</button><button type="button" class="btn" data-dg="' + k + '">🗑️ Borrar</button></div></div>'; }).join('') + '</div>'
           : '<p class="cu-sub">Todavía no hay grupos. Creá el primero arriba.</p>';
       }, function (x) { var box = pin.querySelector('.sg-groups'); if (box) box.innerHTML = '<p class="sg-err">' + esc(msg(x)) + '</p>'; });
     }
     function openGroup(code) {
       var g = G[code]; curG = code; rows = {};
-      openPage(head(CN[g.cur] + ' ' + esc(g.div) + ' · ' + g.anio, 'Grupos') +
+      openPage(head(CN[g.cur] + ' ' + esc(g.div) + ' · ' + g.anio, 'Grupos') + (ADM ? '<p class="cu-sub">Docente a cargo: <b>' + esc(profName(g.prof)) + '</b></p>' : '') +
         '<p class="cu-sub">Código para inscribirse: <code class="sg-code">' + code + '</code> · Se actualiza solo, en vivo.</p>' +
         '<div class="sg-sum"></div><div class="btns sg-tools"><label class="sg-flt"><input type="checkbox" class="sg-need"> Mostrar solo quienes necesitan ayuda</label><button type="button" class="btn sg-csv">⬇️ Descargar planilla (Excel)</button><button type="button" class="btn sg-del">🗑️ Borrar grupo y alumnos</button></div>' +
         '<details class="panel sg-alta"><summary>➕ Dar de alta alumnos (yo les creo la cuenta)</summary><p class="cu-sub">Escribí <b>un alumno por renglón</b>. La app arma el usuario y una contraseña fácil, y te muestra la lista para imprimir o descargar. Si querés elegirlos vos, escribí: <code>Nombre Apellido; usuario; contraseña</code>.</p>' +
@@ -10274,7 +10291,7 @@ body.sg-lock { overflow: hidden; }
         '<div class="sg-tw"><table class="res-table sg-t"><thead><tr><th></th><th>Alumno</th><th>Última vez</th><th>Está en…</th><th>Avance</th>' + cu.meta(g.cur).map(function (T, i) { return '<th>T' + (i + 1) + '</th>'; }).join('') + '<th>Evaluaciones</th><th>Prácticos</th><th></th></tr></thead><tbody><tr><td colspan="12">Cargando…</td></tr></tbody></table></div>' +
         '<p class="cu-sub sg-legend"><b class="sg-dot g"></b> trabajando ahora · <b class="sg-dot y"></b> entró en los últimos 7 días · <b class="sg-dot r"></b> hace más de 7 días o nunca</p>');
       if (unsub) unsub();
-      unsub = db.collection('alumnos').where('grupo', '==', code).onSnapshot(function (q) { rows = {}; q.forEach(function (d) { rows[d.id] = d.data(); }); paintGroup(); }, function (x) { pin.querySelector('tbody').innerHTML = '<tr><td colspan="12">' + esc(msg(x)) + '</td></tr>'; });
+      unsub = aluQ(code).onSnapshot(function (q) { rows = {}; q.forEach(function (d) { rows[d.id] = d.data(); }); paintGroup(); }, function (x) { pin.querySelector('tbody').innerHTML = '<tr><td colspan="12">' + esc(msg(x)) + '</td></tr>'; });
       clearInterval(openGroup.t); openGroup.t = setInterval(function () { if (!page.hidden && curG && pin.querySelector('.sg-t')) paintGroup(); else clearInterval(openGroup.t); }, 60000);
     }
     function need(a, s) { return light(a.ultimo) === 'r' || (s.ev != null && s.ev < 60) || (s.prom != null && s.prom < 50); }
@@ -10346,6 +10363,58 @@ body.sg-lock { overflow: hidden; }
     });
     pin.addEventListener('change', function (e) { if (e.target.closest('.sg-need')) paintGroup(); });
 
+    /* ---- docentes: cada uno con sus materias (los administra el creador) ---- */
+    function aluQ(code) { var q = db.collection('alumnos').where('grupo', '==', code); return ADM ? q : q.where('prof', '==', MYMAIL); }
+    function profName(p) { p = p || PROF; return p === PROF ? 'Yo (administrador)' : DOCS[p] ? DOCS[p].nombre : p; }
+    function matBoxes(sel, name) { return '<div class="sg-mats">' + Object.keys(CN).map(function (k) { return '<label><input type="checkbox" name="' + name + '" value="' + k + '"' + (sel.indexOf(k) >= 0 ? ' checked' : '') + '> ' + esc(CN[k]) + '</label>'; }).join('') + '</div>'; }
+    function docsHtml() {
+      return '<details class="panel sg-docs"><summary>👩‍🏫 Docentes de la cátedra (solo vos los administrás)</summary>' +
+        '<p class="cu-sub">Agregá a cada docente con su <b>cuenta de Google</b> y elegí sus materias. Cuando entre con «Entrar con Google» va a ver solo esas materias, crear sus grupos y seguir a sus alumnos. No ve los grupos de otros docentes; vos ves todo.</p>' +
+        '<form class="sg-df"><label>Nombre<input name="n" required placeholder="Ej.: Prof. Ana López"></label><label>Correo de Google<input name="e" type="email" required placeholder="ana.lopez@gmail.com"></label>' +
+        '<fieldset><legend>Materias</legend>' + matBoxes([], 'm') + '</fieldset><button class="btn primary">Agregar docente</button></form><div class="sg-dlist"><p class="cu-sub">Cargando…</p></div></details>';
+    }
+    function loadDocs() {
+      db.collection('docentes').get().then(function (q) {
+        DOCS = {}; q.forEach(function (d) { DOCS[d.id] = d.data(); });
+        var box = pin.querySelector('.sg-dlist'), ks = Object.keys(DOCS).sort(function (a, b) { return String(DOCS[a].nombre).localeCompare(DOCS[b].nombre); });
+        if (box) box.innerHTML = ks.length ? ks.map(function (k) { var d = DOCS[k];
+          return '<form class="sg-drow" data-de="' + esc(k) + '"><div><b>' + esc(d.nombre) + '</b><br><small>' + esc(k) + '</small></div>' + matBoxes(d.materias || [], 'm') +
+            '<div class="btns"><button class="btn">Guardar materias</button><button type="button" class="btn" data-ddel="' + esc(k) + '">Quitar</button></div></form>'; }).join('') : '<p class="cu-sub">Todavía no agregaste docentes.</p>';
+        var ps = pin.querySelector('.sg-profsel'), gf = pin.querySelector('.sg-gfilt');
+        [ps, gf].forEach(function (sel) { if (!sel) return; sel.querySelectorAll('[data-doc]').forEach(function (o) { o.remove(); });
+          ks.forEach(function (k) { var o = document.createElement('option'); o.value = k; o.dataset.doc = 1; o.textContent = DOCS[k].nombre + ' (' + k + ')'; sel.appendChild(o); }); });
+        loadGroups();
+      }, function (x) { var box = pin.querySelector('.sg-dlist'); if (box) box.innerHTML = '<p class="sg-err">' + esc(msg(x)) + '</p>'; });
+    }
+    function checked(f) { return [].slice.call(f.querySelectorAll('input[name="m"]:checked')).map(function (i) { return i.value; }); }
+    pin.addEventListener('submit', function (e) {
+      var f = e.target;
+      if (f.matches('.sg-df')) { e.preventDefault(); var em = f.e.value.trim().toLowerCase(), m = checked(f), nm = f.n.value.trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { alert('Revisá el correo.'); return; }
+        if (em === PROF) { alert('Ese es tu correo: vos ya tenés todas las materias.'); return; }
+        if (!m.length) { alert('Elegí al menos una materia.'); return; }
+        db.collection('docentes').doc(em).set({ nombre: nm, materias: m, activo: true, creado: now() }).then(function () { f.reset(); loadDocs(); alert('Listo. Avisale a ' + nm + ' que entre a la app con «Entrar con Google» usando ' + em + '.'); }, function (x) { alert(msg(x)); }); }
+      if (f.matches('.sg-drow')) { e.preventDefault(); var k = f.dataset.de, m2 = checked(f);
+        if (!m2.length) { alert('Elegí al menos una materia (o tocá «Quitar»).'); return; }
+        db.collection('docentes').doc(k).update({ materias: m2 }).then(function () { loadDocs(); alert('Materias actualizadas.'); }, function (x) { alert(msg(x)); }); }
+    });
+    pin.addEventListener('click', function (e) {
+      var dd = e.target.closest('[data-ddel]'); if (!dd) return; var k = dd.dataset.ddel;
+      var n = Object.keys(G).filter(function (g) { return G[g].prof === k; }).length;
+      if (!confirm('¿Quitar a ' + (DOCS[k] ? DOCS[k].nombre : k) + ' como docente?' + (n ? ' Sus ' + n + ' grupos y alumnos quedan guardados y los vas a seguir viendo vos.' : ''))) return;
+      db.collection('docentes').doc(k).delete().then(loadDocs, function (x) { alert(msg(x)); });
+    });
+    pin.addEventListener('change', function (e) { if (e.target.closest('.sg-gfilt')) loadGroups(); });
+    /* los grupos y alumnos creados antes de que hubiera varios docentes quedan a cargo del administrador */
+    function migrate() {
+      if (migrated) return; migrated = true;
+      db.collection('grupos').get().then(function (q) { var GG = {}, P = [];
+        q.forEach(function (d) { var g = d.data(); GG[d.id] = g; if (!g.prof) { GG[d.id].prof = PROF; P.push(d.ref.update({ prof: PROF })); } });
+        return Promise.all(P).then(function () { return db.collection('alumnos').get(); }).then(function (q2) { var P2 = [];
+          q2.forEach(function (d) { var a = d.data(); if (!a.prof) P2.push(d.ref.update({ prof: (GG[a.grupo] && GG[a.grupo].prof) || PROF })); }); return Promise.all(P2); });
+      }).catch(function () { migrated = false; });
+    }
+
     /* ---- altas, cambios y bajas hechas por el docente ---- */
     var app2 = null;
     function auth2() { if (!app2) { app2 = fb.initializeApp(CFG, 'altas'); try { app2.auth().setPersistence(fb.auth.Auth.Persistence.NONE); } catch (_) {} } return app2.auth(); }
@@ -10372,7 +10441,7 @@ body.sg-lock { overflow: hidden; }
           out.querySelector('.sg-credcsv').onclick = function () { credCsv(L); }; return; }
         var r = L[i]; r.st = '⏳ creando…'; out.innerHTML = credTable(L);
         cuenta(r.u, r.p).then(function (c) { r.u = c.u;
-          return db.collection('alumnos').doc(c.uid).set({ nombre: r.n, usuario: c.u, grupo: curG, cur: g.cur, div: g.div || '', anio: g.anio || '', creado: now(), ultimo: null, viendo: '', best: {}, refl: {}, tri: {} }); })
+          return db.collection('alumnos').doc(c.uid).set({ nombre: r.n, usuario: c.u, grupo: curG, prof: g.prof || PROF, cur: g.cur, div: g.div || '', anio: g.anio || '', creado: now(), ultimo: null, viendo: '', best: {}, refl: {}, tri: {} }); })
           .then(function () { r.st = '✅ creada'; r.ok = true; }, function (x) { r.st = '❌ ' + esc(msg(x)); })
           .then(function () { i++; next(); });
       })();
@@ -10380,7 +10449,7 @@ body.sg-lock { overflow: hidden; }
     function editAlu(f) {
       var id = f.dataset.id, a = rows[id], n = f.n.value.trim(), k = f.g.value, g = G[k]; if (!n || !g) return;
       f.querySelector('button').disabled = true;
-      db.collection('alumnos').doc(id).update({ nombre: n, grupo: k, cur: g.cur, div: g.div || '', anio: g.anio || '' })
+      db.collection('alumnos').doc(id).update({ nombre: n, grupo: k, prof: g.prof || PROF, cur: g.cur, div: g.div || '', anio: g.anio || '' })
         .then(function () { rows[id] = Object.assign({}, a, { nombre: n, grupo: k, cur: g.cur }); alert('Cambios guardados.' + (k !== a.grupo ? ' ' + n + ' ahora está en ' + CN[g.cur] + ' ' + g.div + '.' : '')); pin.dataset.back = ''; openGroup(curG); },
           function (x) { alert(msg(x)); f.querySelector('button').disabled = false; });
     }
@@ -10388,7 +10457,7 @@ body.sg-lock { overflow: hidden; }
       var id = f.dataset.id, a = rows[id], u = uname(f.u.value), p = f.p.value, res = pin.querySelector('.sg-nres');
       if (!u || p.length < 6) { res.innerHTML = '<p class="sg-err">Revisá el usuario y que la contraseña tenga 6 caracteres o más.</p>'; return; }
       f.querySelector('button').disabled = true; res.innerHTML = '<p>Creando…</p>';
-      cuenta(u, p).then(function (c) { var d = {}; for (var k in a) d[k] = a[k]; d.usuario = c.u; d.creado = now(); u = c.u;
+      cuenta(u, p).then(function (c) { var d = {}; for (var k in a) d[k] = a[k]; d.usuario = c.u; d.creado = now(); d.prof = a.prof || (G[a.grupo] && G[a.grupo].prof) || PROF; u = c.u;
           return db.collection('alumnos').doc(c.uid).set(d).then(function () { return delAlu(id); }); })
         .then(function () { res.innerHTML = '<p><b>Listo.</b> Nuevo usuario: <b class="sg-code">' + esc(u) + '</b> · contraseña: <b class="sg-code">' + esc(p) + '</b>. Tiene todo su avance.</p><div class="btns"><button type="button" class="btn" data-g="' + curG + '">Volver al grupo</button></div>'; },
           function (x) { res.innerHTML = '<p class="sg-err">' + esc(msg(x)) + '</p>'; f.querySelector('button').disabled = false; });
@@ -10397,11 +10466,11 @@ body.sg-lock { overflow: hidden; }
       var g = G[k], d = prompt('División del grupo ' + k + ':', g.div); if (d == null) return; d = d.trim() || g.div;
       var y = prompt('Año:', g.anio); if (y == null) return; y = +y || g.anio;
       db.collection('grupos').doc(k).update({ div: d, anio: y }).then(function () {
-        return db.collection('alumnos').where('grupo', '==', k).get().then(function (q) { var b = db.batch ? null : null; var P = []; q.forEach(function (x) { P.push(x.ref.update({ div: d, anio: y })); }); return Promise.all(P); }); })
+        return aluQ(k).get().then(function (q) { var P = []; q.forEach(function (x) { P.push(x.ref.update({ div: d, anio: y })); }); return Promise.all(P); }); })
         .then(loadGroups, function (x) { alert(msg(x)); });
     }
     function delGroupList(k) {
-      db.collection('alumnos').where('grupo', '==', k).get().then(function (q) { var ids = []; q.forEach(function (x) { ids.push(x.id); });
+      aluQ(k).get().then(function (q) { var ids = []; q.forEach(function (x) { ids.push(x.id); });
         var c = prompt('Esto borra el grupo ' + k + ' y todo el avance de sus ' + ids.length + ' alumnos. No se puede deshacer.\nDescargá antes la planilla.\n\nPara confirmar, escribí el código del grupo:');
         if (!c || c.trim().toUpperCase() !== k) return;
         return Promise.all(ids.map(delAlu)).then(function () { return db.collection('grupos').doc(k).delete(); }).then(loadGroups); })
