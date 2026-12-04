@@ -531,6 +531,10 @@ button.btn.primary:hover { filter: brightness(1.05); }
 .port-hit { fill: transparent; }
 .port-body { fill: var(--chip); stroke: var(--metal); stroke-width: 1.5; }
 .port .pin { fill: var(--metal-dark); }
+.port.k-atx .port-body { stroke: var(--cab-atx); stroke-width: 2.2; } .port.k-eps .port-body { stroke: var(--cab-eps); stroke-width: 2.6; } .port.k-pcie .port-body { stroke: var(--cab-pcie); stroke-width: 2.6; }
+.port.k-satap .port-body { stroke: var(--cab-satap); stroke-width: 2.2; } .port.k-satad .port-body { stroke: var(--cab-satad); stroke-width: 2.2; } .port.k-cpufan .port-body { stroke: var(--cab-fan); stroke-width: 2.2; }
+.t-key { font: 800 13px var(--font-mono); paint-order: stroke; stroke: #0b0e12; stroke-width: 3px; pointer-events: none; } .t-key.k-eps { fill: var(--cab-eps); } .t-key.k-pcie { fill: var(--cab-pcie); } .t-key.k-cpufan { fill: #e9edf2; font-size: 9px; }
+.port.missing .port-body { stroke: #ffd23f; stroke-width: 4; animation: pulse .9s ease-in-out infinite; } .port.missing .port-hit { fill: rgba(255,210,63,.22); }
 .port.sel .port-body, .port.hl .port-body { stroke: var(--accent); stroke-width: 3; }
 .port.sel .port-body { animation: pulse 1s ease-in-out infinite; }
 .port.done .port-body { stroke: var(--ok); stroke-width: 2.5; }
@@ -3247,7 +3251,7 @@ body.lb-on { overflow: hidden; }
         '<div class="stat"><span class="label">Errores</span><strong class="w-errors">0</strong></div>' +
         '<div class="stat"><span class="label">Tiempo</span><strong class="w-time">00:00</strong></div></div>' +
         '<div class="bar"><span class="w-bar"></span></div><div class="status w-status" role="status" aria-live="polite"></div>' +
-        '<div class="btns"><button class="btn w-help" type="button" aria-pressed="false">Mostrar nombres</button><button class="btn w-reset" type="button">Reiniciar</button></div></section>' +
+        '<div class="btns"><button class="btn w-miss" type="button">💡 ¿Qué falta?</button><button class="btn w-help" type="button" aria-pressed="false">Mostrar nombres</button><button class="btn w-reset" type="button">Reiniciar</button></div></section>' +
       '<section class="tray-box panel" aria-label="Cables"><span class="label">Cables para conectar</span><div class="wires-list w-list"></div></section>' +
       '<div class="case-col"><div class="case w-case" aria-label="PC armada lista para cablear">' +
         '<div class="deco front"><span class="led"></span><i style="top:14%"></i><i style="top:34%"></i></div>' +
@@ -3285,8 +3289,8 @@ body.lb-on { overflow: hidden; }
       'gpu-pcie':  { g: 'mb',  x: 392, y: 238, w: 40,  h: 16, cols: 4, rows: 2,  kind: 'pcie',  tag: 'PCIe 8',  dir: [0, -1] },
       'gpu-pcie2': { g: 'mb',  x: 346, y: 238, w: 40,  h: 16, cols: 4, rows: 2,  kind: 'pcie',  tag: 'PCIe 8 (2)', dir: [0, -1], adv: 1 },
       'fan-cpu':   { g: 'mb',  x: 222, y: 204, w: 16,  h: 10, cols: 4, rows: 1,  kind: 'cpufan', tag: 'Ventilador', dir: [-1, 0], adv: 1 },
-      'hdd-data':  { g: 'hdd', x: 362, y: 540, w: 16,  h: 24, cols: 1, rows: 1,  kind: 'satad', tag: 'Datos',   dir: [-1, 0] },
-      'hdd-power': { g: 'hdd', x: 362, y: 576, w: 16,  h: 48, cols: 1, rows: 1,  kind: 'satap', tag: 'Energía', dir: [-1, 0] }
+      'hdd-data':  { g: 'hdd', x: 478, y: 508, w: 30,  h: 12, cols: 7, rows: 1,  kind: 'satad', tag: 'Datos',   dir: [0, -1] },
+      'hdd-power': { g: 'hdd', x: 396, y: 508, w: 66,  h: 12, cols: 15, rows: 1, kind: 'satap', tag: 'Energía', dir: [0, -1] }
     };
     var PORTS = {};
     Object.keys(ALL_PORTS).forEach(function (k) { if (ADV || !ALL_PORTS[k].adv) PORTS[k] = ALL_PORTS[k]; });
@@ -3350,7 +3354,7 @@ body.lb-on { overflow: hidden; }
     var HDD_V = '<rect class="f-metal" x="0" y="0" width="130" height="210" rx="7"/>' +
       '<circle class="f-metal-dark" cx="62" cy="118" r="46" opacity=".5"/><circle class="f-metal" cx="62" cy="118" r="8"/>' +
       '<path class="f-chip" d="M30 190 L58 128 L64 131 L36 193 Z"/>' +
-      '<text class="t-label" x="12" y="24" font-size="12">HDD 1 TB</text>';
+      '<text class="t-label" x="12" y="200" font-size="12">HDD 1 TB</text><text class="t-label" x="12" y="32" font-size="8" opacity=".7">SATA</text>';
     var DRAW_L = { psu: PSU_V, hdd: HDD_V };
     var PL = {
       'psu-24': { x: 16, y: 16, w: 26, h: 112, cols: 2, rows: 12, dir: [-1, 0] },
@@ -3359,8 +3363,8 @@ body.lb-on { overflow: hidden; }
       'psu-pcie': { x: 16, y: 244, w: 22, h: 42, cols: 2, rows: 4, dir: [-1, 0] },
       'psu-pcie2': { x: 16, y: 296, w: 22, h: 42, cols: 2, rows: 4, dir: [-1, 0] },
       'psu-sata': { x: 18, y: 352, w: 16, h: 64, cols: 1, rows: 5, dir: [-1, 0] },
-      'hdd-data': { x: 110, y: 44, w: 14, h: 26, cols: 1, rows: 1, dir: [1, 0] },
-      'hdd-power': { x: 110, y: 82, w: 14, h: 56, cols: 1, rows: 1, dir: [1, 0] }
+      'hdd-data': { x: 84, y: 4, w: 30, h: 12, cols: 7, rows: 1, dir: [0, -1] },
+      'hdd-power': { x: 12, y: 4, w: 62, h: 12, cols: 15, rows: 1, dir: [0, -1] }
     };
     function PG(id) { var p = PORTS[id], o = cur === 'L' && PL[id]; if (!o) return p; var r = {}, k; for (k in p) r[k] = p[k]; for (k in o) r[k] = o[k]; return r; }
 
@@ -3369,7 +3373,7 @@ body.lb-on { overflow: hidden; }
       P: { vb: [600, 712], g: { mb: [0, -12, 1], psu: [0, -46, 1], hdd: [0, -46, 1] },
         deco: '<line x1="10" y1="448" x2="560" y2="448" stroke="var(--case-edge)" stroke-width="2"/><rect x="12" y="90" width="22" height="140" fill="none" stroke="var(--case-edge)" stroke-dasharray="4 3"/>' },
       L: { vb: [960, 600], g: { mb: [51.8, -12, 1.3], psu: [742, 96, 0.9], hdd: [16, 290, 1.1] },
-        deco: '<text x="88" y="278" class="t-tag" text-anchor="middle" opacity=".7">Bahía del disco</text><text x="818" y="86" class="t-tag" text-anchor="middle" opacity=".7">Fuente</text>' }
+        deco: '<text x="88" y="548" class="t-tag" text-anchor="middle" opacity=".7">Bahía del disco</text><text x="818" y="86" class="t-tag" text-anchor="middle" opacity=".7">Fuente</text>' }
     };
     var cur = 'P';
     function T(g) { return LAY[cur].g[g]; }
@@ -3380,17 +3384,20 @@ body.lb-on { overflow: hidden; }
     function sceneHTML() {
       var L = LAY[cur], out = L.deco;
       ['mb', 'psu', 'hdd'].forEach(function (g) {
-        var t = L.g[g], ports = '', tags = '';
+        var t = L.g[g], ports = '', tags = '', keys = '';
         Object.keys(PORTS).forEach(function (id) {
           var p = PG(id); if (p.g !== g) return;
-          ports += '<g class="port" data-port="' + id + '" tabindex="0" role="button" aria-label="Conector ' + p.tag + ' de ' + DEV[dev(id)] + '">' +
+          ports += '<g class="port k-' + p.kind + '" data-port="' + id + '" tabindex="0" role="button" aria-label="Conector ' + p.tag + ' de ' + DEV[dev(id)] + '">' +
             '<rect class="port-hit" x="' + (p.x - 8) + '" y="' + (p.y - 8) + '" width="' + (p.w + 16) + '" height="' + (p.h + 16) + '"/>' +
             '<rect class="port-body" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="2"/>' +
             pins(p.x, p.y, p.w, p.h, p.cols, p.rows) + '</g>';
           var right = cur === 'L' && g !== 'mb' ? g === 'hdd' : (p.dir[0] < 0 || g === 'psu');
-          tags += '<text class="t-tag' + (cur === 'L' && g === 'hdd' ? ' t-dark' : '') + '" x="' + (right ? p.x - 4 : p.x + p.w + 4) + '" y="' + (p.y + p.h / 2 + 4) + '" text-anchor="' + (right ? 'end' : 'start') + '">' + p.tag + '</text>';
+          if (g === 'hdd' || /^gpu-/.test(id)) tags += '<text class="t-tag" x="' + (p.x + p.w / 2) + '" y="' + (p.y - 6 - (id === 'gpu-pcie2' ? 16 : 0)) + '" text-anchor="middle">' + p.tag + '</text>';
+          else tags += '<text class="t-tag" x="' + (right ? p.x - 4 : p.x + p.w + 4) + '" y="' + (p.y + p.h / 2 + 4) + '" text-anchor="' + (right ? 'end' : 'start') + '">' + p.tag + '</text>';
+          if (p.kind === 'cpufan') keys += '<text class="t-key k-cpufan" x="' + (p.x + p.w / 2) + '" y="' + (p.y - 4) + '" text-anchor="middle">FAN</text>';
+          if (g === 'psu' && (p.kind === 'eps' || p.kind === 'pcie') && (cur === 'L' || !/2$/.test(id))) keys += '<text class="t-key k-' + p.kind + '" x="' + (p.x - 3) + '" y="' + (p.y + p.h / 2 + 4) + '" text-anchor="end">' + (p.kind === 'eps' ? 'CPU' : 'VGA') + '</text>';
         });
-        out += '<g transform="translate(' + t[0] + ' ' + t[1] + ') scale(' + t[2] + ')">' + ((cur === 'L' && DRAW_L[g]) || DRAW[g]) + ports + tags + '</g>';
+        out += '<g transform="translate(' + t[0] + ' ' + t[1] + ') scale(' + t[2] + ')">' + ((cur === 'L' && DRAW_L[g]) || DRAW[g]) + ports + keys + tags + '</g>';
       });
       return out + '<g class="w-cables"></g><path class="tempwire w-temp" d="" />';
     }
@@ -3428,8 +3435,8 @@ body.lb-on { overflow: hidden; }
       var mbR = 51.8 + 480 * 1.3, chan = function (ln) { return mbR + 6 + ln * 8; };
       if (a === 'hdd-data' || b === 'hdd-data') {
         if ((a === 'hdd-data' ? b : a) !== 'mb-sata') return null;
-        var m = absR('mb-sata'), h = absR('hdd-data'), y1 = m.y + m.h / 2, y2 = h.y + h.h / 2, xb = h.x + h.w + 26;
-        return rounded([[m.x + m.w, y1], [chan(0), y1], [chan(0), 590], [xb, 590], [xb, y2], [h.x + h.w, y2]]);
+        var m = absR('mb-sata'), h = absR('hdd-data'), y1 = m.y + m.h / 2, hx = h.x + h.w / 2;
+        return rounded([[m.x + m.w, y1], [chan(0), y1], [chan(0), 590], [180, 590], [180, 280], [hx, 280], [hx, h.y]]);
       }
       var src = /^psu-/.test(a) ? a : /^psu-/.test(b) ? b : null, dst = src === a ? b : a;
       if (!src || LANE[dst] == null) return null;
@@ -3438,7 +3445,7 @@ body.lb-on { overflow: hidden; }
       if (dst === 'mb-24') pts = [start, [xr, sy], [xr, cy], [D.x + D.w, cy]];
       else if (/^mb-eps/.test(dst)) { var yt = dst === 'mb-eps' ? 10 : 20; pts = [start, [xr, sy], [xr, yt], [cx, yt], [cx, D.y]]; }
       else if (/^gpu-pcie/.test(dst)) { var yg = D.y - 12 - (dst === 'gpu-pcie2' ? 8 : 0); pts = [start, [xr, sy], [xr, yg], [cx, yg], [cx, D.y]]; }
-      else if (dst === 'hdd-power') { var xh = D.x + D.w + 14; pts = [start, [xr, sy], [xr, 580], [xh, 580], [xh, cy], [D.x + D.w, cy]]; }
+      else if (dst === 'hdd-power') pts = [start, [xr, sy], [xr, 580], [194, 580], [194, 270], [cx, 270], [cx, D.y]];
       else return null;
       if (src !== a) pts.reverse();
       return rounded(pts);
@@ -3447,13 +3454,14 @@ body.lb-on { overflow: hidden; }
       if (a === 'hdd-data' || b === 'hdd-data') {
         if ((a === 'hdd-data' ? b : a) !== 'mb-sata') return null;
         var m = absR('mb-sata'), h = absR('hdd-data'), y1 = m.y + m.h / 2, y2 = h.y + h.h / 2;
-        return rounded([[m.x + m.w, y1], [512, y1], [512, 468], [356, 468], [356, y2], [h.x, y2]]);
+        var hx = h.x + h.w / 2;
+        return rounded([[m.x + m.w, y1], [548, y1], [548, 488], [hx, 488], [hx, h.y]]);
       }
       var src = /^psu-/.test(a) ? a : /^psu-/.test(b) ? b : null, dst = src === a ? b : a;
       if (!src) return null;
       var S0 = absR(src), D = absR(dst), sy = S0.y + S0.h / 2, ex = S0.x + S0.w, cx = D.x + D.w / 2, cy = D.y + D.h / 2, pts;
       var I = { 'mb-24': 0, 'mb-eps': 1, 'mb-eps2': 2, 'gpu-pcie': 3, 'gpu-pcie2': 4 }[dst];
-      if (dst === 'hdd-power') pts = [[ex, sy], [350, sy], [350, cy], [D.x, cy]];
+      if (dst === 'hdd-power') pts = [[ex, sy], [350, sy], [350, 478], [cx, 478], [cx, D.y]];
       else if (I == null) return null;
       else {
         var vx = 318 + I * 6, yb = 434 + I * 6, xr = 490 + ({ 0: 0, 3: 1, 4: 2 }[I] || 0) * 7;
@@ -3648,8 +3656,24 @@ body.lb-on { overflow: hidden; }
       caseEl.classList.toggle('help', on);
     });
     q('.w-reset').addEventListener('click', reset);
-    reset();
-    return { destroy: function () { clearInterval(S.timer); host.innerHTML = ''; } };
+    /* «¿Qué falta?»: se iluminan los conectores que todavía no tienen cable */
+    var missT = null, idleT = null;
+    function showMissing(auto) {
+      if (!S || S.done.length === TOTAL) return;
+      var ids = Object.keys(PORTS).filter(function (id) { return !used(id); });
+      svgEl.querySelectorAll('.port.missing').forEach(function (e) { e.classList.remove('missing'); });
+      ids.forEach(function (id) { var e = portEl(id); if (e) e.classList.add('missing'); });
+      var ks = ORDER.filter(function (k) { return NEED[k] && doneOf(k) < NEED[k]; }).map(function (k) { return KINDS[k].name; });
+      say((auto ? 'Pista: ' : '') + 'Falta conectar: ' + ks.join(', ') + '. Los conectores que se iluminan todavía no tienen cable.');
+      var wasHelp = caseEl.classList.contains('help'); caseEl.classList.add('help');
+      clearTimeout(missT);
+      missT = setTimeout(function () { svgEl.querySelectorAll('.port.missing').forEach(function (e) { e.classList.remove('missing'); }); if (!wasHelp && helpBtn.getAttribute('aria-pressed') !== 'true') caseEl.classList.remove('help'); }, 5000);
+    }
+    function armIdle() { clearTimeout(idleT); idleT = setTimeout(function () { if (S && S.t0 && S.done.length < TOTAL) showMissing(true); }, 25000); }
+    q('.w-miss').addEventListener('click', function () { showMissing(false); armIdle(); });
+    svgEl.addEventListener('pointerdown', armIdle);
+    reset(); armIdle();
+    return { destroy: function () { clearInterval(S.timer); clearTimeout(missT); clearTimeout(idleT); host.innerHTML = ''; } };
   };
   (function () {
     var box = document.getElementById('game-cableado'), cur = null;
