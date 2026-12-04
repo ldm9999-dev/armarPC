@@ -1304,6 +1304,8 @@ body.lb-on { overflow: hidden; }
 .tp-msg { background: var(--accent-soft); padding: 10px 12px; border-radius: 8px; }
 .tp-how a.btn { display: inline-flex; align-items: center; text-decoration: none; border: 1.5px solid var(--accent-strong); color: var(--accent-text); font-weight: 600; padding: 8px 14px; border-radius: 10px; }
 @media (max-width: 640px) { .tp-tool summary { flex-wrap: wrap; } .tp-ic { flex-basis: 32px; width: 32px; height: 32px; } .tp-tn { flex-basis: calc(100% - 42px); } .tp-more { margin-left: 42px; } }
+.tp-alt { border-left: 4px solid #1d4ed8; padding: 8px 12px; background: var(--accent-soft); border-radius: 8px; }
+.cu-inc { display: block; overflow-x: auto; } .cu-inc td { vertical-align: top; min-width: 160px; }
 .tp-used { margin: -2px 0 6px 12px; font-size: 12.5px; color: var(--muted); }
 @media print { .tp-tool .tp-how { display: block !important; } .tp-more, .tp-tool a.btn { display: none !important; } }
 .cu-ejet { font: 600 11.5px var(--font-body); color: var(--cc, var(--accent)); }
@@ -1390,6 +1392,82 @@ body.lb-on { overflow: hidden; }
 .res-nav .btn:hover { color: var(--ink); border-color: transparent; }
 .res-nav .btn.primary, .res-nav .btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 @media (max-width: 760px) { .tabs, .w-tabs { flex-wrap: wrap; overflow-x: visible; } .w-tab { padding: 8px 10px; font-size: 14px; } }
+/* ===== Accesibilidad ===== */
+.a11y-skip { position: fixed; left: 12px; top: -60px; z-index: 9800; background: var(--ink); color: var(--surface); padding: 10px 16px; border-radius: 8px; font-weight: 700; }
+.a11y-skip:focus { top: 12px; }
+.a11y-fab { position: fixed; left: 16px; bottom: 16px; z-index: 9100; display: flex; gap: 8px; }
+.a11y-fab button { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font: 700 14px var(--font-body); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.22); }
+.a11y-fab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.a11y-fab .a11y-open { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.a11y-fab .a11y-open.on::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #facc15; margin-left: -2px; }
+.a11y-fab .a11y-read.on { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+.a11y-fab button:focus-visible { outline: 3px solid #facc15; outline-offset: 3px; }
+.cu-backfab { bottom: 74px; }
+.wrap { padding-bottom: 76px; } body.playing .wrap { padding-bottom: 70px; }
+@media (max-width: 640px) { .a11y-fab { left: 10px; bottom: 10px; gap: 6px; } .a11y-fab button { padding: 8px 11px; } .a11y-fab .a11y-open span { display: none; } .cu-backfab { bottom: 66px; left: 10px; } }
+@media print { .a11y-fab, .a11y-skip, .a11y-say-in, .a11y-band, .a11y-toast, .a11y-ov { display: none !important; } }
+.a11y-ov { position: fixed; inset: 0; z-index: 9600; background: rgba(10,14,20,.45); display: flex; justify-content: flex-start; }
+.a11y-ov[hidden] { display: none; }
+.a11y-panel { width: min(440px, 100vw); height: 100%; overflow-y: auto; background: var(--surface); color: var(--ink); padding: 14px 18px 24px; box-sizing: border-box; box-shadow: 6px 0 30px rgba(0,0,0,.3); font: 15px/1.5 var(--font-body); }
+.a11y-panel header { display: flex; justify-content: space-between; align-items: center; position: sticky; top: -14px; background: var(--surface); padding: 8px 0; z-index: 1; }
+.a11y-panel h2 { margin: 0; display: flex; gap: 8px; align-items: center; font: 700 22px var(--font-display); } .a11y-panel h2 svg { width: 28px; height: 28px; fill: none; stroke: #1d4ed8; stroke-width: 2.2; stroke-linecap: round; }
+.a11y-panel h3 { margin: 18px 0 6px; font: 700 17px var(--font-display); border-bottom: 2px solid var(--line); padding-bottom: 3px; }
+.a11y-x { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font-size: 20px; cursor: pointer; }
+.a11y-lead { margin: 6px 0; } .a11y-note { font-size: 14px; color: var(--muted); } .a11y-note kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font: 600 12.5px var(--font-mono); background: var(--bg); }
+.a11y-pre { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.a11y-pre button { display: flex; gap: 8px; align-items: center; text-align: left; min-height: 52px; padding: 8px 10px; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: 600 14px/1.25 var(--font-body); cursor: pointer; }
+.a11y-pre button b { font-size: 22px; } .a11y-pre button:hover { border-color: #1d4ed8; }
+.a11y-sw { display: flex; gap: 12px; align-items: flex-start; padding: 10px 4px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.a11y-sw input { appearance: none; -webkit-appearance: none; flex: 0 0 48px; width: 48px; height: 28px; border-radius: 999px; background: var(--line); position: relative; cursor: pointer; margin: 2px 0 0; transition: background .15s; }
+.a11y-sw input::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.4); transition: left .15s; }
+.a11y-sw input:checked { background: #1d4ed8; } .a11y-sw input:checked::after { left: 23px; }
+.a11y-sw input:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+.a11y-sw span { display: grid; gap: 2px; } .a11y-sw small { color: var(--muted); font-size: 13.5px; }
+.a11y-seg { border: 0; padding: 8px 0; margin: 0; } .a11y-seg legend { font-weight: 700; padding: 0; margin-bottom: 6px; }
+.a11y-seg div { display: flex; flex-wrap: wrap; gap: 6px; }
+.a11y-seg button { min-height: 44px; min-width: 52px; padding: 6px 12px; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: 700 15px var(--font-body); cursor: pointer; }
+.a11y-seg button[aria-pressed="true"] { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.a11y-end { margin-top: 18px; position: sticky; bottom: -24px; background: var(--surface); padding: 10px 0; }
+.a11y-doc { margin-top: 10px; font-size: 14px; } .a11y-doc summary { cursor: pointer; font-weight: 700; color: var(--accent-text); padding: 6px 0; }
+.a11y-panel :focus-visible, .a11y-say-in:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+.a11y-say-in { display: inline-flex; margin: 0 0 8px; font-weight: 700; } .a11y-say-in.on { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+.a11y-reading { outline: 3px solid #facc15 !important; outline-offset: 3px; background-color: rgba(250, 204, 21, .22) !important; border-radius: 4px; }
+.a11y-toast { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 9700; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 12px; background: var(--ink); color: var(--surface); font: 700 16px var(--font-body); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.a11y-toast.err { background: #b91c1c; color: #fff; } .a11y-toast.ok { background: #15803d; color: #fff; } .a11y-toast[hidden] { display: none; }
+.a11y-band { position: fixed; left: 0; right: 0; height: 2.6em; margin-top: -1.3em; z-index: 9650; pointer-events: none; background: rgba(250, 204, 21, .16); border-top: 2px solid rgba(202, 138, 4, .8); border-bottom: 2px solid rgba(202, 138, 4, .8); box-shadow: 0 0 0 100vmax rgba(0,0,0,.07); }
+.a11y-band[hidden] { display: none; }
+/* foco siempre bien visible con teclado */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* letra más grande: se agranda el texto (no los dibujos de los juegos) */
+html.a11y-zoom :is(p, li, h1, h2, h3, h4, label, summary, th, td, figcaption, dt, dd, blockquote, .btn, .w-tile, .w-tab, .tab, .nav-main button, .cu-opt, .cu-step, .cu-ta, .stat, .status):not(:is(p, li, h1, h2, h3, h4, label, summary, th, td, figcaption, dt, dd, blockquote, .btn, .w-tile, .w-tab, .tab, .nav-main button, .cu-opt, .cu-step, .stat, .status, .a11y-fab, svg) *) { zoom: var(--a11y-z); }
+html.a11y-zoom .a11y-panel { zoom: 1; }
+html.a11y-zoom fieldset { min-width: 0; } html.a11y-zoom .seg { flex-wrap: wrap; width: auto; } html.a11y-zoom .mods > * { min-width: 0; max-width: 100%; } html.a11y-zoom .res-table { display: block; max-width: 100%; overflow-x: auto; }
+/* letra fácil de leer */
+html.a11y-font { --font-body: "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif; --font-display: "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif; }
+html.a11y-font body { font-family: var(--font-body); }
+/* espaciado (WCAG 1.4.12) */
+html.a11y-space :is(p, li, td, dd, label, summary, .w-tile span, .cu-sub, small) { line-height: 1.9 !important; letter-spacing: .035em !important; word-spacing: .14em !important; }
+html.a11y-space p { margin-bottom: 1em; }
+/* alto contraste */
+html.a11y-hc1.a11y-hc1 { --bg: #ffffff; --surface: #ffffff; --ink: #000000; --muted: #1a1a1a; --line: #000000; --accent: #b45309; --accent-text: #7c2d12; --accent-strong: #7c2d12; --accent-soft: #fde68a; --ok: #065f2c; --ok-soft: #bbf7d0; --err: #a50e0e; --label: #000; }
+html.a11y-hc2.a11y-hc2 { --bg: #000000; --surface: #000000; --ink: #ffffff; --muted: #f1f1f1; --line: #ffffff; --accent: #facc15; --accent-text: #fde047; --accent-strong: #facc15; --accent-soft: rgba(250,204,21,.25); --ok: #4ade80; --ok-soft: rgba(74,222,128,.25); --err: #ff6b6b; }
+html.a11y-hc2 button.btn.primary { color: #000 !important; }
+html:is(.a11y-hc1, .a11y-hc2) :is(.panel, .btn, .w-tile, .cu-tile, input, textarea, select, details, .part) { border-width: 2px !important; border-color: var(--line); }
+html:is(.a11y-hc1, .a11y-hc2) .tab[aria-selected="true"], html:is(.a11y-hc1, .a11y-hc2) .w-tab[aria-selected="true"] { background: var(--ink); color: var(--surface) !important; border-bottom: 4px solid var(--accent); }
+html:is(.a11y-hc1, .a11y-hc2) :is(.cu-prog, .bar) { background: transparent !important; outline: 2px solid var(--line); }
+html:is(.a11y-hc1, .a11y-hc2) a:not(.btn) { text-decoration: underline !important; }
+html:is(.a11y-hc1, .a11y-hc2) :is(.cu-sub, small, .muted, .label) { color: var(--ink) !important; opacity: 1 !important; }
+/* puntero grande */
+html.a11y-cursor, html.a11y-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M4 3l0 33 9-8 6 13 6-3-6-12 12 0z' fill='%23000' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto !important; }
+/* botones grandes */
+html.a11y-big :is(.btn, button.btn, .tab, .w-tab, .nav-main button, summary, .cu-opt, .cu-step, .w-tile, .mode-chip) { min-height: 52px; }
+html.a11y-big :is(.btn, .tab, .w-tab, .nav-main button) { padding-left: 18px; padding-right: 18px; }
+html.a11y-big input[type=checkbox], html.a11y-big input[type=radio] { transform: scale(1.4); margin: 6px; }
+html.a11y-big .btns { gap: 12px; }
+/* menos movimiento */
+html.a11y-calm *, html.a11y-calm *::before, html.a11y-calm *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+/* sin reloj */
+html.a11y-noclock :is(.stat:has(.js-time), .stat:has(.w-time), .ch-stats span:has(.ch-time)) { display: none !important; }
 </style>
 
 
@@ -8918,7 +8996,7 @@ body.lb-on { overflow: hidden; }
       var parts = text.replace(/\s+/g, ' ').match(/[^.!?:]+[.!?:]*/g) || [text], vs = TTS.getVoices(), v = null;
       vs.forEach(function (x) { if (!v && /^es[-_](AR|419|US|MX)/i.test(x.lang)) v = x; }); vs.forEach(function (x) { if (!v && /^es/i.test(x.lang)) v = x; });
       if (btn) { btn.classList.add('on'); btn.textContent = '⏹ Detener'; }
-      parts.forEach(function (p, i) { var u = new SpeechSynthesisUtterance(p.trim()); u.lang = v ? v.lang : 'es-AR'; if (v) u.voice = v; u.rate = 0.95; if (i === parts.length - 1) u.onend = function () { if (btn) { btn.classList.remove('on'); btn.textContent = btn.dataset.l; } }; TTS.speak(u); });
+      parts.forEach(function (p, i) { var u = new SpeechSynthesisUtterance(p.trim()); u.lang = v ? v.lang : 'es-AR'; if (v) u.voice = v; u.rate = (window.A11Y && A11Y.rate) || 0.95; if (i === parts.length - 1) u.onend = function () { if (btn) { btn.classList.remove('on'); btn.textContent = btn.dataset.l; } }; TTS.speak(u); });
     }
     function alertNo(btn) { if (btn) { btn.textContent = 'Tu navegador no puede leer en voz alta'; btn.disabled = true; } }
     function sayBtn(l) { return '<button type="button" class="btn cu-say" data-l="' + (l || '🔊 Escuchar') + '">' + (l || '🔊 Escuchar') + '</button>'; }
@@ -9093,6 +9171,15 @@ body.lb-on { overflow: hidden; }
         '<h3>Evidencias de aprendizaje (evaluación auténtica)</h3><ul>' + (G.ev || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '<li>La <b>Evaluación del trimestre</b> de la app y la carpeta impresa como portafolio.</li></ul>' +
         '<h3>Criterios compartidos con los estudiantes</h3><table class="res-table"><tr><th>Criterio</th><th>Logrado</th><th>En proceso</th><th>Necesita apoyo</th></tr>' + (G.cr || []).map(function (c) { return '<tr><td>' + c + '</td><td>Lo hace solo y lo explica</td><td>Lo hace con alguna ayuda</td><td>Todavía necesita la guía del docente o de un compañero</td></tr>'; }).join('') + '</table>' +
         '<h3>Más de un camino para el mismo objetivo (DUA)</h3><ul><li><b>Para recibir la información:</b> texto, audio, imágenes reales, comparaciones, ideas clave en lectura fácil y la pieza real en la mano.</li><li><b>Para mostrar lo que aprendieron:</b> juegos, preguntas, explicación oral, fotos del armado con el celular, informe en Word o exposición en PowerPoint.</li><li><b>Para engancharse:</b> desafíos con nota y estrellas, trabajo en parejas, elegir el orden de las actividades y volver a intentar sin castigo.</li></ul>' +
+        '<h3>Educación inclusiva: barreras y apoyos</h3><p>Desde el <b>modelo social</b> (Convención sobre los Derechos de las Personas con Discapacidad, Ley 26.378, y Res. CFE 311/16), la pregunta no es «qué le pasa al estudiante» sino <b>qué barrera hay en la propuesta</b>. No se recortan contenidos: se cambian los caminos y los apoyos. Acordá los ajustes con el equipo de apoyo (DAI, maestra integradora o pareja pedagógica) y con el propio estudiante: «nada sobre nosotros sin nosotros».</p>' +
+        '<table class="res-table cu-inc"><tr><th>Si la barrera está en…</th><th>Apoyos en la app (botón ♿ Accesibilidad)</th><th>Apoyos en el aula y en el taller</th></tr>' +
+        [['Ver (baja visión)', 'Letra A++ o A+++, alto contraste, puntero grande, «Escuchar esta pantalla» y leer lo que toca.', 'Piezas reales para explorar con las manos, fotocopias ampliadas, ubicarlo cerca, describir en voz alta lo que se muestra.'],
+         ['Oír (hipoacusia o sordera)', '«Ver los sonidos»: carteles y vibración en errores y premios; todas las consignas están escritas.', 'Hablar de frente, apoyar con imágenes y gestos, consignas escritas en el pizarrón, intérprete de LSA si lo tiene.'],
+         ['Leer y escribir (dislexia, alfabetización inicial)', 'Letra fácil de leer, más espacio, guía de lectura, audio, ideas clave en lectura fácil, tarjetas con imágenes.', 'Evaluar también en forma oral o con fotos y audios; dar más tiempo; glosario visual en la carpeta.'],
+         ['Moverse (motricidad fina)', 'Botones grandes, todo funciona con teclado y con «tocar pieza y tocar lugar» en vez de arrastrar.', 'Trabajo en parejas con roles, herramientas con mango grueso, piezas grandes para empezar.'],
+         ['Concentrarse y organizarse (TDAH, funciones ejecutivas)', 'Menos movimiento, sin reloj, un paso por vez, instrucciones antes de cada juego, barra de progreso.', 'Fichero con los pasos (instructivo), consignas cortas de a una, pausas activas, anticipar la agenda de la clase.'],
+         ['Comprender y recordar (discapacidad intelectual, TEA)', 'Audio, imágenes por cada término, lecturas cortas con ideas clave, volver a intentar sin castigo.', 'Anticipar cambios, rutinas visuales, ejemplos concretos con la pieza real, apoyos visuales y repaso frecuente.']].map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</table>' +
+        '<p>Si corresponde, estos acuerdos se registran en el <b>PPI</b> (proyecto pedagógico para la inclusión) del estudiante. Muchos de estos apoyos sirven para <b>todo el grupo</b>: por eso conviene ofrecerlos siempre, no solo a quien tiene un diagnóstico.</p>' +
         '<p class="res-note">Ideas de: Ausubel (saberes previos y organizadores), Bruner (de lo concreto a la imagen y al símbolo), Vygotsky (andamiaje y zona de desarrollo próximo), Anijovich (retroalimentación formativa y criterios compartidos), Perkins (rutinas de pensamiento) y el Diseño Universal para el Aprendizaje.</p></div>' +
         '<div class="btns cu-end"><button type="button" class="btn" onclick="window.print()">🖨️ Imprimir la guía</button><button type="button" class="btn cu-back-btn">Volver al curso</button></div>';
     }
@@ -9115,6 +9202,7 @@ body.lb-on { overflow: hidden; }
         '<h3>📦 Qué entregás</h3><p class="tp-prod">' + a.prod + '</p>' +
         '<h3>🔍 Revisá antes de entregar</h3><p class="cu-sub">Así te va a evaluar el docente. Tildá lo que ya cumple tu trabajo.</p><ul class="tp-crit">' + a.crit.map(function (c, i) { return '<li><label><input type="checkbox" data-cr="' + i + '"' + (r.crit[i] ? ' checked' : '') + '><span>' + c + '</span></label></li>'; }).join('') + '</ul>' +
         '<h3>🚀 Para ir más allá</h3><p>' + a.plus + '</p>' +
+        '<p class="tp-alt">♿ <b>Otras formas de hacerlo:</b> si alguna parte se te complica (escribir, usar el mouse, ver la pantalla o hablar en público), acordá con el docente otra forma de mostrar lo mismo: grabar un audio o un video, sacar fotos con explicación, hacerlo en pareja con roles o explicarlo en forma oral. También podés usar el botón <b>♿ Accesibilidad</b> y el dictado por voz del celular o de Google Docs (Herramientas → Escribir por voz).</p>' +
         '<section class="tp-ent"><h3>📤 Mi entrega</h3><div><b>Enlace de tu trabajo</b> (Drive, Canva, Wordwall, Scratch…) ' + ta(id, 'link', 'Pegá acá el enlace o escribí dónde lo guardaste (por ejemplo, «pendrive»)', 1) + '<small class="cu-saved" hidden>Guardado en tu carpeta ✓</small></div>' +
           '<div><b>¿Qué hiciste y qué aprendiste?</b> ' + ta(id, 'entrega', 'Contá en pocas líneas cómo lo hiciste, qué te costó y qué aprendiste.', 3) + '<small class="cu-saved" hidden>Guardado en tu carpeta ✓</small></div></section>' +
         '<p class="tp-msg" role="status" hidden></p></div>' +
@@ -9661,6 +9749,220 @@ body.lb-on { overflow: hidden; }
     function onScroll() { tt.hidden = (window.scrollY || document.documentElement.scrollTop) < 400; }
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     tt.addEventListener('click', function () { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); } });
+  })();
+  /* ---------- Accesibilidad: sacar barreras para que todos puedan usar la app (modelo social, DUA) ---------- */
+  (function () {
+    var KEY = 'arma-tu-pc-accesibilidad', H = document.documentElement;
+    var D = { z: 1, font: 0, space: 0, hc: 0, guide: 0, cursor: 0, big: 0, calm: 0, noclock: 0, vis: 0, tap: 0, rate: 0.95 };
+    var A = {}; for (var k in D) A[k] = D[k];
+    try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw) for (var k2 in D) if (raw[k2] != null) A[k2] = raw[k2]; } catch (_) {}
+    window.A11Y = A;
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (_) {} }
+
+    /* ---- voz ---- */
+    var TTS = window.speechSynthesis || null, voice = null, run = 0;
+    function pickVoice() { if (!TTS) return; var vs = TTS.getVoices(); voice = null;
+      vs.forEach(function (x) { if (!voice && /^es[-_]AR/i.test(x.lang)) voice = x; });
+      vs.forEach(function (x) { if (!voice && /^es[-_](419|US|MX|UY|CL|CO)/i.test(x.lang)) voice = x; });
+      vs.forEach(function (x) { if (!voice && /^es/i.test(x.lang)) voice = x; }); }
+    if (TTS) { pickVoice(); try { TTS.addEventListener('voiceschanged', pickVoice); } catch (_) {} }
+    function clean(t) { return String(t || '').replace(/[←-⇿☀-➿\ud83c-􏰀-\udfff️]/g, ' ').replace(/\s+/g, ' ').trim(); }
+    function say(text, done) {
+      if (!TTS) { if (done) done(); return; }
+      var my = ++run, parts = clean(text).match(/[^.!?;:]+[.!?;:]*/g) || [];
+      try { TTS.cancel(); } catch (_) {}
+      if (!parts.length) { if (done) setTimeout(done, 0); return; }
+      parts.forEach(function (p, i) { var u = new SpeechSynthesisUtterance(p.trim()); u.lang = voice ? voice.lang : 'es-AR'; if (voice) u.voice = voice; u.rate = A.rate;
+        if (i === parts.length - 1) u.onend = function () { if (my === run && done) done(); }; TTS.speak(u); });
+    }
+    function hush() { run++; try { if (TTS) TTS.cancel(); } catch (_) {} document.querySelectorAll('.a11y-reading').forEach(function (x) { x.classList.remove('a11y-reading'); }); setReadBtn(false); }
+    window.a11ySay = say; window.a11yStop = hush;
+
+    /* ---- leer la pantalla, bloque por bloque, resaltando lo que se lee ---- */
+    var BLOCK = 'h1,h2,h3,h4,p,li,summary,label,th,td,figcaption,dt,dd,blockquote,button,a.btn,.w-tile,[role="img"][aria-label],.stat,.status';
+    var SKIP = '.topbar,.nav-main,.tabs,.w-tabs,.a11y-fab,.a11y-say-in,.a11y-skip,[aria-hidden="true"],script,style,.cu-switch,.cu-tri';
+    function vis(el) { if (!el.getClientRects().length) return false; var s = getComputedStyle(el); return s.visibility !== 'hidden' && s.display !== 'none'; }
+    function textOf(el) {
+      if (el.matches('[role="img"]')) return 'Imagen: ' + el.getAttribute('aria-label');
+      var t = el.getAttribute('aria-label') || '';
+      if (!t) { var c = el.cloneNode(true); c.querySelectorAll('svg,style,script,[aria-hidden="true"],.a11y-say-in').forEach(function (x) { x.remove(); }); t = c.textContent; }
+      t = clean(t); if (!t) return '';
+      if (el.matches('button,a.btn') && !el.matches('.w-tile')) t = 'Botón: ' + t;
+      else if (el.matches('.w-tile')) t = 'Opción: ' + t;
+      if (el.matches('input[type=checkbox] ~ *, label') && el.querySelector('input[type=checkbox]')) t = (el.querySelector('input').checked ? 'Tildado: ' : 'Sin tildar: ') + t;
+      return t;
+    }
+    function rootNow() {
+      var o = [].slice.call(document.querySelectorAll('.a11y-panel:not([hidden]), .ht-ov:not([hidden]) .ht-card, #lv-overlay:not([hidden]) .lv-modal, [role="dialog"]:not([hidden])')).filter(vis);
+      if (o.length) return o[0];
+      var w = document.getElementById('welcome'); if (w && !w.hidden && vis(w)) return w;
+      return document.querySelector('.wrap') || document.body;
+    }
+    function blocks(root) {
+      var all = [].slice.call(root.querySelectorAll(BLOCK)).filter(function (el) { return !el.closest(SKIP) && vis(el); });
+      var set = new Set(all);
+      return all.filter(function (el) { for (var p = el.parentElement; p && p !== root; p = p.parentElement) if (set.has(p)) return false; return true; })
+        .map(function (el) { return [el, textOf(el)]; }).filter(function (x) { return x[1].length > 1; });
+    }
+    function readList(list, i, my) {
+      if (my !== run) return;
+      document.querySelectorAll('.a11y-reading').forEach(function (x) { x.classList.remove('a11y-reading'); });
+      if (i >= list.length) { setReadBtn(false); return; }
+      var el = list[i][0]; el.classList.add('a11y-reading');
+      var r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 70) try { el.scrollIntoView({ block: 'center', behavior: A.calm ? 'auto' : 'smooth' }); } catch (_) {}
+      var myRun;
+      say(list[i][1], function () { if (run === myRun) readList(list, i + 1, myRun); });
+      myRun = run;
+    }
+    function readFrom(root, fromTop) {
+      if (!TTS) { toast('Este navegador no puede leer en voz alta. Probá con Chrome o Edge.'); return; }
+      var list = blocks(root);
+      if (fromTop) { var j = 0; while (j < list.length && list[j][0].getBoundingClientRect().bottom < 64) j++; if (j < list.length) list = list.slice(j); }
+      if (!list.length) return;
+      hush(); setReadBtn(true);
+      readList(list, 0, run + 0);
+      // readList guarda su propio turno: el primer say incrementa run
+    }
+    window.a11yRead = function (el) { readFrom(el || rootNow(), !el); };
+
+    /* ---- avisos en pantalla (también para quien no escucha los sonidos) ---- */
+    var live = document.createElement('div'); live.className = 'a11y-toast'; live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite'); live.hidden = true;
+    document.body.appendChild(live);
+    function toast(msg, kind) { live.className = 'a11y-toast' + (kind ? ' ' + kind : ''); live.textContent = msg; live.hidden = false; clearTimeout(live._t); live._t = setTimeout(function () { live.hidden = true; }, 2600); }
+    if (typeof sfx !== 'undefined') {
+      var e0 = sfx.error, w0 = sfx.win;
+      sfx.error = function () { e0.apply(sfx, arguments); if (A.vis) { toast('✖ Eso no va. Revisá y probá de nuevo.', 'err'); try { navigator.vibrate && navigator.vibrate([90, 60, 90]); } catch (_) {} } };
+      sfx.win = function () { w0.apply(sfx, arguments); if (A.vis) { toast('✔ ¡Muy bien! Completaste la actividad.', 'ok'); try { navigator.vibrate && navigator.vibrate(220); } catch (_) {} } };
+    }
+
+    /* ---- botón flotante y panel ---- */
+    var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2" fill="currentColor" stroke="none"/><path d="M4 8.2l8 1.6 8-1.6M12 9.8v4.6M12 14.4l-3.6 6.4M12 14.4l3.6 6.4"/></svg>';
+    var fab = document.createElement('div'); fab.className = 'a11y-fab';
+    fab.innerHTML = '<button type="button" class="a11y-open" aria-haspopup="dialog" title="Opciones de accesibilidad: letra, contraste, audio y más">' + ICON + '<span>Accesibilidad</span></button>' +
+      '<button type="button" class="a11y-read" title="Escuchar esta pantalla en voz alta"><b aria-hidden="true">🔊</b><span>Escuchar</span></button>';
+    document.body.appendChild(fab);
+    var readBtn = fab.querySelector('.a11y-read');
+    function setReadBtn(on) { readBtn.classList.toggle('on', on); readBtn.querySelector('span').textContent = on ? 'Detener' : 'Escuchar'; readBtn.querySelector('b').textContent = on ? '⏹' : '🔊'; readBtn.title = on ? 'Detener la lectura' : 'Escuchar esta pantalla en voz alta'; }
+    readBtn.onclick = function () { if (readBtn.classList.contains('on')) hush(); else readFrom(rootNow(), true); };
+
+    var skip = document.createElement('a'); skip.className = 'a11y-skip'; skip.href = '#'; skip.textContent = 'Saltar al contenido';
+    document.body.insertBefore(skip, document.body.firstChild);
+    skip.onclick = function (e) { e.preventDefault(); var t = [].slice.call(document.querySelectorAll('#welcome:not([hidden]) h1, #welcome:not([hidden]) h2, .wrap [id^="panel-"]:not([hidden]) h2, .wrap [id^="panel-"]:not([hidden])')).filter(vis)[0]; if (t) { t.setAttribute('tabindex', '-1'); t.focus(); } };
+
+    var PRE = [
+      ['ver', '👓', 'Necesito ver más grande', { z: 1.3, hc: 1, big: 1, cursor: 1, space: 1 }],
+      ['oir', '🔊', 'Prefiero escuchar', { tap: 1, rate: 0.9 }],
+      ['leer', '📖', 'Leo mejor con letra simple', { font: 1, space: 1, guide: 1, z: 1.15 }],
+      ['calma', '🧘', 'Me ayuda tener menos distracciones', { calm: 1, noclock: 1, guide: 1 }],
+      ['mano', '🖐️', 'Me cuesta usar el mouse', { big: 1, cursor: 1, z: 1.15 }],
+      ['sordo', '👀', 'No escucho bien', { vis: 1 }]];
+    function sw(k, t, d) { return '<label class="a11y-sw"><input type="checkbox" data-k="' + k + '"' + (A[k] ? ' checked' : '') + '><span><b>' + t + '</b><small>' + d + '</small></span></label>'; }
+    function seg(k, t, opts) { return '<fieldset class="a11y-seg"><legend>' + t + '</legend><div>' + opts.map(function (o) { return '<button type="button" data-k="' + k + '" data-v="' + o[0] + '" aria-pressed="' + (A[k] == o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></fieldset>'; }
+    var pan = document.createElement('div'); pan.className = 'a11y-ov'; pan.hidden = true;
+    pan.innerHTML = '<div class="a11y-panel" role="dialog" aria-modal="true" aria-labelledby="a11y-t"><header><h2 id="a11y-t">' + ICON + ' Accesibilidad</h2><button type="button" class="a11y-x" aria-label="Cerrar">✕</button></header>' +
+      '<p class="a11y-lead">Elegí cómo te resulta más cómodo usar la app. <b>La dificultad no está en la persona, sino en las barreras</b>: estos ajustes las sacan para que todos aprendamos lo mismo, cada uno a su manera. Se guardan en este dispositivo.</p>' +
+      '<h3>Ajustes rápidos</h3><div class="a11y-pre">' + PRE.map(function (p) { return '<button type="button" data-pre="' + p[0] + '"><b aria-hidden="true">' + p[1] + '</b>' + p[2] + '</button>'; }).join('') + '</div>' +
+      '<h3>🔊 Escuchar</h3><div class="btns"><button type="button" class="btn primary a11y-readall">🔊 Escuchar esta pantalla</button><button type="button" class="btn a11y-test">Probar la voz</button></div>' +
+      sw('tap', 'Leer en voz alta lo que toco', 'Tocá cualquier texto, botón o pieza (o pasá con la tecla Tab) y la app lo lee.') +
+      seg('rate', 'Velocidad de la voz', [[0.7, 'Lenta'], [0.95, 'Normal'], [1.2, 'Rápida']]) +
+      '<h3>👓 Ver</h3>' + seg('z', 'Tamaño de la letra', [[1, 'A'], [1.15, 'A+'], [1.3, 'A++'], [1.5, 'A+++']]) +
+      seg('hc', 'Contraste', [[0, 'Normal'], [1, 'Alto · claro'], [2, 'Alto · oscuro']]) +
+      sw('font', 'Letra más fácil de leer', 'Una letra con formas bien distintas (b/d, I/l/1). Ayuda con la dislexia y con la baja visión.') +
+      sw('space', 'Más espacio entre líneas y palabras', 'El texto queda menos amontonado.') +
+      sw('guide', 'Guía de lectura', 'Una franja que sigue al mouse o al dedo para no perder el renglón.') +
+      sw('cursor', 'Puntero grande', 'El puntero del mouse se ve más grande.') +
+      '<h3>🖐️ Tocar y moverse</h3>' +
+      sw('big', 'Botones más grandes', 'Más fáciles de tocar en el celular o con poco control del mouse.') +
+      '<p class="a11y-note">Todo se puede usar con el teclado: <kbd>Tab</kbd> para moverse, <kbd>Enter</kbd> o <kbd>Espacio</kbd> para elegir y <kbd>Esc</kbd> para cerrar ventanas. En los juegos de armar, en vez de arrastrar podés <b>tocar la pieza y después tocar el lugar</b>.</p>' +
+      '<h3>🧘 Concentrarse</h3>' +
+      sw('calm', 'Menos movimiento', 'Saca animaciones y efectos que distraen o marean.') +
+      sw('noclock', 'Sin reloj: a mi ritmo', 'Oculta los cronómetros de los juegos. No hay apuro: lo importante es aprender.') +
+      '<h3>👀 Avisos</h3>' +
+      sw('vis', 'Ver los sonidos', 'Cuando hay un sonido de error o de premio, aparece un cartel en la pantalla (y el celular vibra).') +
+      '<div class="btns a11y-end"><button type="button" class="btn a11y-reset">Volver a lo normal</button><button type="button" class="btn primary a11y-ok">Listo</button></div>' +
+      '<details class="a11y-doc"><summary>Para el docente: barreras y apoyos</summary><p>Según la <b>Convención sobre los Derechos de las Personas con Discapacidad</b> (Ley 26.378) y la <b>Res. CFE 311/16</b>, la tarea es identificar la barrera (física, de comunicación, académica o actitudinal) y ofrecer el apoyo, sin recortar contenidos. Con el <b>DUA</b>, la app ofrece varias formas de recibir la información (texto, audio, imágenes, piezas reales), de mostrar lo aprendido (juegos, preguntas, fotos, audio, video, exposición) y de engancharse (desafíos, volver a intentar sin castigo, trabajar a su ritmo). La guía docente de cada trimestre trae una tabla de apoyos para acordar con el equipo de apoyo (DAI, maestra integradora o pareja pedagógica).</p></details></div>';
+    document.body.appendChild(pan);
+    var lastFocus = null;
+    function openPan() { lastFocus = document.activeElement; pan.hidden = false; paint(); try { pan.querySelector('.a11y-x').focus(); } catch (_) {} }
+    function closePan() { pan.hidden = true; if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (_) {} }
+    fab.querySelector('.a11y-open').onclick = openPan;
+    pan.addEventListener('click', function (e) {
+      if (e.target === pan || e.target.closest('.a11y-x, .a11y-ok')) { closePan(); return; }
+      var b = e.target.closest('[data-v]'); if (b) { A[b.dataset.k] = +b.dataset.v; save(); apply(); paint(); if (b.dataset.k === 'rate') say('Así suena la voz.'); return; }
+      var p = e.target.closest('[data-pre]'); if (p) { PRE.forEach(function (x) { if (x[0] === p.dataset.pre) for (var k in x[3]) A[k] = x[3][k]; }); save(); apply(); paint(); PRE.forEach(function (x) { if (x[0] === p.dataset.pre) toast('Listo: «' + x[2] + '». Podés ajustar cada opción abajo.', 'ok'); }); return; }
+      if (e.target.closest('.a11y-reset')) { for (var k in D) A[k] = D[k]; save(); apply(); paint(); hush(); toast('Volvió todo a lo normal.'); return; }
+      if (e.target.closest('.a11y-test')) { if (!TTS) toast('Este navegador no puede leer en voz alta. Probá con Chrome o Edge.'); else say('Hola. Así suena la voz de la app. Podés cambiar la velocidad.'); return; }
+      if (e.target.closest('.a11y-readall')) { closePan(); readFrom(rootNow(), true); }
+    });
+    pan.addEventListener('change', function (e) { var c = e.target.closest('input[data-k]'); if (!c) return; A[c.dataset.k] = c.checked ? 1 : 0; save(); apply(); if (c.dataset.k === 'tap' && c.checked) say('Listo. Tocá cualquier texto y lo leo.'); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { if (!pan.hidden) closePan(); else if (readBtn.classList.contains('on')) hush(); }
+      if (!pan.hidden && e.key === 'Tab') { var f = [].slice.call(pan.querySelectorAll('button, input, summary')).filter(vis), a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+    });
+    function paint() {
+      pan.querySelectorAll('input[data-k]').forEach(function (c) { c.checked = !!A[c.dataset.k]; });
+      pan.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String(A[b.dataset.k] == +b.dataset.v)); });
+    }
+
+    /* ---- aplicar ---- */
+    var fontLoaded = false, band = null;
+    function apply() {
+      H.style.setProperty('--a11y-z', A.z);
+      H.classList.toggle('a11y-zoom', A.z > 1);
+      H.classList.toggle('a11y-font', !!A.font);
+      H.classList.toggle('a11y-space', !!A.space);
+      H.classList.toggle('a11y-hc1', A.hc === 1); H.classList.toggle('a11y-hc2', A.hc === 2);
+      H.classList.toggle('a11y-cursor', !!A.cursor);
+      H.classList.toggle('a11y-big', !!A.big);
+      H.classList.toggle('a11y-calm', !!A.calm);
+      H.classList.toggle('a11y-noclock', !!A.noclock);
+      fab.querySelector('.a11y-open').classList.toggle('on', ['z', 'font', 'space', 'hc', 'guide', 'cursor', 'big', 'calm', 'noclock', 'vis', 'tap'].some(function (k) { return A[k] && A[k] !== D[k]; }));
+      if (A.font && !fontLoaded) { fontLoaded = true; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap'; document.head.appendChild(l); }
+      if (A.guide && !band) { band = document.createElement('div'); band.className = 'a11y-band'; band.setAttribute('aria-hidden', 'true'); document.body.appendChild(band); band.style.top = (innerHeight / 2) + 'px'; }
+      if (band) band.hidden = !A.guide;
+    }
+    function moveBand(y) { if (band && A.guide) band.style.top = y + 'px'; }
+    document.addEventListener('pointermove', function (e) { moveBand(e.clientY); }, { passive: true });
+    document.addEventListener('touchmove', function (e) { if (e.touches[0]) moveBand(e.touches[0].clientY); }, { passive: true });
+
+    /* ---- leer lo que se toca o se enfoca ---- */
+    var TAP = 'button, a, summary, label, h1, h2, h3, h4, p, li, td, th, figcaption, dt, dd, .part, .port, .slot, [role="img"][aria-label], [aria-label], .stat, .status, .chip';
+    function spot(el) { el.classList.add('a11y-reading'); setTimeout(function () { el.classList.remove('a11y-reading'); }, 1400); }
+    document.addEventListener('click', function (e) {
+      if (!A.tap || e.target.closest('.a11y-fab, .a11y-panel, .a11y-say-in, textarea, input[type=text], input[type=number]')) return;
+      var el = e.target.closest(TAP); if (!el) {
+        var g = e.target.closest('svg g, svg rect, svg path'); var t = g && (g.closest('[aria-label]') || g.querySelector && g.querySelector('title'));
+        if (t) say(t.getAttribute ? (t.getAttribute('aria-label') || t.textContent) : t.textContent); return; }
+      var txt = textOf(el); if (txt) { setTimeout(function () { say(txt); }, 30); spot(el); }
+    }, true);
+    document.addEventListener('focusin', function (e) {
+      if (!A.tap || !e.target.matches || e.target.closest('.a11y-panel')) return;
+      if (e.target.matches('input[type=checkbox], input[type=radio]')) { var lb = e.target.closest('label'); say((e.target.checked ? 'Tildado: ' : 'Sin tildar: ') + clean(lb ? lb.textContent : e.target.getAttribute('aria-label'))); return; }
+      if (e.target.matches('textarea, input')) { say('Campo para escribir: ' + clean(e.target.getAttribute('aria-label') || e.target.placeholder || '')); return; }
+      if (e.target.matches('button, a, summary, [tabindex]')) { var t = textOf(e.target); if (t) say(t); }
+    });
+
+    /* ---- botón «Escuchar» en cada instrucción y en cada ventana ---- */
+    var SAY_IN = '.howto .ht-body, .ht-card, #lv-modal, .cu-guide, .cu-tp, .hist-intro';
+    function addSay() {
+      document.querySelectorAll(SAY_IN).forEach(function (el) {
+        if (el.querySelector(':scope > .a11y-say-in')) return;
+        if (el.id === 'lv-modal' && !el.children.length) return;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn a11y-say-in';
+        b.textContent = el.matches('.howto .ht-body, .ht-card') ? '🔊 Escuchar las instrucciones' : '🔊 Escuchar';
+        b.onclick = function (e) { e.stopPropagation(); if (b.classList.contains('on')) { hush(); return; } hush(); b.classList.add('on'); b.textContent = '⏹ Detener'; var lab = el.matches('.howto .ht-body, .ht-card') ? '🔊 Escuchar las instrucciones' : '🔊 Escuchar';
+          var root = el.matches('.howto .ht-body') ? el.closest('.howto') : el, list = blocks(root);
+          setReadBtn(true); readList(list, 0, run);
+          var chk = setInterval(function () { if (!readBtn.classList.contains('on')) { clearInterval(chk); b.classList.remove('on'); b.textContent = lab; } }, 300); };
+        el.insertBefore(b, el.firstChild);
+      });
+    }
+    var pend = 0;
+    new MutationObserver(function () { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; addSay(); }); }).observe(document.body, { childList: true, subtree: true });
+    addSay(); apply();
+    /* al cambiar de pantalla se corta la lectura */
+    window.addEventListener('hashchange', function () { if (readBtn.classList.contains('on')) hush(); });
   })();
 })();
 </script>
